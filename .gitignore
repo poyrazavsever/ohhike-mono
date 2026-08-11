@@ -1,0 +1,28 @@
+node_modules/
+.turbo/
+dist/
+build/
+coverage/
+.DS_Store
+.env
+.env.*
+!.env.example
+
+# Local editor and Obsidian session state
+.idea/
+.vscode/
+Ohhike Obsidian Vault/.obsidian/workspace.json
+Ohhike Obsidian Vault/.obsidian/workspace-mobile.json
+
+# Mobile build output
+apps/mobile/android/.gradle/
+apps/mobile/android/app/build/
+apps/mobile/ios/Pods/
+apps/mobile/ios/build/
+
+# Local SQLite data
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
+*.sqlite3

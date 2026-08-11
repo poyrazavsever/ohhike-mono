@@ -31,4 +31,6 @@ ozet: Express, Better Auth ve SQLite backend alanının canlı teknik durumunu v
 
 ## Sıradaki
 
-Health endpoint, doğrulanmış ortam ayarları ve ilk migration ile çalışan minimal API kurmak; ardından auth dikey dilimini eklemek.
+Web shell kabulünden hemen sonra [[60 Planlar/Görevler - Web ve API MVP Backlog|Web/API Backlog]] içindeki `X-003..X-006` kararlarını kapatmak; ardından `A-001..A-012` ile gerçek SQLite, migration, health/readiness ve integration test tabanını kurmak.
+
+Her feature'da API önce gerçek SQLite üzerinde en küçük happy path'i açar. Web bu servise bağlandıktan sonra validation, sahiplik, hata state'leri ve erişilebilirlik iki hatta paralel tamamlanır.

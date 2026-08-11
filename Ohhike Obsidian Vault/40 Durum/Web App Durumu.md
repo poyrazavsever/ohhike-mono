@@ -18,8 +18,14 @@ ozet: Giriş yapılabilen React web uygulamasının canlı teknik durumunu ve s�
 
 ## İlk dikey dilim
 
-Oturum açan kullanıcının bugünkü aktiviteleri görmesi ve manuel aktivite ekleyebilmesi hedeflenir. Bu dilim API sözleşmesi ve auth akışıyla birlikte tasarlanmalıdır.
+Önce veri gerektirmeyen genel app shell tamamlanır: tema, header, sidebar, route alanları ve temel UI primitive'leri. API foundation'ın ardından ilk gerçek bağlantı system health endpoint'idir; ilk ürün feature'ı auth, ardından aktivite ve Bugün v1'dir.
+
+## Veri politikası
+
+- Mock server, sahte response ve ürün ekranını dolduran sabit JSON kullanılmaz.
+- Feature UI yalnız ilgili gerçek endpoint çalıştıktan sonra veri göstermeye başlar.
+- Test verisi gerçek Express app ve geçici/yerel SQLite üzerinden oluşturulur.
 
 ## Sıradaki
 
-Framework/routing kararını almak; app shell, auth ekranı ve bugünkü hareket görünümünü kurmak.
+[[60 Planlar/Görevler - Web ve API MVP Backlog|Web/API Backlog]] içindeki `X-001`, `X-002`, `X-006` kararlarından sonra `W-001..W-015` ile web foundation ve genel template'i tamamlamak.

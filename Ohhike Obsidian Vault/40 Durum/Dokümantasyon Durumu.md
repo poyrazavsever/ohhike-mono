@@ -19,6 +19,7 @@ ozet: Ürün, sistem ve design system belgelerinin güncel kapsamını ve uygula
 - P0/P1/P2 ayrımlı [[10 Ürün/MVP Kapsamı|MVP Kapsamı]].
 - Kritik kullanıcı akışları ve başarı metrikleri.
 - Faz/çıkış kapılı MVP yol haritası.
+- Web shell → API foundation → gerçek servisli feature dilimleri için atomik Web/API backlog ve yürütme planı.
 
 ### Sistem
 

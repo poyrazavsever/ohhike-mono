@@ -96,14 +96,21 @@ Tekrarlanabilir uygulama adımları.
 
 Henüz tamamlanmamış işlerin tasarımı.
 
-- [[60 Planlar/Plan - MVP Yol Haritası|Plan - MVP Yol Haritası]] — Ohhike MVP'yi bağımlılıkları, teslimatları ve çıkış kapıları tanımlı dikey fazlara böler.
-- [[60 Planlar/Plan - Temel Uygulama Kurulumu|Plan - Temel Uygulama Kurulumu]] — İskelet workspace'leri çalışan uygulamalara dönüştürecek yakın dönem teknik adımları tanımlar.
+- [[60 Planlar/Görevler - Web ve API MVP Backlog|Görevler - Web ve API MVP Backlog]] — Web ve API geliştirmesini küçük, bağımlılığı ve kabulü açık görevler halinde sıralar.
+- [[60 Planlar/Plan - MVP Yol Haritası|Plan - MVP Yol Haritası]] — Ohhike MVP'yi Web ve API'den başlayıp Landing ve Mobile ile devam eden bağımlılık sıralı fazlara böler.
+- [[60 Planlar/Plan - Web ve API Paralel Geliştirme|Plan - Web ve API Paralel Geliştirme]] — Web shell ile başlayan, API foundation ile devam eden ve feature dilimlerini iki hat üzerinde paralel yürüten uygulama planıdır.
 
 ## Başlangıç
 
 Vault kullanım ve yönlendirme notları.
 
 - [[00 Başlangıç/Vault Sözleşmesi|Vault Sözleşmesi]] — Ohhike Vault içindeki not rollerini ve bilgi güncelleme kurallarını tanımlar.
+
+## Arşiv
+
+Güncel olmayan geçmiş kayıtlar.
+
+- [[90 Arşiv/Plan - Temel Uygulama Kurulumu|Plan - Temel Uygulama Kurulumu]] — Dört uygulamayı birlikte başlatan eski genel kurulum planıdır ve Web/API sıralı planıyla değiştirilmiştir.
 
 ## Şablonlar
 

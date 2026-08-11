@@ -24,7 +24,9 @@ ozet: Ohhike reposunun bütün ayakları için en üst düzey canlı resmi ve s�
 
 ## Sıradaki teslimat kapısı
 
-[[60 Planlar/Plan - Temel Uygulama Kurulumu|Plan - Temel Uygulama Kurulumu]] kapsamında framework seçimlerini kesinleştirmek, her uygulamayı çalışır hale getirmek ve ortak kalite kapılarını kurmak.
+[[60 Planlar/Plan - Web ve API Paralel Geliştirme|Plan - Web ve API Paralel Geliştirme]] kapsamında önce web app shell'i, ardından API foundation'ı kurmak ve her feature'ı gerçek SQLite/API verisiyle dikey olarak tamamlamak.
+
+Uygulama teslim sırası: `Web + API → Landing → Mobile`.
 
 ## Riskler ve açıklıklar
 

@@ -2,7 +2,7 @@
 id: durum-landing
 baslik: Landing Durumu
 tip: durum
-durum: planlandi
+durum: beklemede
 alan: landing
 guncellenme: 2026-08-11
 ozet: Landing uygulamasının canlı teknik durumunu ve sıradaki işlerini tutar.
@@ -24,4 +24,4 @@ ozet: Landing uygulamasının canlı teknik durumunu ve sıradaki işlerini tuta
 
 ## Sıradaki
 
-Framework kararından sonra erişilebilir hero, problem/değer önerisi, MVP özellikleri ve self-host çağrısı içeren ilk sayfayı kurmak.
+Web/API çekirdeği release adayı olduktan sonra çalışan ürünün gerçek ekranları ve doğrulanmış self-host yoluyla landing'i kurmak. Landing, Web/API'den önce uygulama geliştirme sırasına alınmaz.

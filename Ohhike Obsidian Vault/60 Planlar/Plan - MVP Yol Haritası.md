@@ -5,179 +5,153 @@ tip: plan
 durum: planlandi
 alan: genel
 guncellenme: 2026-08-11
-ozet: Ohhike MVP'yi bağımlılıkları, teslimatları ve çıkış kapıları tanımlı dikey fazlara böler.
+ozet: Ohhike MVP'yi Web ve API'den başlayıp Landing ve Mobile ile devam eden bağımlılık sıralı fazlara böler.
 ---
 
 # Plan - MVP Yol Haritası
 
-## Planlama ilkesi
+## Bağlayıcı teslim sırası
 
-Fazlar takvim sözü değil bağımlılık sırasıdır. Her faz kullanıcıya veya operatöre çalışan bir sonuç verir; yalnız altyapı katmanları aylarca ayrı geliştirilmez.
+```text
+Web + API çekirdeği → Landing → Mobile → bütün platformlarda MVP kabul
+```
 
-Kaynak kapsam: [[10 Ürün/MVP Kapsamı|MVP Kapsamı]]. Ana gereksinimler: [[10 Ürün/PRD - Ohhike MVP|PRD - Ohhike MVP]]. Teknik yön: [[30 Sistem/Sistem Tasarımı - MVP Mimarisi|Sistem Tasarımı - MVP Mimarisi]].
+Fazlar takvim sözü değil bağımlılık sırasıdır. Her faz çalışan gerçek servis/veri davranışıyla kapanır. Web mock servis, sahte response veya sabit ürün verisiyle ilerlemez.
 
-## Faz 0 — Çalışan temel
+Kaynaklar:
+
+- Kapsam: [[10 Ürün/MVP Kapsamı|MVP Kapsamı]].
+- Gereksinimler: [[10 Ürün/PRD - Ohhike MVP|PRD - Ohhike MVP]].
+- Mimari: [[30 Sistem/Sistem Tasarımı - MVP Mimarisi|Sistem Tasarımı - MVP Mimarisi]].
+- Web/API uygulama planı: [[60 Planlar/Plan - Web ve API Paralel Geliştirme|Plan - Web ve API Paralel Geliştirme]].
+- Atomik işler: [[60 Planlar/Görevler - Web ve API MVP Backlog|Görevler - Web ve API MVP Backlog]].
+
+## Faz 0 — Web foundation
 
 ### Sonuç
 
-Dört uygulama yerel geliştirmede başlar, ortak kalite kapıları çalışır ve web/mobile API health durumunu gösterebilir.
-
-### Teslimatlar
-
-- Landing ve web framework/router kararı + bootstrap.
-- Expo/bare kararı + mobile bootstrap.
-- Express `/health` ve `/ready`.
-- Env schema, hata middleware, request ID ve güvenli log temeli.
-- SQLite driver/query/migration kararı + boş ilk migration.
-- `contracts` health sözleşmesi.
-- Light/dark token adaptörü, Manrope asset doğrulaması ve ilk primitive'ler.
-- CI için lint, typecheck, unit/integration komutları.
+Web uygulaması çalışan genel template, tema, route ve UI primitive tabanına sahip olur. Bu fazda ürün verisi gösterilmez.
 
 ### Çıkış kapısı
 
-- Kök `dev/build/lint/typecheck/test` gerçek görev çalıştırır.
-- Web ve mobile seçilen instance'ın uyumlu health yanıtını gösterir.
-- Temiz DB migration'ı ve yeniden startup başarılıdır.
+- Header, sidebar, responsive navigation ve sayfa slotları çalışır.
+- Light/dark first paint, Manrope ve design token kullanımı doğrulanır.
+- Kök lint/typecheck/build gerçek web görevi çalıştırır.
+- API yokken yalnız uygulama kabuğu görünür; sahte aktivite/metrik yoktur.
 
-Detay: [[60 Planlar/Plan - Temel Uygulama Kurulumu|Plan - Temel Uygulama Kurulumu]].
-
-## Faz 1 — Instance bağlantısı ve kimlik
+## Faz 1 — API foundation ve ilk gerçek bağlantı
 
 ### Sonuç
 
-Kullanıcı web ve mobile'da aynı instance hesabıyla güvenli oturum açar.
-
-### Teslimatlar
-
-- Better Auth schema/adaptör.
-- Signup politikası kararı.
-- Web cookie/origin akışı.
-- Mobile instance URL + compatibility + session spike ve uygulama.
-- `me/preferences` için timezone ve tema.
-- Auth ekranları ve erişilebilir hata durumları.
-- Kullanıcı sahipliği test fixture'ı.
+Express, env, log, hata, SQLite ve migration tabanı çalışır; web gerçek system endpoint'ine bağlanır.
 
 ### Çıkış kapısı
 
-- İki kullanıcı birbirinin kaynaklarına erişemez.
-- Mobile yanlış URL/TLS/sürüm durumlarını ayırt eder.
-- Restart sonrası geçerli session politikaya uygun davranır.
-- Secret, token ve parola loglarda görünmez.
+- `/health`, `/ready`, `/compatibility` gerçek contract döndürür.
+- Geçici/yerel SQLite migration ve ikinci startup başarılıdır.
+- Web gerçek API online/offline/uyumluluk state'ini gösterir.
+- Web/API birlikte tek geliştirme akışında başlatılabilir.
 
-## Faz 2 — Bugün ve aktivite dikey dilimi
+## Faz 2 — Kimlik
 
 ### Sonuç
 
-Kullanıcı aktivite ekler, Bugün ekranında görür, düzeltir ve siler.
-
-### Teslimatlar
-
-- Activity migration/repository/service/routes/contracts.
-- Yürüyüş, koşu ve custom tür validation.
-- Bugün query modelinin ilk hali.
-- Web app shell, sidebar ve hızlı ekle.
-- Mobile bottom navigation ve activity sheet/screen.
-- Loading, empty, error, optimistic/refresh davranışı.
-- Panda empty/success kullanımı.
+Kullanıcı web'de güvenli signup/login/session/logout akışını tamamlar.
 
 ### Çıkış kapısı
 
-- PRD `ACT-01..05` iki istemcide kabul edilir.
-- Timezone/DST testleri seçili senaryolarda geçer.
-- Aktivite kayıt medyanı kullanılabilirlik provasında 30 saniyenin altındadır.
+- Better Auth gerçek SQLite üzerinde çalışır.
+- Cookie, CORS, origin ve CSRF davranışı production-benzeri topolojide test edilir.
+- İki kullanıcı birbirinin korunan kaynağına erişemez.
+- Web auth ekranları yalnız gerçek auth servisine bağlıdır.
 
-## Faz 3 — Beslenme ve birleşik günlük görünüm
+## Faz 3 — Bugün v1 ve aktivite
 
 ### Sonuç
 
-Kullanıcı basit beslenme kaydı ekler ve günün plan/aktivite/beslenme durumunu birlikte görür.
-
-### Teslimatlar
-
-- Nutrition schema/CRUD/contracts.
-- Kalori opsiyonel + not davranışı.
-- Bugün API'sinde birleşik view.
-- Gün özeti ve eksik veri sunumu.
-- Tıbbi iddia içermeyen metin kabulü.
+Kullanıcı web'de aktivite ekler, Bugün ekranında görür, düzenler ve siler.
 
 ### Çıkış kapısı
 
-- PRD `NUT-01..03` geçer.
-- Eksik kalori `0` gibi sunulmaz.
-- Kayıt sahibi olmayan erişim negatif testleri geçer.
+- PRD `ACT-01..05` web ve API üzerinde geçer.
+- Gerçek kayıt refresh ve API restart sonrası korunur.
+- Timezone/DST ve sahiplik negatif testleri geçer.
+- Light/dark ve temel erişilebilirlik kabulü tamamlanır.
 
-## Faz 4 — Haftalık plan döngüsü
+## Faz 4 — Haftalık plan ve Bugün v2
 
 ### Sonuç
 
-Kullanıcı haftayı planlar; bugünün plan maddesini tamamlar ve hafta görünümünde sonucu görür.
-
-### Teslimatlar
-
-- Weekly plan + plan item migration ve service.
-- Week query, CRUD, taşıma ve tamamlama.
-- Desktop week grid/side context.
-- Mobile gün seçici + günlük liste.
-- Bugün ekranıyla state tutarlılığı.
-- Basit haftalık metrikler P1 kapasitesine göre.
+Kullanıcı haftayı planlar, maddeyi taşır/tamamlar ve Bugün görünümünde aynı durumu görür.
 
 ### Çıkış kapısı
 
 - PRD `PLN-01..04` geçer.
-- Günler arası taşıma klavye/alternatif kontrolle kullanılabilir.
-- Pazartesi başlangıcı ve timezone sınırı test edilir.
+- Week ve Today gerçek API state'i tutarlıdır.
+- Pazar/Pazartesi, timezone ve sahiplik testleri geçer.
+- Taşıma için drag olmayan klavye/dar ekran alternatifi vardır.
 
-## Faz 5 — Self-host release adayı
+## Faz 5 — Beslenme, ayarlar ve Web/API hardening
 
 ### Sonuç
 
-Instance sahibi belgelenmiş yolla kurar, yedekler, geri yükler ve yükseltir.
-
-### Teslimatlar
-
-- Sürümlenmiş OCI image ve Compose örneği.
-- Kalıcı `/data` volume, env example ve startup validation.
-- Reverse proxy/TLS rehberi.
-- Backup ve restore komutları.
-- Migration/upgrade release sözleşmesi.
-- Landing üzerinde doğrulanmış self-host CTA ve doküman yolu.
-- Export P1 kapasitesine göre.
+Beslenme günlük akışa eklenir; tema/timezone tercihleri kalıcı olur; Web/API release adayı haline gelir.
 
 ### Çıkış kapısı
 
-- Temiz Linux ortamında kurulum smoke.
-- Restart persistence ve readiness.
-- Backup → temiz volume → restore → veri doğrulama.
-- amd64/arm64 image hedefi build doğrulaması.
+- PRD `NUT-01..03` geçer ve eksik kalori sıfır gibi gösterilmez.
+- `system/light/dark` tercihi ilk paint ve hesap senkronunda tutarlıdır.
+- Security, rate/body limit, migration ve kritik query testleri tamamdır.
+- Backup → temiz volume → restore → veri doğrulama geçer.
+- Web/API P0 requirement izlenebilirliği tamamdır.
 
-## Faz 6 — MVP kabul ve hardening
+## Faz 6 — Landing
+
+### Sonuç
+
+Çalışan Web/API ürününün gerçek yeteneklerini anlatan ve self-host kurulumuna yönlendiren landing yayınlanabilir olur.
+
+### Çıkış kapısı
+
+- Landing ortak design tokenları kullanır.
+- Yalnız çalışan feature'lar ve gerçek ekran görüntüleri anlatılır.
+- Self-host/source/dokümantasyon CTA'ları doğrulanmış hedeflere gider.
+- SEO, performans ve erişilebilirlik kabulü geçer.
+
+## Faz 7 — Mobile
+
+### Sonuç
+
+Kararlı Web/API contract'larını kullanan React Native uygulaması P0 akışlarını sunar.
+
+### Çıkış kapısı
+
+- Expo/bare kararı ve mobile foundation tamamdır.
+- Instance URL, compatibility ve secure session akışı çalışır.
+- Bugün, aktivite, plan ve beslenme gerçek API'ye bağlıdır.
+- Platform erişilebilirliği ve mobile release smoke'u geçer.
+
+## Faz 8 — MVP kabul
 
 ### Teslimatlar
 
-- P0 gereksinim izlenebilirlik turu.
-- Light/dark, responsive ve erişilebilirlik matrisi.
+- Bütün P0 gereksinimlerin test/kabul kanıtı.
+- Web/mobile light-dark ve erişilebilirlik matrisi.
 - Auth/IDOR/CORS/rate limit güvenlik turu.
-- Kritik API performans ölçümü.
-- Beş hedef kullanıcıyla görev testi.
-- Hata/boş durum ve içerik dili turu.
+- Temiz self-host kurulum ve upgrade provası.
+- Hedef kullanıcı görev testleri.
 - Vault, README, install ve release notu güncelliği.
 
 ### Çıkış kapısı
 
-[[10 Ürün/MVP Kapsamı|MVP kabul kapısı]] ve PRD release kapısı tamamen sağlanır. Açık kritik/yüksek güvenlik hatası kalmaz.
-
-## Paralel çalışabilecek işler
-
-- Landing, gerçek ürün mesajı hazırken Faz 1–4 ile paralel ilerleyebilir; sahte ekran/özellik vaat etmez.
-- Design primitive'leri Faz 0'da başlayıp ilk gerçek ekranlarla olgunlaşır; bütün component kütüphanesi önceden yapılmaz.
-- Self-host build prototipi Faz 0–1'de erken denenebilir; hardening Faz 5'tedir.
+[[10 Ürün/MVP Kapsamı|MVP kabul kapısı]] ve PRD release kapısı tamamen sağlanır. Açık kritik/yüksek güvenlik hatası yoktur.
 
 ## Erken doğrulama spike'ları
 
-En riskli konular önce kısa spike ile kanıtlanır:
+Yalnız ilgili uygulama sırası geldiğinde:
 
-1. Better Auth + React Native + custom instance URL.
+1. Web first-paint theme ve router/build seçimi.
 2. SQLite migration/backup ve container volume.
-3. Web first-paint theme flicker.
-4. Manrope Türkçe ve platform render tutarlılığı.
-5. Timezone/DST ile Bugün/hafta sorgusu.
+3. Better Auth web cookie/origin topolojisi.
+4. Timezone/DST ile Bugün/hafta sorgusu.
+5. Mobile fazında Better Auth + React Native + custom instance URL.

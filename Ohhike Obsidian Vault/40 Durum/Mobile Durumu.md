@@ -2,7 +2,7 @@
 id: durum-mobile
 baslik: Mobile Durumu
 tip: durum
-durum: planlandi
+durum: beklemede
 alan: mobile
 guncellenme: 2026-08-11
 ozet: React Native mobil uygulamasının canlı teknik durumunu ve sıradaki işlerini tutar.
@@ -22,4 +22,4 @@ API adresi yapılandırılabilen bir uygulamada oturum açma, bugünkü kayıtla
 
 ## Sıradaki
 
-Self-host API adresi deneyimini de hesaba katarak Expo/bare kararını almak ve temel uygulama kabuğunu oluşturmak.
+Web/API çekirdeği ve ardından landing tamamlandıktan sonra kararlı contract'ları tüketmek üzere Expo/bare kararını almak. Mobile, mevcut yürütme sırasında başlatılmaz.

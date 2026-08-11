@@ -1,0 +1,10 @@
+{
+  "name": "@ohhike/design-tokens",
+  "version": "0.0.0",
+  "private": true,
+  "files": ["src"],
+  "exports": {
+    "./css": "./src/tokens.css",
+    "./json": "./src/tokens.json"
+  }
+}

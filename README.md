@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="./assets/logo/logoWtext-web.png" alt="Ohhike" width="280" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/logo/logoWtextWhite-web.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/logo/logoWtext-web.png">
+    <img src="./assets/logo/logoWtext-web.png" alt="Ohhike" width="280">
+  </picture>
 </p>
 
 <p align="center">
@@ -36,7 +40,7 @@ Ohhike; uzun süre ekran başında çalışan insanların günlük hareketlerini
 
 Web ve API MVP çekirdeği gerçek SQLite servisiyle çalışıyor. Landing page hazır. React Native mobile uygulama yol haritasında; henüz indirilebilir veya yayınlanmış değildir.
 
-Yayınlanabilir OCI image ve Docker Compose paketi henüz release kapısındadır. Bugün çalışan self-host veri operasyonları migration, backup ve restore komutlarıdır.
+Yayınlanabilir OCI image tanımları ve Docker Compose paketi hazırdır; migration, readiness, auth, veri kalıcılığı, backup ve restore akışları gerçek container smoke testiyle doğrulanır.
 
 ## Teknoloji yığını
 

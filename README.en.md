@@ -1,5 +1,9 @@
 <p align="center">
-  <img src="./assets/logo/logoWtext-web.png" alt="Ohhike" width="280" />
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="./assets/logo/logoWtextWhite-web.png">
+    <source media="(prefers-color-scheme: light)" srcset="./assets/logo/logoWtext-web.png">
+    <img src="./assets/logo/logoWtext-web.png" alt="Ohhike" width="280">
+  </picture>
 </p>
 
 <p align="center">
@@ -36,7 +40,7 @@ Ohhike is built for people who spend long hours in front of a screen and want a 
 
 The Web and API MVP core runs against a real SQLite service. The landing page is ready. The React Native mobile app is on the roadmap and is not downloadable or published yet.
 
-A distributable OCI image and Docker Compose package are still release-gate work. The self-host data operations available today are the migration, backup, and restore commands.
+The distributable OCI image definitions and Docker Compose package are ready; migration, readiness, authentication, persistence, backup, and restore are covered by the real-container smoke test.
 
 ## Tech stack
 

@@ -17,7 +17,7 @@ ozet: Gerçek servisli MVP web çekirdeği, hesap tercihleri, bağlantı state'l
 - React Router route'ları: Bugün, Haftam, Kayıtlar, Beslenme, Ayarlar, login, signup ve 404.
 - 240px desktop sidebar, sticky header, dar ekranda Radix Sheet navigasyonu ve içerik slot'u çalışıyor.
 - Header yalnız aktif sayfa başlığını gösteriyor; başlık ve tema eylemi ana içerikle aynı `content-lg` container ve yatay padding düzenini kullanıyor.
-- Desktop sidebar ve mobil menü marka alanı, ayrı metin üretmeden web için küçültülmüş `assets/logo/logoWtext-web.png` türevini kullanıyor; kaynak görsel korunuyor.
+- Desktop sidebar, mobil menü ve auth marka alanı light temada `logoWtext-web.png`, dark temada `logoWtextWhite-web.png` türevini kullanıyor; logo üzerinde renk filtresi uygulanmıyor ve kaynak görseller korunuyor.
 - First-paint `system/light/dark` tema tercihi localStorage ile korunuyor; Manrope ve semantik design token CSS'i yükleniyor.
 - `@ohhike/ui` altında Button/IconButton, Field/Input/Textarea/Select, Card/Section/Badge/Alert/EmptyState/Skeleton ve Dialog/Sheet primitive'leri var.
 - Global error boundary ve route error/404 yüzeyleri mevcut.
@@ -51,7 +51,7 @@ ozet: Gerçek servisli MVP web çekirdeği, hesap tercihleri, bağlantı state'l
 - Offline banner'ı bağlantı durumunu açık taşır, tekrar online olduğunda query'leri yeniler; ortak query retry yalnız network/timeout ve 5xx hatalarında sınırlı çalışır.
 - `AUTH_REQUIRED` 401 global session-expired olayına dönüşür ve korunan session cache'i temizlenir.
 - Domain ve ayarlar route'ları `React.lazy` ile ayrıldı; vendor chunk'ları ayrıştırıldı. Production build'de ana app chunk'ı 38.62 kB, React vendor 340.49 kB ve ayarlar route'u 3.11 kB minified ölçüldü.
-- Web logo transferi 2.43 MB kaynak yerine 149 kB türev kullanır; error maskotu 215 kB türeve indirildi.
+- Web light/dark logoları 2.3 MB kaynaklar yerine yaklaşık 149/147 kB türevleri kullanır; error maskotu 215 kB türeve indirildi.
 - Ayarlar formundaki tema ve saat dilimi alanları değişken yardım metninden etkilenmeden aynı üst çizgide hizalanır.
 - Production Web image'ı unprivileged nginx ile non-root çalışır; statik asset cache'i, SPA fallback ve temel güvenlik header'ları tanımlıdır.
 - `/api/` istekleri internal Compose ağındaki API'ye aynı origin üzerinden proxy edilir; API host portu açılmaz. Web healthcheck `/healthz` endpoint'ini kullanır.

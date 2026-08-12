@@ -16,8 +16,11 @@ Kaynak görseller kökteki `assets/` dizininde korunur. Uygulama için optimize 
 
 - `assets/logo/logoIcon.png` — 1563×1563, saydam zeminli panda başı.
 - `assets/logo/logoWtext.png` — 9365×2752, saydam zeminli panda ve Ohhike yazısı.
+- `assets/logo/logoWtextWhite.png` — 9365×2752, koyu yüzey için beyaz `OH` ve yeşil `HIKE` yazılı saydam kaynak logo.
+- `assets/logo/logoWtext-web.png` ve `logoWtextWhite-web.png` — Web/README için 1200px genişlikte optimize light/dark türevler.
+- `apps/landing/public/assets/logo-ohhike.png` ve `logo-ohhike-white.png` — Landing için 480px genişlikte optimize light/dark türevler.
 
-Yazılı logodaki koyu metin açık yüzeyler için uygundur. Koyu tema veya küçük boyut kullanımı için ayrıca doğrulanmış varyant gerekir.
+Light temada koyu yazılı kaynak, dark temada beyaz yazılı kaynak doğrudan kullanılır. Dark logoya CSS `filter` uygulanmaz; uygulama temasına göre asset değiştirilir. README, GitHub'ın `prefers-color-scheme` desteğiyle aynı iki türevi seçer.
 
 ## Maskotlar
 

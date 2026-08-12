@@ -39,7 +39,7 @@ ozet: Ürün, sistem ve design system belgelerinin güncel kapsamını ve uygula
 
 ### Uygulama kararları
 
-- Kök repo README'si Türkçe ve İngilizce olarak aynı ürün/kurulum kapsamını anlatıyor; iki dil üstteki logo ve karşılıklı dil bağlantılarıyla birbirine bağlanıyor.
+- Kök repo README'si Türkçe ve İngilizce olarak aynı ürün/kurulum kapsamını anlatıyor; iki dil üstte light/dark ortama göre değişen logo ve karşılıklı dil bağlantılarıyla birbirine bağlanıyor.
 - Vite/React Router, query/form ve istemci klasör sınırı: ADR-0006.
 - `better-sqlite3` + Drizzle migration/query kararı ve gerçek spike kanıtı: ADR-0007.
 - Zod contract, kök kalite görevleri, env secret sınırı ve gerçek servisli test politikası: ADR-0008.

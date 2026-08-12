@@ -30,6 +30,8 @@ Dekoratif sürekli hareket, parallax ve görev geciktiren kutlama yoktur.
 
 Standart easing `cubic-bezier(0.2, 0, 0, 1)`. Exit animasyonu girişten eşit veya kısa olur. Reduced motion'da süre 0'a iner; state bilgisi kaybolmaz.
 
+Landing gibi pazarlama yüzeylerindeki tek seferlik viewport reveal'ları etkileşim state'i değildir; daha sakin algılanması için en fazla `420 ms` ve `90/180 ms` stagger kullanabilir. Hover, press, menü ve disclosure etkileşimleri temel token sürelerinde kalır.
+
 ## Animasyon kuralları
 
 - Transform ve opacity tercih edilir; layout thrash yaratılmaz.

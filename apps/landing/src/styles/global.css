@@ -66,31 +66,31 @@ img {
 
 .motion-ready [data-reveal] {
   opacity: 0;
-  transform: translate3d(0, 1rem, 0);
+  transform: translate3d(0, 0.75rem, 0);
   transition:
-    opacity var(--duration-slow) var(--ease-standard),
-    transform var(--duration-slow) var(--ease-standard);
+    opacity var(--landing-enter-duration, 420ms) var(--landing-enter-ease, var(--ease-standard)),
+    transform var(--landing-enter-duration, 420ms) var(--landing-enter-ease, var(--ease-standard));
   will-change: opacity, transform;
 }
 
 .motion-ready [data-reveal="left"] {
-  transform: translate3d(-1rem, 0, 0);
+  transform: translate3d(-0.75rem, 0, 0);
 }
 
 .motion-ready [data-reveal="right"] {
-  transform: translate3d(1rem, 0, 0);
+  transform: translate3d(0.75rem, 0, 0);
 }
 
 .motion-ready [data-reveal="scale"] {
-  transform: translate3d(0, 0.75rem, 0) scale(0.985);
+  transform: translate3d(0, 0.5rem, 0) scale(0.99);
 }
 
 .motion-ready [data-reveal-delay="1"] {
-  transition-delay: 60ms;
+  transition-delay: var(--landing-stagger-step, 90ms);
 }
 
 .motion-ready [data-reveal-delay="2"] {
-  transition-delay: 120ms;
+  transition-delay: calc(var(--landing-stagger-step, 90ms) * 2);
 }
 
 .motion-ready [data-reveal].is-visible {

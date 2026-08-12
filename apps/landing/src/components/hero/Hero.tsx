@@ -42,7 +42,12 @@ export function Hero() {
           </div>
         </div>
 
-        <div aria-label="Ohhike ürün yetenekleri" className="hero-stage" data-reveal="scale">
+        <div
+          aria-label="Ohhike ürün yetenekleri"
+          className="hero-stage"
+          data-reveal="scale"
+          data-reveal-delay="1"
+        >
           <div className="hero-stage__frame">
             <div aria-hidden="true" className="hero-stage__chrome">
               <span />

@@ -1,4 +1,8 @@
 .landing-page {
+  --landing-enter-duration: 420ms;
+  --landing-enter-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --landing-stagger-step: 90ms;
+
   background:
     radial-gradient(circle at 8% 6%, var(--secondary-soft) 0, transparent 28rem),
     radial-gradient(circle at 90% 12%, var(--primary-soft) 0, transparent 34rem), var(--background);

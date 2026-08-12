@@ -37,7 +37,7 @@ ozet: Landing uygulamasının canlı teknik durumunu ve sıradaki işlerini tuta
 - Son CTA gerçek uygulama/repository hedeflerini yapılandırmaya göre gösteriyor; footer ürün anchor'larını, dokümantasyonu ve kaynak kodu tek yerde topluyor.
 - Tema kontrolü görünür metin kullanmadan erişilebilir isimli tek ikon butonu olarak çalışıyor; güven şeridi ve kart ikonları sabit merkezleme kutularına hizalanıyor.
 - Son CTA ve footer aynı `landing-container` genişlik sözleşmesini kullanıyor.
-- Landing motion katmanı progressive enhancement olarak çalışıyor: hero, güven şeridi, section içerikleri, kartlar, SSS, CTA ve footer görünür alana girerken yalnız opacity/transform ile kısa reveal alıyor; kartlarda en fazla 120 ms stagger uygulanıyor.
+- Landing motion katmanı progressive enhancement olarak çalışıyor: hero, güven şeridi, section içerikleri, kartlar, SSS, CTA ve footer görünür alana girerken yalnız opacity/transform ile yumuşak `420 ms` reveal alıyor; kartlarda en fazla `180 ms` stagger uygulanıyor.
 - Feature kartları, güven ikonları ve iki maskot yalnız hover sırasında küçük bir hareketle geri bildirim veriyor; sürekli loop, parallax veya layout animasyonu kullanılmıyor.
 - JavaScript kapalıyken içerik görünür kalıyor; `prefers-reduced-motion` tercihinde reveal ve dekoratif hover hareketleri etkisizleşiyor.
 - Vite build'i `robots.txt` dosyasını her zaman, `sitemap.xml` dosyasını ise yalnız yayın URL'si tanımlandığında üretiyor.

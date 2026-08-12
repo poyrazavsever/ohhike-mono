@@ -1,5 +1,6 @@
 import { ArrowRight, CalendarDays, Code2, Footprints, Salad } from "lucide-react";
 
+import { DemoDialog } from "@/components/demo/DemoDialog";
 import { siteConfig } from "@/config/site";
 
 import "./hero.css";
@@ -39,6 +40,7 @@ export function Hero() {
               <Code2 aria-hidden="true" size={18} strokeWidth={1.8} />
               Kaynak kodu incele
             </a>
+            <DemoDialog />
           </div>
         </div>
 

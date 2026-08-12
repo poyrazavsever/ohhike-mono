@@ -1,5 +1,6 @@
 import { ArrowRight, Code2 } from "lucide-react";
 
+import { DemoDialog } from "@/components/demo/DemoDialog";
 import { siteConfig } from "@/config/site";
 
 export function FinalCta() {
@@ -26,6 +27,7 @@ export function FinalCta() {
                 <Code2 aria-hidden="true" size={18} />
                 Kaynak kodu incele
               </a>
+              <DemoDialog />
             </div>
           </div>
           <img

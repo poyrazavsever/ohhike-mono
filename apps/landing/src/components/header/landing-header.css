@@ -97,6 +97,12 @@
   padding-inline: var(--space-4);
 }
 
+.landing-header__cta-group {
+  align-items: center;
+  display: flex;
+  gap: var(--space-2);
+}
+
 .landing-header__mobile-menu {
   display: none;
 }
@@ -116,7 +122,7 @@
   padding: var(--space-4);
 }
 
-@media (max-width: 61.99rem) {
+@media (max-width: 69.99rem) {
   .landing-header__inner {
     gap: var(--space-4);
     grid-template-columns: 1fr auto;

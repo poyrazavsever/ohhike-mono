@@ -34,4 +34,16 @@ describe("landing page", () => {
     await user.click(question);
     expect(screen.getByText(/tıbbi teşhis, tedavi/i)).toBeVisible();
   });
+
+  it("demo hesabını dialog içinde gösterir ve hedef yoksa yönlendirmeyi açmaz", async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    await user.click(screen.getAllByRole("button", { name: "Demo'yu gör" })[0]!);
+
+    expect(screen.getByRole("dialog", { name: "Ohhike demosunu aç" })).toBeVisible();
+    expect(screen.getByText("test@ohhike.com")).toBeVisible();
+    expect(screen.getByText("12345678Aa!.")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Demo adresi yapılandırılmadı" })).toBeDisabled();
+  });
 });

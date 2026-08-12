@@ -44,6 +44,7 @@ jobs:
             VERSION=${{ github.ref_name }}
             VITE_LANDING_SITE_URL=${{ vars.LANDING_URL }}
             VITE_APP_URL=${{ vars.APP_URL }}
+            VITE_APP_SITE_URL=${{ vars.APP_SITE_URL }}
             VITE_REPOSITORY_URL=https://github.com/${{ github.repository }}
           tags: |
             ghcr.io/${{ github.repository_owner }}/ohhike-${{ matrix.component }}:${{ github.ref_name }}

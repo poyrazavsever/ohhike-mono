@@ -83,6 +83,7 @@ services:
       args:
         VERSION: ${OHHIKE_IMAGE_TAG:-local}
         VITE_APP_URL: ${WEB_ORIGIN}
+        VITE_APP_SITE_URL: ${APP_SITE_URL:-}
         VITE_LANDING_SITE_URL: ${LANDING_ORIGIN:-}
         VITE_REPOSITORY_URL: ${VITE_REPOSITORY_URL:-https://github.com/poyrazavsever/ohhike-mono}
     ports:

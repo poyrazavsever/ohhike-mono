@@ -19,6 +19,7 @@ Geliştirme sunucusu varsayılan olarak `http://127.0.0.1:5174`, production prev
 
 - `VITE_LANDING_SITE_URL`: canonical ve paylaşım URL'si. Tanımlı değilse canonical üretilmez.
 - `VITE_APP_URL`: ürün uygulaması CTA hedefi. Tanımlı değilse ilgili CTA render edilmez.
+- `VITE_APP_SITE_URL`: demo modalındaki `Devam et` hedefi. Geçerli bir HTTP(S) URL değilse devam eylemi devre dışı kalır.
 - `VITE_REPOSITORY_URL`: kaynak kod CTA hedefi. Varsayılanı mevcut GitHub remote'udur.
 
 Production build, geçerli `VITE_LANDING_SITE_URL` verildiğinde canonical/OG URL'lerini, `robots.txt` sitemap referansını ve `sitemap.xml` dosyasını aynı public URL'den üretir. URL tanımsızsa yanlış domain içeren sitemap üretilmez.

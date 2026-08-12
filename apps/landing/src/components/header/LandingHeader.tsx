@@ -2,6 +2,7 @@ import { IconButton, Sheet } from "@ohhike/ui";
 import { ArrowUpRight, Menu } from "lucide-react";
 import { useState, type ReactNode } from "react";
 
+import { DemoDialog } from "@/components/demo/DemoDialog";
 import { siteConfig } from "@/config/site";
 
 import "./landing-header.css";
@@ -49,17 +50,14 @@ function Navigation({ onNavigate }: { onNavigate?: () => void }) {
 }
 
 function HeaderCta({ compact = false }: { compact?: boolean }) {
-  const href = siteConfig.appUrl ?? siteConfig.repositoryUrl;
-  const label = siteConfig.appUrl ? "Uygulamayı aç" : "GitHub'da incele";
-
   return (
     <a
       className={`landing-link-button${compact ? " landing-link-button--compact" : ""}`}
-      href={href}
-      rel={href === siteConfig.repositoryUrl ? "noreferrer" : undefined}
-      target={href === siteConfig.repositoryUrl ? "_blank" : undefined}
+      href={siteConfig.repositoryUrl}
+      rel="noreferrer"
+      target="_blank"
     >
-      {label}
+      GitHub'da incele
       <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.9} />
     </a>
   );
@@ -78,7 +76,10 @@ export function LandingHeader({ themeControl }: { themeControl: ReactNode }) {
         <div className="landing-header__actions">
           {themeControl}
           <div className="landing-header__desktop-cta">
-            <HeaderCta compact />
+            <div className="landing-header__cta-group">
+              <HeaderCta compact />
+              <DemoDialog compact />
+            </div>
           </div>
           <div className="landing-header__mobile-menu">
             <Sheet
@@ -94,6 +95,7 @@ export function LandingHeader({ themeControl }: { themeControl: ReactNode }) {
               <div className="landing-mobile-navigation">
                 <Navigation onNavigate={() => setMenuOpen(false)} />
                 <HeaderCta />
+                <DemoDialog />
               </div>
             </Sheet>
           </div>

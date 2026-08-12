@@ -13,6 +13,7 @@ function publicUrl(value: string | undefined): string | null {
 }
 
 export const siteConfig = {
+  appSiteUrl: publicUrl(import.meta.env.VITE_APP_SITE_URL),
   appUrl: publicUrl(import.meta.env.VITE_APP_URL),
   description: "Ohhike — yazılımcılar için self-host edilebilir hareket, spor ve beslenme takibi.",
   documentationUrl: `${publicUrl(import.meta.env.VITE_REPOSITORY_URL) ?? DEFAULT_REPOSITORY_URL}#readme`,

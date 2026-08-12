@@ -5,6 +5,7 @@ import { toNodeHandler } from "better-auth/node";
 
 import { createActivityRouter } from "./activity/router.js";
 import { createAuth } from "./auth/auth.js";
+import { createBootstrapSignUpGuard } from "./auth/bootstrap.js";
 import { createIdentityRouter } from "./auth/router.js";
 import type { AppConfig } from "./config/env.js";
 import type { DatabaseResources } from "./db/client.js";
@@ -44,6 +45,7 @@ export function createApiApp(options: CreateApiAppOptions) {
       },
     }),
   );
+  app.post("/api/auth/sign-up/email", createBootstrapSignUpGuard(options.database, options.config));
   app.all("/api/auth/*splat", toNodeHandler(auth));
   app.use(express.json({ limit: options.config.bodyLimit, strict: true }));
   app.use(

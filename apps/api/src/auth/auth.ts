@@ -24,7 +24,6 @@ export function createAuth(database: DatabaseResources, config: AppConfig) {
     }),
     emailAndPassword: {
       autoSignIn: true,
-      disableSignUp: !config.signUpEnabled,
       enabled: true,
       maxPasswordLength: authPasswordPolicy.maxLength,
       minPasswordLength: authPasswordPolicy.minLength,

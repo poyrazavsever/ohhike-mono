@@ -50,6 +50,9 @@ export const authSessionSchema = z.object({
 });
 
 export const meSchema = z.object({
+  capabilities: z.object({
+    manageUsers: z.boolean(),
+  }),
   preferences: userPreferencesSchema,
   session: authSessionSchema,
   user: authUserSchema,
@@ -66,6 +69,22 @@ export const authPolicySchema = z.object({
 });
 
 export const authPolicyResponseSchema = z.object({ data: authPolicySchema });
+
+export const managedUserSchema = authUserSchema.extend({
+  createdAt: z.iso.datetime(),
+});
+
+export const managedUserListResponseSchema = z.object({
+  data: z.array(managedUserSchema),
+});
+
+export const createManagedUserRequestSchema = z.object({
+  email: z.string().trim().email("Geçerli bir e-posta girin."),
+  name: z.string().trim().min(2, "Ad en az 2 karakter olmalı.").max(80),
+  password: z.string().min(8, "Parola en az 8 karakter olmalı.").max(128),
+});
+
+export const managedUserResponseSchema = z.object({ data: managedUserSchema });
 
 export const authServiceErrorCodeSchema = z.enum([
   "EMAIL_PASSWORD_SIGN_UP_DISABLED",
@@ -91,6 +110,10 @@ export type AuthServiceErrorCode = z.infer<typeof authServiceErrorCodeSchema>;
 export type AuthServiceErrorResponse = z.infer<typeof authServiceErrorResponseSchema>;
 export type AuthSession = z.infer<typeof authSessionSchema>;
 export type AuthUser = z.infer<typeof authUserSchema>;
+export type CreateManagedUserRequest = z.infer<typeof createManagedUserRequestSchema>;
+export type ManagedUser = z.infer<typeof managedUserSchema>;
+export type ManagedUserListResponse = z.infer<typeof managedUserListResponseSchema>;
+export type ManagedUserResponse = z.infer<typeof managedUserResponseSchema>;
 export type Me = z.infer<typeof meSchema>;
 export type MeResponse = z.infer<typeof meResponseSchema>;
 export type ThemePreference = z.infer<typeof themePreferenceSchema>;

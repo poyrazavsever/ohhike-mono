@@ -2,6 +2,8 @@ import {
   apiErrorResponseSchema,
   authPolicyResponseSchema,
   authServiceErrorResponseSchema,
+  managedUserListResponseSchema,
+  managedUserResponseSchema,
   meResponseSchema,
   userPreferencesResponseSchema,
 } from "@ohhike/contracts";
@@ -55,6 +57,30 @@ async function getMe(instance: TestApi, cookie?: string) {
   });
 }
 
+async function createUserFromSettings(
+  instance: TestApi,
+  ownerCookie: string,
+  email: string,
+  name = "Ohhike User",
+) {
+  return fetch(`${instance.baseUrl}/api/v1/users`, {
+    body: JSON.stringify({ email, name, password }),
+    headers: { "content-type": "application/json", cookie: ownerCookie },
+    method: "POST",
+  });
+}
+
+async function signIn(instance: TestApi, email: string) {
+  return fetch(`${instance.baseUrl}/api/auth/sign-in/email`, {
+    body: JSON.stringify({ email, password }),
+    headers: {
+      "content-type": "application/json",
+      origin: instance.config.webOrigin,
+    },
+    method: "POST",
+  });
+}
+
 describe("Better Auth vertical slice", () => {
   it("supports signup, protected me, refresh, logout and login with a real SQLite session", async () => {
     const instance = await api();
@@ -68,6 +94,7 @@ describe("Better Auth vertical slice", () => {
     expect(meResponse.status).toBe(200);
     const me = meResponseSchema.parse(await meResponse.json()).data;
     expect(me.user).toMatchObject({ email: "first@ohhike.local", name: "First User" });
+    expect(me.capabilities.manageUsers).toBe(true);
     expect(me.preferences).toEqual({ theme: "system", timezone: "UTC" });
 
     const refreshedResponse = await getMe(instance, firstCookie);
@@ -102,7 +129,7 @@ describe("Better Auth vertical slice", () => {
     expect((await getMe(instance, cookieHeader(loginResponse))).status).toBe(200);
   });
 
-  it("returns readable signup policy and stable Better Auth errors", async () => {
+  it("closes the public signup policy after the bootstrap account", async () => {
     const instance = await api();
     const policyResponse = await fetch(`${instance.baseUrl}/api/v1/auth/policy`);
 
@@ -112,10 +139,14 @@ describe("Better Auth vertical slice", () => {
     });
 
     expect((await signUp(instance, "errors@ohhike.local")).status).toBe(200);
-    const duplicateResponse = await signUp(instance, "errors@ohhike.local");
-    expect(duplicateResponse.status).toBe(422);
-    expect(authServiceErrorResponseSchema.parse(await duplicateResponse.json()).code).toBe(
-      "USER_ALREADY_EXISTS_USE_ANOTHER_EMAIL",
+    const closedPolicy = await fetch(`${instance.baseUrl}/api/v1/auth/policy`);
+    expect(authPolicyResponseSchema.parse(await closedPolicy.json()).data.signUpEnabled).toBe(
+      false,
+    );
+    const secondSignup = await signUp(instance, "second@ohhike.local");
+    expect(secondSignup.status).toBe(400);
+    expect(authServiceErrorResponseSchema.parse(await secondSignup.json()).code).toBe(
+      "EMAIL_PASSWORD_SIGN_UP_DISABLED",
     );
 
     const invalidLoginResponse = await fetch(`${instance.baseUrl}/api/auth/sign-in/email`, {
@@ -132,20 +163,35 @@ describe("Better Auth vertical slice", () => {
     );
   });
 
+  it("accepts only one concurrent bootstrap signup", async () => {
+    const instance = await api();
+    const responses = await Promise.all([
+      signUp(instance, "race-one@ohhike.local"),
+      signUp(instance, "race-two@ohhike.local"),
+    ]);
+
+    expect(responses.map(({ status }) => status).sort()).toEqual([200, 400]);
+    const [userCount] = await instance.database.db.select({ value: count() }).from(user);
+    expect(userCount?.value).toBe(1);
+  });
+
   it("creates isolated defaults for two real users", async () => {
     const instance = await api({ environment: { DEFAULT_TIMEZONE: "Europe/Istanbul" } });
     const firstSignup = await signUp(instance, "one@ohhike.local");
-    const secondSignup = await signUp(instance, "two@ohhike.local");
-    const firstMe = meResponseSchema.parse(
-      await (await getMe(instance, cookieHeader(firstSignup))).json(),
-    ).data;
+    const firstCookie = cookieHeader(firstSignup);
+    const secondCreate = await createUserFromSettings(instance, firstCookie, "two@ohhike.local");
+    expect(secondCreate.status).toBe(201);
+    const secondLogin = await signIn(instance, "two@ohhike.local");
+    const firstMe = meResponseSchema.parse(await (await getMe(instance, firstCookie)).json()).data;
     const secondMe = meResponseSchema.parse(
-      await (await getMe(instance, cookieHeader(secondSignup))).json(),
+      await (await getMe(instance, cookieHeader(secondLogin))).json(),
     ).data;
 
     expect(firstMe.user.id).not.toBe(secondMe.user.id);
     expect(firstMe.preferences.timezone).toBe("Europe/Istanbul");
     expect(secondMe.preferences.timezone).toBe("Europe/Istanbul");
+    expect(firstMe.capabilities.manageUsers).toBe(true);
+    expect(secondMe.capabilities.manageUsers).toBe(false);
 
     const [userCount] = await instance.database.db.select({ value: count() }).from(user);
     const [preferenceCount] = await instance.database.db
@@ -158,9 +204,11 @@ describe("Better Auth vertical slice", () => {
   it("updates only the authenticated user's validated preferences", async () => {
     const instance = await api({ environment: { DEFAULT_TIMEZONE: "UTC" } });
     const firstSignup = await signUp(instance, "preferences-one@ohhike.local");
-    const secondSignup = await signUp(instance, "preferences-two@ohhike.local");
     const firstCookie = cookieHeader(firstSignup);
-    const secondCookie = cookieHeader(secondSignup);
+    expect(
+      (await createUserFromSettings(instance, firstCookie, "preferences-two@ohhike.local")).status,
+    ).toBe(201);
+    const secondCookie = cookieHeader(await signIn(instance, "preferences-two@ohhike.local"));
 
     const updateResponse = await fetch(`${instance.baseUrl}/api/v1/me/preferences`, {
       body: JSON.stringify({ theme: "dark", timezone: "Europe/Istanbul" }),
@@ -237,5 +285,55 @@ describe("Better Auth vertical slice", () => {
     expect(authServiceErrorResponseSchema.parse(await signupResponse.json()).code).toBe(
       "EMAIL_PASSWORD_SIGN_UP_DISABLED",
     );
+  });
+
+  it("lets only the instance owner list and create users without creating a session for them", async () => {
+    const instance = await api();
+    const ownerSignup = await signUp(instance, "owner@ohhike.local", "Instance Owner");
+    const ownerCookie = cookieHeader(ownerSignup);
+    const createResponse = await createUserFromSettings(
+      instance,
+      ownerCookie,
+      "member@ohhike.local",
+      "Instance Member",
+    );
+
+    expect(createResponse.status).toBe(201);
+    expect(managedUserResponseSchema.parse(await createResponse.json()).data).toMatchObject({
+      email: "member@ohhike.local",
+      name: "Instance Member",
+    });
+    expect(instance.database.sqlite.prepare("SELECT COUNT(*) AS value FROM session").get()).toEqual(
+      {
+        value: 1,
+      },
+    );
+
+    const listResponse = await fetch(`${instance.baseUrl}/api/v1/users`, {
+      headers: { cookie: ownerCookie },
+    });
+    expect(listResponse.status).toBe(200);
+    expect(managedUserListResponseSchema.parse(await listResponse.json()).data).toHaveLength(2);
+
+    const memberCookie = cookieHeader(await signIn(instance, "member@ohhike.local"));
+    const forbiddenResponse = await createUserFromSettings(
+      instance,
+      memberCookie,
+      "forbidden@ohhike.local",
+    );
+    expect(forbiddenResponse.status).toBe(403);
+    expect(apiErrorResponseSchema.parse(await forbiddenResponse.json()).error.code).toBe(
+      "USER_MANAGEMENT_FORBIDDEN",
+    );
+
+    const duplicateResponse = await createUserFromSettings(
+      instance,
+      ownerCookie,
+      "member@ohhike.local",
+    );
+    expect(duplicateResponse.status).toBe(409);
+    expect(apiErrorResponseSchema.parse(await duplicateResponse.json()).error.fieldErrors).toEqual({
+      email: "Bu e-posta adresi zaten kullanılıyor.",
+    });
   });
 });

@@ -1,8 +1,9 @@
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Alert, Button, Card, Field, Section, Select } from "@ohhike/ui";
-import { CheckCircle2, UserRound } from "lucide-react";
+import { ArrowRight, CheckCircle2, UserRound, UsersRound } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import { useForm } from "react-hook-form";
+import { Link } from "react-router-dom";
 
 import { useTheme } from "@/app/theme/theme-context";
 import { useSession } from "@/features/auth/session-context";
@@ -72,6 +73,27 @@ export function SettingsPage() {
           </div>
         </Card>
       </Section>
+
+      {me.capabilities.manageUsers ? (
+        <Section
+          description="Bu instance'a erişebilecek hesapları yalnızca instance sahibi yönetir."
+          title="Kullanıcı yönetimi"
+        >
+          <Card className="settings-management" padding="compact">
+            <div className="settings-management__icon" aria-hidden="true">
+              <UsersRound size={20} />
+            </div>
+            <div className="settings-management__copy">
+              <strong>Kullanıcılar</strong>
+              <span>Kayıtlı hesapları gör ve yeni kullanıcı oluştur.</span>
+            </div>
+            <Link className="settings-management__link" to="/settings/users">
+              Yönet
+              <ArrowRight aria-hidden="true" size={16} />
+            </Link>
+          </Card>
+        </Section>
+      ) : null}
 
       <Section
         description="Tema ve saat dilimi hesabına kaydedilir; yeniden girişte aynı kalır."

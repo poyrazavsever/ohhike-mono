@@ -203,6 +203,12 @@ export function AuthPage({ mode }: AuthPageProps) {
   const state = location.state as AuthLocationState | null;
   const destination = safeDestination(state?.from);
   const isLogin = mode === "login";
+  const policy = useQuery({
+    queryFn: getAuthPolicy,
+    queryKey: ["auth", "policy"],
+    retry: 1,
+    staleTime: 15_000,
+  });
 
   if (session.status === "authenticated") return <Navigate replace to={destination} />;
 
@@ -236,12 +242,14 @@ export function AuthPage({ mode }: AuthPageProps) {
           ) : (
             <SignUpForm destination={destination} />
           )}
-          <p className="auth-card__switch">
-            {isLogin ? "Henüz hesabın yok mu?" : "Zaten hesabın var mı?"}{" "}
-            <Link to={isLogin ? "/auth/sign-up" : "/auth/login"}>
-              {isLogin ? "Hesap oluştur" : "Giriş yap"}
-            </Link>
-          </p>
+          {!isLogin || policy.data?.signUpEnabled ? (
+            <p className="auth-card__switch">
+              {isLogin ? "Henüz hesabın yok mu?" : "Zaten hesabın var mı?"}{" "}
+              <Link to={isLogin ? "/auth/sign-up" : "/auth/login"}>
+                {isLogin ? "Hesap oluştur" : "Giriş yap"}
+              </Link>
+            </p>
+          ) : null}
         </Card>
       </div>
     </main>

@@ -1,0 +1,119 @@
+.settings-users-page {
+  display: grid;
+  gap: var(--space-8);
+  max-width: var(--content-md);
+}
+
+.settings-users-page__back {
+  align-items: center;
+  color: var(--muted-foreground);
+  display: inline-flex;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--space-2);
+  justify-self: start;
+  text-decoration: none;
+}
+
+.settings-users-page__back:hover {
+  color: var(--foreground);
+}
+
+.settings-users-page__back:focus-visible {
+  border-radius: var(--radius-sm);
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+
+.settings-user-form-card form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.settings-user-form-grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.settings-user-form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settings-user-saved-copy {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+.settings-user-list {
+  display: grid;
+}
+
+.settings-user-row {
+  align-items: center;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  min-height: 4.75rem;
+  padding: var(--space-3) var(--space-4);
+}
+
+.settings-user-row + .settings-user-row {
+  border-top: 1px solid var(--border);
+}
+
+.settings-user-row__icon {
+  align-items: center;
+  background: var(--primary-soft);
+  border-radius: var(--radius-md);
+  color: var(--primary-emphasis);
+  display: flex;
+  height: var(--control-md);
+  justify-content: center;
+  width: var(--control-md);
+}
+
+.settings-user-row__identity {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.settings-user-row__identity > span {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.settings-user-row__identity small,
+.settings-user-row time {
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+}
+
+.settings-user-row__identity small {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@media (max-width: 44rem) {
+  .settings-user-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-user-form-actions .oh-button {
+    width: 100%;
+  }
+
+  .settings-user-row {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .settings-user-row time {
+    grid-column: 2;
+  }
+}

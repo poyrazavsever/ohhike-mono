@@ -21,6 +21,53 @@
   width: var(--control-lg);
 }
 
+.settings-management {
+  align-items: center;
+  display: grid;
+  gap: var(--space-3);
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.settings-management__icon {
+  align-items: center;
+  background: var(--primary-soft);
+  border-radius: var(--radius-md);
+  color: var(--primary-emphasis);
+  display: flex;
+  height: var(--control-lg);
+  justify-content: center;
+  width: var(--control-lg);
+}
+
+.settings-management__copy {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.settings-management__copy span {
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+}
+
+.settings-management__link {
+  align-items: center;
+  background: var(--primary-soft);
+  border-radius: var(--radius-md);
+  color: var(--primary-emphasis);
+  display: inline-flex;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--space-2);
+  min-height: var(--control-md);
+  padding: 0 var(--space-4);
+  text-decoration: none;
+}
+
+.settings-management__link:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+
 .settings-profile > div:last-child {
   display: grid;
   gap: var(--space-1);
@@ -72,5 +119,14 @@
 
   .settings-preferences__actions .oh-button {
     width: 100%;
+  }
+
+  .settings-management {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+
+  .settings-management__link {
+    grid-column: 1 / -1;
+    justify-content: center;
   }
 }

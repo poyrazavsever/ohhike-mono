@@ -5,7 +5,14 @@ import { RouteErrorPage } from "@/pages/RouteErrorPage";
 import { AuthPage } from "@/pages/auth/AuthPage";
 import { AppShell } from "@/widgets/app-shell/AppShell";
 
-import { NutritionRoute, RecordsRoute, SettingsRoute, TodayRoute, WeekRoute } from "./LazyRoutes";
+import {
+  NutritionRoute,
+  RecordsRoute,
+  SettingsRoute,
+  SettingsUsersRoute,
+  TodayRoute,
+  WeekRoute,
+} from "./LazyRoutes";
 
 export const appRoutes: RouteObject[] = [
   {
@@ -36,6 +43,10 @@ export const appRoutes: RouteObject[] = [
       {
         path: "settings",
         element: <SettingsRoute />,
+      },
+      {
+        path: "settings/users",
+        element: <SettingsUsersRoute />,
       },
     ],
   },

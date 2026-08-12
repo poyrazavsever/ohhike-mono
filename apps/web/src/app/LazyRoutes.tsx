@@ -14,6 +14,11 @@ const WeekPage = lazy(() =>
 const SettingsPage = lazy(() =>
   import("@/pages/settings/SettingsPage").then((module) => ({ default: module.SettingsPage })),
 );
+const SettingsUsersPage = lazy(() =>
+  import("@/pages/settings/SettingsUsersPage").then((module) => ({
+    default: module.SettingsUsersPage,
+  })),
+);
 const NutritionPage = lazy(() =>
   import("@/pages/nutrition/NutritionPage").then((module) => ({ default: module.NutritionPage })),
 );
@@ -36,6 +41,10 @@ export function WeekRoute() {
 
 export function SettingsRoute() {
   return fallback(<SettingsPage />);
+}
+
+export function SettingsUsersRoute() {
+  return fallback(<SettingsUsersPage />);
 }
 
 export function NutritionRoute() {

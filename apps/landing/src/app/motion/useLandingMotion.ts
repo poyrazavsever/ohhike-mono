@@ -10,17 +10,22 @@ export function useLandingMotion() {
 
     root.classList.add("motion-ready");
 
-    let introFrame = 0;
+    let introPrepareFrame = 0;
+    let introRunFrame = 0;
     if (!prefersReducedMotion) {
       root.classList.add("intro-ready");
-      introFrame = window.requestAnimationFrame(() => root.classList.add("intro-running"));
+      introPrepareFrame = window.requestAnimationFrame(() => {
+        void root.offsetWidth;
+        introRunFrame = window.requestAnimationFrame(() => root.classList.add("intro-running"));
+      });
     }
 
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
       elements.forEach((element) => element.classList.add("is-visible"));
 
       return () => {
-        window.cancelAnimationFrame(introFrame);
+        window.cancelAnimationFrame(introPrepareFrame);
+        window.cancelAnimationFrame(introRunFrame);
         root.classList.remove("intro-ready", "intro-running");
         root.classList.remove("motion-ready");
       };
@@ -41,7 +46,8 @@ export function useLandingMotion() {
     elements.forEach((element) => observer.observe(element));
 
     return () => {
-      window.cancelAnimationFrame(introFrame);
+      window.cancelAnimationFrame(introPrepareFrame);
+      window.cancelAnimationFrame(introRunFrame);
       observer.disconnect();
       root.classList.remove("intro-ready", "intro-running");
       root.classList.remove("motion-ready");

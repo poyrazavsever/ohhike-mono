@@ -65,9 +65,8 @@ describe("nutrition HTTP API", () => {
       first.cookie,
       "/foods?query=po%C5%9Fe&limit=6",
     );
-    const refreshedFoods = foodCatalogResponseSchema.parse(
-      await refreshedFoodsResponse.json(),
-    ).data.items;
+    const refreshedFoods = foodCatalogResponseSchema.parse(await refreshedFoodsResponse.json()).data
+      .items;
     expect(refreshedFoods.some((item) => item.name === "Poşe yumurta")).toBe(true);
 
     const food = foods[0]!;

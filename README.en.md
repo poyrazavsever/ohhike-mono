@@ -92,6 +92,25 @@ pnpm db:restore /path/backup.sqlite /path/new-database.sqlite
 
 Restore never overwrites an existing target database. See the [SQLite Backup and Restore Guide](Ohhike%20Obsidian%20Vault/50%20Rehberler/Rehber%20-%20SQLite%20Yedekleme%20ve%20Geri%20Yükleme.md) for the complete operational sequence.
 
+## Self-host deployment
+
+The Docker Compose package runs the API, Web App, and Landing images together with an explicit migration gate, health checks, and a persistent SQLite volume:
+
+```bash
+pnpm selfhost:init
+# Replace the origins in .env.selfhost with your production HTTPS URLs.
+pnpm selfhost:build
+pnpm selfhost:up
+```
+
+Run the full clean-install, authentication, persistence, backup, and restore chain against an ephemeral instance:
+
+```bash
+pnpm selfhost:smoke
+```
+
+See the [Self-host Guide](docs/SELF_HOSTING.md) for the production topology, reverse proxy, upgrades, and recovery procedures.
+
 ## Development commands
 
 ```bash
@@ -143,6 +162,8 @@ pnpm vault:check
 ```
 
 See [AGENTS.md](AGENTS.md) for the complete repository working agreement.
+
+The vulnerability reporting process and operator responsibilities are documented in [SECURITY.md](SECURITY.md).
 
 ## Core documents
 

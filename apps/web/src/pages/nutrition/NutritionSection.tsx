@@ -183,11 +183,7 @@ function NutritionFormDialog({
   );
 }
 
-function DeleteNutritionDialog({
-  onDelete,
-}: {
-  onDelete: () => Promise<void>;
-}) {
+function DeleteNutritionDialog({ onDelete }: { onDelete: () => Promise<void> }) {
   const [open, setOpen] = useState(false);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string>();

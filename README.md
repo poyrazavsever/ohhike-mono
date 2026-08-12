@@ -92,6 +92,25 @@ pnpm db:restore /path/backup.sqlite /path/new-database.sqlite
 
 Restore komutu mevcut hedef veritabanını ezmez. Ayrıntılı operasyon sırası için [SQLite Yedekleme ve Geri Yükleme Rehberi](Ohhike%20Obsidian%20Vault/50%20Rehberler/Rehber%20-%20SQLite%20Yedekleme%20ve%20Geri%20Yükleme.md) kullanılmalıdır.
 
+## Self-host kurulumu
+
+Docker Compose paketi API, Web App ve Landing image'larını; migration kapısını, healthcheck'leri ve kalıcı SQLite volume'unu birlikte kurar:
+
+```bash
+pnpm selfhost:init
+# Production için .env.selfhost içindeki origin değerlerini HTTPS adreslerinle güncelle.
+pnpm selfhost:build
+pnpm selfhost:up
+```
+
+Temiz kurulum, auth, veri kalıcılığı, backup ve restore zincirini geçici bir instance üzerinde doğrulamak için:
+
+```bash
+pnpm selfhost:smoke
+```
+
+Production topolojisi, reverse proxy, upgrade ve recovery adımları için [Self-host Rehberi](docs/SELF_HOSTING.md) kaynak alınmalıdır.
+
 ## Geliştirme komutları
 
 ```bash
@@ -143,6 +162,8 @@ pnpm vault:check
 ```
 
 Detaylı çalışma sözleşmesi için [AGENTS.md](AGENTS.md) dosyasına bakabilirsin.
+
+Güvenlik açığı bildirim süreci ve operatör sorumlulukları [SECURITY.md](SECURITY.md) içinde belgelenir.
 
 ## Temel belgeler
 

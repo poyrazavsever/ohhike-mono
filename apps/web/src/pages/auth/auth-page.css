@@ -24,8 +24,12 @@
   outline-offset: 3px;
 }
 
-.auth-page__brand img {
+.auth-page__brand img,
+.auth-page__brand .brand-logo {
   height: 2rem;
+}
+
+.auth-page__brand img {
   object-fit: contain;
   width: auto;
 }

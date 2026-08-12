@@ -1,4 +1,3 @@
-import logoWithText from "@brand/logo/logoWtext-web.png";
 import { Button, IconButton, Sheet } from "@ohhike/ui";
 import { LogOut, Menu } from "lucide-react";
 import { useState } from "react";
@@ -9,6 +8,7 @@ import { authClient } from "@/features/auth/auth-client";
 import { getAuthErrorMessage } from "@/features/auth/auth-errors";
 import { useSession } from "@/features/auth/session-context";
 import { ConnectionStatus } from "@/features/connectivity/ConnectionStatus";
+import { BrandLogo } from "@/shared/brand/BrandLogo";
 import { getRouteTitle, navigationItems } from "@/shared/navigation/navigation";
 
 import "./app-shell.css";
@@ -16,7 +16,7 @@ import "./app-shell.css";
 function Brand() {
   return (
     <NavLink aria-label="Ohhike ana sayfa" className="app-brand" to="/">
-      <img alt="" className="app-brand__logo" src={logoWithText} />
+      <BrandLogo className="app-brand__logo" />
     </NavLink>
   );
 }

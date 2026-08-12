@@ -55,10 +55,6 @@
   width: 10.5rem;
 }
 
-:root[data-theme="dark"] .app-brand__logo {
-  filter: brightness(0) invert(1);
-}
-
 .app-navigation {
   display: flex;
   flex: 1;

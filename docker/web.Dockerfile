@@ -32,6 +32,7 @@ COPY packages/contracts packages/contracts
 COPY packages/design-tokens packages/design-tokens
 COPY packages/ui packages/ui
 COPY assets/logo/logoWtext-web.png assets/logo/logoWtext-web.png
+COPY assets/logo/logoWtextWhite-web.png assets/logo/logoWtextWhite-web.png
 COPY assets/maskotlar/elleIsaretEtme-web.png assets/maskotlar/elleIsaretEtme-web.png
 
 RUN pnpm --filter @ohhike/web build

@@ -1,4 +1,3 @@
-import logoWithText from "@brand/logo/logoWtext-web.png";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { Alert, Button, Card, Field, Input, Skeleton } from "@ohhike/ui";
 import { useQuery } from "@tanstack/react-query";
@@ -18,6 +17,7 @@ import {
 } from "@/features/auth/auth-form-schema";
 import { getAuthPolicy } from "@/features/auth/auth-service";
 import { useSession } from "@/features/auth/session-context";
+import { BrandLogo } from "@/shared/brand/BrandLogo";
 
 import "./auth-page.css";
 
@@ -210,7 +210,7 @@ export function AuthPage({ mode }: AuthPageProps) {
     <main className="auth-page" id="main-content">
       <header className="auth-page__header">
         <Link aria-label="Ohhike" className="auth-page__brand" to="/">
-          <img alt="" src={logoWithText} />
+          <BrandLogo />
         </Link>
         <ThemeToggle />
       </header>

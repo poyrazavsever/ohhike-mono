@@ -110,3 +110,19 @@ img {
     scroll-behavior: auto !important;
   }
 }
+/* Brand artwork switches as an asset; the dark logo is never color-filtered. */
+.brand-logo {
+  display: inline-flex;
+}
+
+.brand-logo__image--dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .brand-logo__image--light {
+  display: none;
+}
+
+:root[data-theme="dark"] .brand-logo__image--dark {
+  display: block;
+}

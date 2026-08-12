@@ -2,10 +2,10 @@
 id: sistem-self-host-operasyon
 baslik: Self-host Operasyon Tasarımı
 tip: sistem
-durum: planlandi
+durum: aktif
 alan: platform
-guncellenme: 2026-08-11
-ozet: Ohhike instance kurulum, yapılandırma, volume, health, yedekleme ve yükseltme sözleşmesini planlar.
+guncellenme: 2026-08-12
+ozet: Ohhike instance yapılandırma, health, migration, çalışan yedekleme ve geri yükleme sözleşmesini tutar.
 ---
 
 # Self-host Operasyon Tasarımı
@@ -35,12 +35,13 @@ Platforma özgü Helm/Kubernetes paketi MVP değildir.
 | Kayıt | log level | Varsayılan info, secret/body redaction. |
 | Kayıt politikası | signup açık/kapalı | Instance sahibinin kontrolünde. |
 
-Gerçek env adları backend bootstrap ile kesinleşir ve `.env.example` kaynak gerçekliği olur.
+Gerçek env adları `.env.example` kaynak gerçekliğindedir. Faz 7 itibarıyla `RATE_LIMIT_MAX` ve `RATE_LIMIT_WINDOW_SECONDS` production API limitini yapılandırır.
 
 ## Health modeli
 
 - **Liveness:** process cevap veriyor; DB sorgusu gibi pahalı bağımlılık içermez.
 - **Readiness:** DB açılabiliyor, migration sürümü uygun ve gerekli yapılandırma geçerli.
+- Readiness `schemaVersion` ve `expectedSchemaVersion` taşır; eksik/eski sürüm `pending`, uygulamadan yeni sürüm `incompatible` olur.
 - Health yanıtı secret, dosya sistemi ayrıntısı veya kullanıcı sayısı sızdırmaz.
 
 ## Veri yolları
@@ -57,10 +58,10 @@ Host volume bütün SQLite yan dosyalarını kapsar. Yalnızca ana `.sqlite` dos
 
 ## Yedekleme
 
-- SQLite online backup API veya doğrulanmış database backup komutu kullanılır.
+- `pnpm db:backup [hedef]` SQLite online backup API'sini kullanır.
 - Yedek metadata'sı uygulama ve schema sürümünü taşır.
 - Operatöre şifreleme ve uzak kopya sorumluluğu açıkça anlatılır.
-- Backup başarılı mesajı dosyanın oluşması ve integrity kontrolü sonrası verilir.
+- Backup başarılı mesajı dosyanın oluşması, `PRAGMA integrity_check` ve şema sürümü kontrolü sonrası verilir; `.metadata.json` sidecar'ı oluşur.
 - Otomatik retention MVP sonrası olabilir; manuel komut P0'dır.
 
 ## Geri yükleme
@@ -74,11 +75,14 @@ Host volume bütün SQLite yan dosyalarını kapsar. Yalnızca ana `.sqlite` dos
 
 Geri yükleme release öncesi temiz ortamda prova edilmedikçe belgelenmiş sayılmaz.
 
+Çalışan komut `pnpm db:restore <yedek> <temiz-hedef>` biçimindedir. Var olan hedefi ezmez ve yalnız uygulamayla eşit şema sürümünü kabul eder. Ayrıntılı sıra [[50 Rehberler/Rehber - SQLite Yedekleme ve Geri Yükleme|SQLite Yedekleme ve Geri Yükleme Rehberi]] içindedir.
+
 ## Upgrade
 
 - Image tag sabitlenebilir olmalı; yalnızca `latest` tavsiye edilmez.
 - Release notu migration, config ve breaking değişikliği açıklar.
 - Upgrade sırası: release notu → yedek → image çek → migration/start → readiness → smoke.
+- Migration startup'ta örtük değildir; API başlamadan `pnpm db:migrate` açıkça çalıştırılır.
 - Otomatik geri dönüş migration geri uyumluluğu yoksa vaat edilmez.
 
 ## İlk kullanıcı ve kayıt
@@ -90,3 +94,5 @@ Public instance'da sınırsız açık signup güvenli varsayılan değildir. Ada
 3. Invite-only.
 
 Ürün ve Better Auth spike'ı sonrası ayrı karar gerekir.
+
+Karar kaynağı: [[70 Kararlar/ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası|ADR-0014]].

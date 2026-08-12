@@ -16,6 +16,7 @@ ozet: Monorepo dizinlerinin sahipliğini ve bağımlılık yönlerini tanımlar.
 | `apps/web` | React ürün istemcisi. |
 | `apps/mobile` | React Native istemci. |
 | `apps/api` | Express API, auth ve SQLite erişimi. |
+| `apps/api/catalog` | API'nin beslenme katalog kaynakları ve ileride üretilecek import girdileri. |
 | `packages/design-tokens` | Platformlar arası semantik tasarım değerleri. |
 | `packages/ui` | Landing ve web için ortak React UI. |
 | `packages/contracts` | API istek, yanıt ve doğrulama sözleşmeleri. |

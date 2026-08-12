@@ -2,9 +2,9 @@
 id: plan-web-api-paralel-gelistirme
 baslik: Plan - Web ve API Paralel Geliştirme
 tip: plan
-durum: planlandi
+durum: aktif
 alan: sistem
-guncellenme: 2026-08-11
+guncellenme: 2026-08-12
 ozet: Web shell ile başlayan, API foundation ile devam eden ve feature dilimlerini iki hat üzerinde paralel yürüten uygulama planıdır.
 ---
 
@@ -26,6 +26,25 @@ Web shell ve UI temeli
 
 Atomik iş listesi [[60 Planlar/Görevler - Web ve API MVP Backlog|Görevler - Web ve API MVP Backlog]] notundadır.
 
+## Uygulama durumu — 2026-08-11
+
+- Faz 0 tamamlandı: web/API runtime, SQLite/Drizzle, contract ve kalite kararları `ADR-0006..0009` ile kilitlendi; gerçek geçici SQLite migration/CRUD spike'ı geçti.
+- Faz 1 kod teslimatı tamamlandı: Vite web runtime, route'lar, responsive shell, tema, UI primitive'leri, error/404 ve component testleri çalışıyor.
+- Otomatik kapılar geçti: lint, typecheck, 8 component/shell testi ve production build.
+- Faz 2 tamamlandı: Express/app factory, env/log/error/güvenlik, gerçek SQLite migration, system endpoint contract'ları, web API client ve gerçek SystemStatus bağlantısı çalışıyor.
+- API 9 test, web 8 test ve web→gerçek Express→geçici SQLite smoke testi geçti; mock servis veya sahte health yanıtı yok.
+- Bu çalışma ortamında bağlı tarayıcı bulunmadığından responsive görsel/konsol turu kullanıcı kabul maddesi olarak açık; container üst sınırı kullanıcı geri bildirimiyle 1536px'e genişletildi.
+- Faz 3 tamamlandı: Better Auth/Drizzle schema, signup/login/session/logout, `/me`, preference default'u, protected web shell ve gerçek web→Express→SQLite auth smoke testi çalışıyor.
+- Production-benzeri test yanlış origin'i reddediyor; doğru origin yanıtı Secure/HTTP-only/SameSite cookie taşıyor. İki kullanıcı gerçek Better Auth üzerinden izole preference satırı alıyor.
+- Faz 4 tamamlandı: Activity/Today contract'ları, `0002` SQLite migration'ı, CRUD/Today endpoint'leri, web Bugün + Kayıtlar ekranları ve gerçek web→Express→SQLite activity smoke testi çalışıyor.
+- Activity sahiplik, invalid domain veri, DB constraint ve DST Today senaryoları gerçek geçici SQLite testleriyle kapsandı.
+- Faz 5 tamamlandı: Week/PlanItem/Today v2 contract'ları, `0003` SQLite migration'ı, planning CRUD/complete/move endpoint'leri, web Haftam + Bugün plan section'ı ve gerçek web→Express→SQLite planning smoke testi çalışıyor.
+- Planning sahiplik, Pazartesi weekStart, hafta dışı move, complete UTC ve Today v2 yansıması gerçek geçici SQLite testleriyle kapsandı.
+- Faz 6 tamamlandı: Nutrition/Today v3 contract'ları, `0004` migration'ı, sahiplik korumalı CRUD, dürüst kalori özeti ve web Bugün beslenme bölümü gerçek servisle çalışıyor.
+- Note-only, calorie-only, karma kayıt, invalid content, DB constraint, iki kullanıcı sahipliği ve Today v3 boş domain davranışı gerçek SQLite testleriyle kapsandı.
+- Faz 7 kod ve otomatik kabul tamamlandı: preference/profile, tema-timezone senkronu, offline/session/retry, route split, API güvenliği, şema readiness, backup/restore, query/busy, P0 matrisi ve restart kalıcılığı çalışıyor.
+- `W-064` için kod kırılımları ve component a11y testleri geçti; bu ortamda bağlı tarayıcı bulunmadığından 320–1440/200% zoom/light-dark/klavye görsel turu manuel kabul olarak açık.
+
 ## Kapsam
 
 Bu plan yalnız `apps/web`, `apps/api` ve bunların kullandığı `packages/contracts`, `packages/ui`, `packages/config`, `packages/design-tokens`, `tooling` alanlarını kapsar.
@@ -43,11 +62,11 @@ Landing, web/API çekirdeği kararlı hale geldikten sonra; mobile ise web/API P
 
 ### Üç hat
 
-| Hat | Sorumluluk | Kaynak gerçeklik |
-| --- | --- | --- |
-| Web | App shell, sayfa/bileşen state'leri, erişilebilirlik, API adapter ve kullanıcı kabulü. | Web App Durumu + design system. |
-| API | Express, auth, domain kuralları, SQLite, güvenlik ve operasyon. | Backend Durumu + sistem tasarımı. |
-| Contract/Integration | Runtime şema, örnek payload, hata kodu ve uçtan uca kabul. | `@ohhike/contracts` + API Tasarım Sözleşmesi. |
+| Hat                  | Sorumluluk                                                                             | Kaynak gerçeklik                              |
+| -------------------- | -------------------------------------------------------------------------------------- | --------------------------------------------- |
+| Web                  | App shell, sayfa/bileşen state'leri, erişilebilirlik, API adapter ve kullanıcı kabulü. | Web App Durumu + design system.               |
+| API                  | Express, auth, domain kuralları, SQLite, güvenlik ve operasyon.                        | Backend Durumu + sistem tasarımı.             |
+| Contract/Integration | Runtime şema, örnek payload, hata kodu ve uçtan uca kabul.                             | `@ohhike/contracts` + API Tasarım Sözleşmesi. |
 
 ### Bir feature'ın ritmi
 
@@ -83,16 +102,16 @@ Web ile API bütün faz boyunca sınırsız paralel gitmez. Contract onayından 
 
 ## Faz özeti
 
-| Faz | Web hattı | API hattı | Ortak çıkış |
-| --- | --- | --- | --- |
-| 0 | Stack/route/test kararı | DB/auth/test kararı | ADR ve repo kalite sözleşmesi. |
-| 1 | App shell, header, sidebar, theme, primitive'ler | Yalnız hazırlık/spike | Responsive statik ürün kabuğu. |
-| 2 | Gerçek API client ve sistem durumu | Express/env/log/error/health/DB foundation | Web gerçek `/health` yanıtını gösterir. |
-| 3 | Auth ekranları ve session guard | Better Auth ve sahiplik temeli | Signup/login/logout uçtan uca. |
-| 4 | Bugün v1 + aktivite CRUD UI | Activity domain + Today v1 | Aktivite tam dikey dilimi. |
-| 5 | Haftalık plan UI | Planning domain + Today v2 | Planla, taşı, tamamla. |
-| 6 | Beslenme UI + Bugün v3 | Nutrition domain + birleşik query | Günlük birleşik görünüm. |
-| 7 | Ayarlar, hata ve erişilebilirlik hardening | Güvenlik, backup, operasyon hardening | Web/API MVP release adayı. |
+| Faz | Web hattı                                        | API hattı                                  | Ortak çıkış                             |
+| --- | ------------------------------------------------ | ------------------------------------------ | --------------------------------------- |
+| 0   | Stack/route/test kararı                          | DB/auth/test kararı                        | ADR ve repo kalite sözleşmesi.          |
+| 1   | App shell, header, sidebar, theme, primitive'ler | Yalnız hazırlık/spike                      | Responsive statik ürün kabuğu.          |
+| 2   | Gerçek API client ve sistem durumu               | Express/env/log/error/health/DB foundation | Web gerçek `/health` yanıtını gösterir. |
+| 3   | Auth ekranları ve session guard                  | Better Auth ve sahiplik temeli             | Signup/login/logout uçtan uca.          |
+| 4   | Bugün v1 + aktivite CRUD UI                      | Activity domain + Today v1                 | Aktivite tam dikey dilimi.              |
+| 5   | Haftalık plan UI                                 | Planning domain + Today v2                 | Planla, taşı, tamamla.                  |
+| 6   | Beslenme UI + Bugün v3                           | Nutrition domain + birleşik query          | Günlük birleşik görünüm.                |
+| 7   | Ayarlar, hata ve erişilebilirlik hardening       | Güvenlik, backup, operasyon hardening      | Web/API MVP release adayı.              |
 
 ---
 
@@ -224,11 +243,11 @@ Contract hattı önce health şemasını yayınlar. API gerçek endpoint'i ve in
 
 ### Bağlantı sonrası paralel tamamlama
 
-| Web | API |
-| --- | --- |
-| Login/signup sayfaları ve bütün form state'leri. | Better Auth schema, adapter ve route entegrasyonu. |
-| Session provider/query ve protected route. | Cookie, origin, CORS ve CSRF davranışı. |
-| Logout ve session-expired deneyimi. | `GET /me` ve preference başlangıcı. |
+| Web                                                             | API                                                                 |
+| --------------------------------------------------------------- | ------------------------------------------------------------------- |
+| Login/signup sayfaları ve bütün form state'leri.                | Better Auth schema, adapter ve route entegrasyonu.                  |
+| Session provider/query ve protected route.                      | Cookie, origin, CORS ve CSRF davranışı.                             |
+| Logout ve session-expired deneyimi.                             | `GET /me` ve preference başlangıcı.                                 |
 | Form primitive testleri; auth davranışı gerçek servisli E2E'de. | Gerçek test SQLite'ında iki kullanıcı ve auth integration testleri. |
 
 ### Entegrasyon sırası
@@ -246,6 +265,8 @@ Contract hattı önce health şemasını yayınlar. API gerçek endpoint'i ve in
 ## Faz 4 — Bugün v1 ve aktivite CRUD
 
 Bu ilk gerçek ürün dilimidir.
+
+Teslim durumu — 2026-08-11: Kod teslimatı tamamlandı. `ACT-01..05` activity oluşturma, listeleme/gün detayı, custom tür, düzenleme ve silme davranışları web + API üzerinde gerçek servisle çalışıyor. Light/dark, klavye, zoom ve bağlı tarayıcı görsel turu manuel kabul maddesi olarak açık.
 
 ### Contract önce
 
@@ -290,6 +311,8 @@ Bu ilk gerçek ürün dilimidir.
 
 ## Faz 5 — Haftalık plan ve Bugün v2
 
+Teslim durumu — 2026-08-11: Kod teslimatı tamamlandı. `PLN-01..04` haftalık plan görüntüleme, plan item CRUD, completion state ve günler arası taşıma davranışları web + API üzerinde gerçek servisle çalışıyor. Light/dark, klavye, zoom ve bağlı tarayıcı görsel turu manuel kabul maddesi olarak açık.
+
 ### Contract önce
 
 - Week response, PlanItem CRUD ve complete/move mutation.
@@ -328,6 +351,8 @@ Bu ilk gerçek ürün dilimidir.
 
 ## Faz 6 — Beslenme ve Bugün v3
 
+Teslim durumu — 2026-08-11: Kod teslimatı tamamlandı. Eski serbest nutrition entry contract'ı ve eksik kaloriyi sıfır saymayan Today v3 görünümü web + API üzerinde gerçek servisle çalıştı. Ayrı yapısal öğün deneyimi daha sonra Faz 8 ile bu web yüzeyinin yerini aldı; API contract'ı geriye uyumluluk için korunuyor.
+
 ### Contract önce
 
 - Nutrition entry CRUD.
@@ -357,7 +382,7 @@ Bu ilk gerçek ürün dilimidir.
 
 ### Çıkış kapısı
 
-- PRD `NUT-01..03` geçer.
+- Serbest nutrition entry CRUD ve Today v3 contract'ı geçer.
 - Eksik veri dürüst gösterilir; tıbbi öneri üretilmez.
 - Bugün endpoint'i kısmi domain boşluğunda kararlı response verir.
 
@@ -393,6 +418,32 @@ Bu ilk gerçek ürün dilimidir.
 ### Çıkış kapısı
 
 Web ve API, landing/mobile başlamasına uygun kararlı MVP çekirdeğidir. Açık kritik/yüksek güvenlik hatası yoktur; contract'lar mobile tüketimi için yeterince kararlıdır.
+
+## Faz 8 — Besin kataloğu ve ayrı öğün takibi
+
+Teslim durumu — 2026-08-12: Kod teslimatı tamamlandı. 5037 satırlık gerçek katalog, FTS5 arama, server-side gramaj/kalori hesabı, atomik öğün kaydı ve ayrı responsive Beslenme route'u çalışıyor. Bağlı tarayıcı görsel kabul turu kullanıcı kontrolüne açık.
+
+### Contract ve veri
+
+- Katalog arama response'u ve sınırlı query contract'ı.
+- Adlandırılmış öğün + benzersiz yiyecek/gramaj request'i.
+- `0005` katalog, FTS5, öğün ve snapshot kalem migration'ı.
+- Backend'de deterministik kalori hesabı ve tek transaction yazımı.
+
+### Web hattı
+
+- Sidebar'da ayrı Beslenme route'u; Bugün detayından beslenme formunun çıkarılması.
+- Bugün varsayılanlı ad/tarih modalı.
+- Gerçek katalog kartları, arama, gramaj ekle/düzenle/çıkar.
+- Özet ve kaydet adımı; loading/error sınırları.
+- Tarih aralıklı öğün geçmişi, toplamlar ve onaylı silme.
+
+### Çıkış kapısı
+
+- Web'e katalog JSON veya mock data bundle edilmez.
+- API entegrasyon testi FTS arama, gramaj hesabı, kalıcılık, sahiplik ve silmeyi gerçek SQLite üzerinde geçer.
+- Katalog değişikliği geçmiş öğün snapshot'ını değiştirmez.
+- Dar ekranda seçim, özet ve geçmiş tek kolona uyarlanır.
 
 ## Her task için Definition of Done
 

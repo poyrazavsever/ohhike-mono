@@ -8,15 +8,7 @@ export const projectRoot = resolve(scriptDirectory, "..");
 export const vaultRoot = join(projectRoot, "Ohhike Obsidian Vault");
 export const mapPath = join(vaultRoot, "Harita.md");
 
-export const requiredFields = [
-  "id",
-  "baslik",
-  "tip",
-  "durum",
-  "alan",
-  "guncellenme",
-  "ozet",
-];
+export const requiredFields = ["id", "baslik", "tip", "durum", "alan", "guncellenme", "ozet"];
 
 export const allowedTypes = new Set([
   "baslangic",

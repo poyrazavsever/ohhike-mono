@@ -122,6 +122,8 @@ HTTP route
 
 Bir modül diğer modülün tablosunu route katmanından sorgulamaz. Birleşik Bugün görünümü application-level query service ile sahip repository'lerden veri alabilir.
 
+Faz 6 uygulama notu: `/api/v1/today` ayrı Today router'ında Activities, Planning ve Nutrition servislerini birleştirir. Domain router'ları birbirinin tablosuna erişmez ve yinelenen Today route'u tanımlamaz. Kaynak: [[70 Kararlar/ADR-0013 - Beslenme Eksik Veri ve Today Bileşim Semantiği|ADR-0013]].
+
 ## 7. Kritik okuma akışı — Bugün
 
 ```mermaid
@@ -252,7 +254,7 @@ MVP minimumu:
 ```text
 reverse proxy (TLS)
   ├── /          → web static
-  └── /api/*     → api:3000
+  └── /api/*     → api:3001
 
 api container
   └── /data/ohhike.sqlite → persistent volume

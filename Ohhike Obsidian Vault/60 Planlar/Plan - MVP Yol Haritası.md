@@ -95,11 +95,11 @@ Kullanıcı haftayı planlar, maddeyi taşır/tamamlar ve Bugün görünümünde
 
 ### Sonuç
 
-Beslenme günlük akışa eklenir; tema/timezone tercihleri kalıcı olur; Web/API release adayı haline gelir.
+Beslenme ayrı öğün/katalog akışıyla kullanılabilir olur; tema/timezone tercihleri kalıcı olur; Web/API release adayı haline gelir.
 
 ### Çıkış kapısı
 
-- PRD `NUT-01..03` geçer ve eksik kalori sıfır gibi gösterilmez.
+- PRD `NUT-01..05` gerçek katalog ve servisle geçer; kalori gramajdan backend'de hesaplanır.
 - `system/light/dark` tercihi ilk paint ve hesap senkronunda tutarlıdır.
 - Security, rate/body limit, migration ve kritik query testleri tamamdır.
 - Backup → temiz volume → restore → veri doğrulama geçer.

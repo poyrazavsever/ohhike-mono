@@ -4,7 +4,7 @@ baslik: Ohhike Vault Haritası
 tip: baslangic
 durum: aktif
 alan: genel
-guncellenme: 2026-08-11
+guncellenme: 2026-08-12
 ozet: Vault içindeki güncel notları rollerine göre gösteren otomatik indeks.
 otomatik: true
 ---
@@ -29,12 +29,12 @@ otomatik: true
 
 Şu an ne durumda ve sıradaki iş ne?
 
-- [[40 Durum/Backend Durumu|Backend Durumu]] — Express, Better Auth ve SQLite backend alanının canlı teknik durumunu ve sıradaki işlerini tutar.
+- [[40 Durum/Backend Durumu|Backend Durumu]] — Çalışan Express/SQLite MVP API, preference ve release operasyon hardening durumunu tutar.
 - [[40 Durum/Dokümantasyon Durumu|Dokümantasyon Durumu]] — Ürün, sistem ve design system belgelerinin güncel kapsamını ve uygulamayla senkronizasyon sorumluluğunu tutar.
 - [[40 Durum/Genel Durum|Genel Durum]] — Ohhike reposunun bütün ayakları için en üst düzey canlı resmi ve sıradaki kapıyı verir.
 - [[40 Durum/Landing Durumu|Landing Durumu]] — Landing uygulamasının canlı teknik durumunu ve sıradaki işlerini tutar.
 - [[40 Durum/Mobile Durumu|Mobile Durumu]] — React Native mobil uygulamasının canlı teknik durumunu ve sıradaki işlerini tutar.
-- [[40 Durum/Web App Durumu|Web App Durumu]] — Giriş yapılabilen React web uygulamasının canlı teknik durumunu ve sıradaki işlerini tutar.
+- [[40 Durum/Web App Durumu|Web App Durumu]] — Gerçek servisli MVP web çekirdeği, hesap tercihleri, bağlantı state'leri ve release hardening durumunu tutar.
 
 ## Sistem
 
@@ -43,8 +43,9 @@ Kod tabanı, sınırlar ve bağlam yönetimi.
 - [[30 Sistem/API Tasarım Sözleşmesi|API Tasarım Sözleşmesi]] — Web ve mobile istemcilerinin kullanacağı HTTP API'nin kaynak, hata, tarih, sayfalama ve uyumluluk kurallarını tanımlar.
 - [[30 Sistem/Context Yönetimi|Context Yönetimi]] — İnsanların ve ajanların yalnızca gerekli proje bağlamını güvenilir biçimde yüklemesini sağlar.
 - [[30 Sistem/Güvenlik ve Gizlilik Modeli|Güvenlik ve Gizlilik Modeli]] — MVP için korunacak varlıkları, güven sınırlarını, temel tehditleri ve zorunlu kontrolleri tanımlar.
+- [[30 Sistem/P0 İzlenebilirlik Matrisi|P0 İzlenebilirlik Matrisi]] — Web ve API MVP P0 gereksinimlerini çalışan kod, otomatik test ve açık manuel kabul kanıtlarına bağlar.
 - [[30 Sistem/Repo Yapısı|Repo Yapısı]] — Monorepo dizinlerinin sahipliğini ve bağımlılık yönlerini tanımlar.
-- [[30 Sistem/Self-host Operasyon Tasarımı|Self-host Operasyon Tasarımı]] — Ohhike instance kurulum, yapılandırma, volume, health, yedekleme ve yükseltme sözleşmesini planlar.
+- [[30 Sistem/Self-host Operasyon Tasarımı|Self-host Operasyon Tasarımı]] — Ohhike instance yapılandırma, health, migration, çalışan yedekleme ve geri yükleme sözleşmesini tutar.
 - [[30 Sistem/Sistem Genel Bakış|Sistem Genel Bakış]] — Dört uygulamanın, API modüllerinin ve ortak paketlerin üst düzey sorumluluk sınırlarını gösterir.
 - [[30 Sistem/Sistem Tasarımı - MVP Mimarisi|Sistem Tasarımı - MVP Mimarisi]] — Ohhike MVP'nin container, modül, veri, istek ve dağıtım mimarisini ayrıntılı biçimde tanımlar.
 - [[30 Sistem/Veri Modeli Taslağı|Veri Modeli Taslağı]] — MVP tablolarını, ilişkileri, constraint ve index ihtiyaçlarını migration öncesi tasarlar.
@@ -83,12 +84,23 @@ Mimari karar kayıtları ve gerekçeleri.
 - [[70 Kararlar/ADR-0003 - Self-host Önceliği|ADR-0003 - Self-host Önceliği]] — Self-host edilebilirliğin sonradan eklenecek bir özellik değil temel ürün kısıtı olduğunu kaydeder.
 - [[70 Kararlar/ADR-0004 - Modüler Monolit Backend|ADR-0004 - Modüler Monolit Backend]] — MVP backend'inin tek process ve veritabanı içinde açık domain modülleriyle kurulması kararını kaydeder.
 - [[70 Kararlar/ADR-0005 - Semantik Tema ve Token Stratejisi|ADR-0005 - Semantik Tema ve Token Stratejisi]] — Light/dark temaların semantik tokenlarla web ve mobile arasında paylaşılması kararını kaydeder.
+- [[70 Kararlar/ADR-0006 - Web Runtime ve İstemci Mimarisi|ADR-0006 - Web Runtime ve İstemci Mimarisi]] — Web uygulamasının Vite, React Router, TanStack Query, React Hook Form ve Zod temelli istemci mimarisini kaydeder.
+- [[70 Kararlar/ADR-0007 - SQLite Erişim ve Migration Katmanı|ADR-0007 - SQLite Erişim ve Migration Katmanı]] — better-sqlite3 üzerinde Drizzle ORM ve Drizzle Kit kullanılması kararını ve gerçek spike sonucunu kaydeder.
+- [[70 Kararlar/ADR-0008 - Contract ve Kalite Kapıları|ADR-0008 - Contract ve Kalite Kapıları]] — Runtime API contract kaynağını, TypeScript sınırlarını ve gerçek servisli test piramidini kaydeder.
+- [[70 Kararlar/ADR-0009 - API Runtime ve Process Sınırı|ADR-0009 - API Runtime ve Process Sınırı]] — Express API'nin ESM TypeScript runtime, app factory, process entry ve Better Auth route sırası kararını kaydeder.
+- [[70 Kararlar/ADR-0010 - Better Auth Oturum ve Cookie Topolojisi|ADR-0010 - Better Auth Oturum ve Cookie Topolojisi]] — Better Auth şemasını, Express route sırasını, same-origin cookie politikasını ve uygulama sahiplik bağlamını kaydeder.
+- [[70 Kararlar/ADR-0011 - Aktivite Zaman ve Sahiplik Semantiği|ADR-0011 - Aktivite Zaman ve Sahiplik Semantiği]] — Aktivite kayıtlarında UTC saklama, kullanıcı timezone'u ile Today hesaplama ve userId tabanlı sahiplik sorgusu kararını kaydeder.
+- [[70 Kararlar/ADR-0012 - Haftalık Plan Local Date Semantiği|ADR-0012 - Haftalık Plan Local Date Semantiği]] — Haftalık planlarda Pazartesi weekStart, localDate günleri, completion UTC ve userId sahiplik kararını kaydeder.
+- [[70 Kararlar/ADR-0013 - Beslenme Eksik Veri ve Today Bileşim Semantiği|ADR-0013 - Beslenme Eksik Veri ve Today Bileşim Semantiği]] — Beslenme kaydında local date, nullable kalori, dürüst toplam ve Today v3 domain bileşim kararını kaydeder.
+- [[70 Kararlar/ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası|ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası]] — Production migration sürüm sinyali ile online backup ve temiz hedefe restore politikasını kaydeder.
+- [[70 Kararlar/ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli|ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli]] — Besin kaynağının SQLite FTS kataloğuna alınmasını, öğün kalemlerinin snapshot saklanmasını ve kalorinin backend tarafında hesaplanmasını kaydeder.
 
 ## Rehberler
 
 Tekrarlanabilir uygulama adımları.
 
 - [[50 Rehberler/Rehber - ADR Yazma|Rehber - ADR Yazma]] — Kalıcı mimari kararların ne zaman ve hangi yapıyla kaydedileceğini anlatır.
+- [[50 Rehberler/Rehber - SQLite Yedekleme ve Geri Yükleme|Rehber - SQLite Yedekleme ve Geri Yükleme]] — Ohhike SQLite migration, tutarlı backup, temiz hedefe restore ve doğrulama komutlarını açıklar.
 - [[50 Rehberler/Rehber - Vault Kullanımı|Rehber - Vault Kullanımı]] — Bir iş sırasında doğru notları bulma, güncelleme ve doğrulama adımlarını açıklar.
 - [[50 Rehberler/Rehber - Workspace Ekleme|Rehber - Workspace Ekleme]] — Monorepoya yeni uygulama veya ortak paket eklerken korunacak sınırları ve kontrolleri listeler.
 

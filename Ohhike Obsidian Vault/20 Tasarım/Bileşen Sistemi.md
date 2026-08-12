@@ -4,7 +4,7 @@ baslik: Bileşen Sistemi
 tip: tasarim
 durum: planlandi
 alan: tasarim
-guncellenme: 2026-08-11
+guncellenme: 2026-08-12
 ozet: MVP UI bileşenlerinin varyantlarını, durumlarını, anatomisini ve shadow kullanmayan yüzey davranışını tanımlar.
 ---
 
@@ -42,6 +42,8 @@ Her etkileşimli bileşen şu durumları tasarlar:
 | lg | 48 px | 20 px | Mobile ana eylem, landing. |
 
 Radius 10 px. Yalnız icon button kare ve minimum 40×40; mobile 44×44.
+
+Web uygulamasında button içeriği ikon ve metni aynı inline-flex ekseninde ortalar; SVG baseline hizasına bırakılmaz. Yalnız ikonlu eylem erişilebilir ad ve tooltip taşır.
 
 ## Input ve form alanı
 

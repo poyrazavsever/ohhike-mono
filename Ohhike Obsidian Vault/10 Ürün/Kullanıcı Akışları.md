@@ -4,7 +4,7 @@ baslik: Kullanıcı Akışları
 tip: urun
 durum: planlandi
 alan: urun
-guncellenme: 2026-08-11
+guncellenme: 2026-08-12
 ozet: MVP'nin kritik başlangıç, kayıt, planlama ve geri dönüş akışlarını adım ve hata dallarıyla tanımlar.
 ---
 
@@ -73,7 +73,19 @@ Kurallar:
 
 Geniş ekranda günler aynı bağlamda görülebilir; mobile'da yatay gün seçici + tek günlük liste tercih edilir.
 
-## 5. Boşluktan geri dönüş
+## 5. Öğün oluşturma ve takip
+
+1. Kullanıcı ayrı `Beslenme` sayfasında `Öğün ekle` der.
+2. Modal bugünü varsayılan seçer; kullanıcı tarihi ve öğün adını girip devam eder.
+3. Modal kapanır; sayfa gerçek API kataloğunu kartlarla gösterir. Kullanıcı arama yapabilir.
+4. Yiyeceğin `+` eylemi gramaj ister; tahmini kalori anında ön izlenir. Seçim düzenlenebilir veya çıkarılabilir.
+5. `Devam et` öğün özetini, yiyecekleri, toplam gramı ve kaloriyi gösterir.
+6. `Öğünü kaydet` bütün kalemleri tek API transaction'ıyla yazar ve geçmişe döner.
+7. Kullanıcı bugün, son 7 gün, bu ay veya özel tarih aralığıyla öğünlerini filtreler.
+
+Hata halinde seçimler korunur; başarısız kayıt kaybolmuş gibi gösterilmez. Kalori kaynak katalogdan hesaplanan yaklaşık değerdir ve tıbbi öneri değildir.
+
+## 6. Boşluktan geri dönüş
 
 Kullanıcı birkaç gün kayıt girmediğinde:
 
@@ -82,7 +94,7 @@ Kullanıcı birkaç gün kayıt girmediğinde:
 - Geçmiş günleri doldurma zorunluluğu yaratılmaz.
 - `Bugün yeniden başla` gibi dil kullanılır.
 
-## 6. Silme
+## 7. Silme
 
 - Silme eylemi destructive görsel roldedir ve açık nesne adı taşır.
 - Onay yalnızca geri alınması zor işlemlerde istenir.

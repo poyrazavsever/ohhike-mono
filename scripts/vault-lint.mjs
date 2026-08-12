@@ -1,18 +1,11 @@
 import { basename, dirname, posix } from "node:path";
-import {
-  allowedStatuses,
-  allowedTypes,
-  readVaultNotes,
-  requiredFields,
-} from "./vault-lib.mjs";
+import { allowedStatuses, allowedTypes, readVaultNotes, requiredFields } from "./vault-lib.mjs";
 
 const notes = await readVaultNotes();
 const errors = [];
 const ids = new Map();
 const paths = new Set(notes.map((note) => note.relativePath));
-const pathsWithoutExtension = new Set(
-  notes.map((note) => note.relativePath.replace(/\.md$/, "")),
-);
+const pathsWithoutExtension = new Set(notes.map((note) => note.relativePath.replace(/\.md$/, "")));
 const notesByStem = new Map();
 
 for (const note of notes) {
@@ -35,13 +28,8 @@ function linkExists(note, rawTarget) {
     return true;
   }
 
-  const relativeTarget = posix.normalize(
-    posix.join(posix.dirname(note.relativePath), normalized),
-  );
-  if (
-    pathsWithoutExtension.has(relativeTarget) ||
-    paths.has(`${relativeTarget}.md`)
-  ) {
+  const relativeTarget = posix.normalize(posix.join(posix.dirname(note.relativePath), normalized));
+  if (pathsWithoutExtension.has(relativeTarget) || paths.has(`${relativeTarget}.md`)) {
     return true;
   }
 
@@ -68,10 +56,7 @@ for (const note of notes) {
   if (note.data.durum && !allowedStatuses.has(note.data.durum)) {
     report(note, `Geçersiz durum: ${note.data.durum}`);
   }
-  if (
-    note.data.guncellenme &&
-    !/^\d{4}-\d{2}-\d{2}$/.test(note.data.guncellenme)
-  ) {
+  if (note.data.guncellenme && !/^\d{4}-\d{2}-\d{2}$/.test(note.data.guncellenme)) {
     report(note, "guncellenme alanı YYYY-MM-DD biçiminde olmalı.");
   }
 

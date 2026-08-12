@@ -4,7 +4,7 @@ baslik: Dokümantasyon Durumu
 tip: durum
 durum: aktif
 alan: genel
-guncellenme: 2026-08-11
+guncellenme: 2026-08-12
 ozet: Ürün, sistem ve design system belgelerinin güncel kapsamını ve uygulamayla senkronizasyon sorumluluğunu tutar.
 ---
 
@@ -37,13 +37,26 @@ ozet: Ürün, sistem ve design system belgelerinin güncel kapsamını ve uygula
 - MVP component anatomileri ve state'leri.
 - Tema, erişilebilirlik, motion ve içerik dili kabul kuralları.
 
+### Uygulama kararları
+
+- Vite/React Router, query/form ve istemci klasör sınırı: ADR-0006.
+- `better-sqlite3` + Drizzle migration/query kararı ve gerçek spike kanıtı: ADR-0007.
+- Zod contract, kök kalite görevleri, env secret sınırı ve gerçek servisli test politikası: ADR-0008.
+- Express ESM runtime, app/process ayrımı ve Faz 2 script sözleşmesi: ADR-0009.
+- Web/API planında Faz 0 ve Faz 1 canlı yürütme durumu.
+- Faz 2 Express/SQLite/web health bağlantısı, kesin env sınırı ve çalıştırma komutları README ile canlı durum notlarına işlendi.
+- Faz 3 Better Auth/Drizzle, same-origin cookie ve sahiplik context kararı ADR-0010; çalışan endpoint/schema/env ayrıntıları API, veri, güvenlik ve durum notlarına işlendi.
+- Faz 4 Activity/Today v1 uygulaması ADR-0011 ile kaydedildi; activity endpoint'leri, veri constraint'leri, timezone/ownership semantiği ve gerçek web akışı durum notlarına işlendi.
+- Faz 5 Week/PlanItem/Today v2 uygulaması ADR-0012 ile kaydedildi; planning endpoint'leri, local-date/hafta/complete/move semantiği ve gerçek web akışı durum notlarına işlendi.
+- Faz 6 Nutrition/Today v3 uygulaması ADR-0013 ile kaydedildi; nullable kalori, local-date, dürüst toplam, sahiplik ve ayrı Today bileşim router'ı sistem/durum notlarına işlendi.
+- Faz 7 preference, release hardening ve SQLite operasyon politikası ADR-0014 ile kaydedildi; çalışan migration/backup/restore komutları ayrı rehbere işlendi.
+- P0 requirement → kod/test/manuel kabul ilişkisi [[30 Sistem/P0 İzlenebilirlik Matrisi|P0 İzlenebilirlik Matrisi]] notunda güncel tutuluyor.
+
 ## Henüz olmayan
 
 - Çalışan uygulamaya dayalı ekran spesifikasyonları ve gerçek screenshotlar.
-- Uygulanmış endpoint/OpenAPI referansı.
-- Kesin environment variable listesi.
-- Kurulum, backup ve restore komutlarının çalışan rehberleri.
-- Framework/migration/auth spike kararları.
+- Domain endpoint'lerini kapsayan OpenAPI referansı; system, auth, activity, planning ve nutrition endpoint contract'ları kod ve API Tasarım Sözleşmesi'nde mevcut.
+- Gerçek auth ekran screenshotları ve bağlı tarayıcı responsive kabul kaydı.
 
 Bu içerikler kod uygulanmadan “tamamlandı” kabul edilmez. İlgili fazda canlı durum ve rehber notları gerçek komut/davranışla güncellenir.
 

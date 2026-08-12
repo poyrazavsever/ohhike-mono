@@ -4,7 +4,7 @@ baslik: PRD - Ohhike MVP
 tip: urun
 durum: planlandi
 alan: urun
-guncellenme: 2026-08-11
+guncellenme: 2026-08-12
 ozet: Ohhike MVP'nin problemi, kullanıcıları, gereksinimleri, kabul ölçütleri ve başarı sinyalleri için ana ürün belgesidir.
 ---
 
@@ -94,17 +94,19 @@ Bir takip ürünü, kullanıcıyı daha fazla ekran başında tutmamalıdır. G�
 ```text
 Bugün
 ├── Bugünün planı
-├── Tamamlanan aktiviteler
-├── Beslenme özeti
-└── Hızlı ekle
+└── Tamamlanan aktiviteler
 
 Haftam
 ├── Günlere göre plan
 └── Haftalık özet
 
 Kayıtlar
-├── Aktiviteler
-└── Beslenme
+└── Aktiviteler
+
+Beslenme
+├── Tarih aralığı özeti
+├── Öğün geçmişi
+└── Katalogdan öğün oluşturma
 
 Ayarlar
 ├── Profil ve tercihler
@@ -167,10 +169,12 @@ Karşılama → Instance URL → Bağlantıyı doğrula → Giriş/kayıt → Bu
 
 | ID | P | Gereksinim | Kabul özeti |
 | --- | --- | --- | --- |
-| NUT-01 | P0 | Öğün/günlük özet ekleme. | Tarih ve not veya kalori bilgilerinden biri yeterlidir. |
-| NUT-02 | P0 | Kalori alanı. | İsteğe bağlı, tam sayı ve negatif olmayan değerdir. |
-| NUT-03 | P0 | Düzenleme ve silme. | Sahiplik doğrulanır ve görünüm güncellenir. |
-| NUT-04 | P1 | Gün toplamı. | Değeri olan kayıtlar toplanır; eksik veri sıfır varsayılmaz. |
+| NUT-01 | P0 | Adlandırılmış öğün oluşturma. | Bugün varsayılan gelir; tarih ve öğün adıyla seçim adımı açılır. |
+| NUT-02 | P0 | Besin kataloğunda arama ve seçim. | Gerçek API kataloğu kart/arama sonucu verir; yiyecek gramajla eklenir. |
+| NUT-03 | P0 | Kalori hesabı ve özet. | Kalori backend'de 100 gram değeri ve gramajdan hesaplanır; kayıt öncesi toplam görülür. |
+| NUT-04 | P0 | Öğün geçmişi ve zaman filtresi. | Bugün, son 7 gün, bu ay veya özel aralık gerçek kayıtları listeler. |
+| NUT-05 | P0 | Sahiplik ve silme. | Başka kullanıcının öğünü 404 olur; onaylı silme bütün kalemleri kaldırır. |
+| NUT-06 | P1 | Geçmiş değerleri koruma. | Katalog değişse bile kaydedilen ad, emoji ve kalori snapshot'ı değişmez. |
 
 ### Planlama
 

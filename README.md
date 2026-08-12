@@ -15,14 +15,16 @@ pnpm install
 pnpm dev
 ```
 
-Web uygulaması `http://127.0.0.1:5173`, API `http://127.0.0.1:3001` adresinde açılır. API local geliştirmede migration'ı açık komutla çalıştırıp başlar. Kalite kapıları:
+Landing `http://127.0.0.1:5174`, Web uygulaması `http://127.0.0.1:5173`, API `http://127.0.0.1:3001` adresinde açılır. Yalnız landing üzerinde çalışmak için `pnpm dev:landing` kullanılabilir. API local geliştirmede migration'ı açık komutla çalıştırıp başlar. Kalite kapıları:
 
 ```bash
 pnpm typecheck
 pnpm lint
 pnpm test:api
+pnpm test:landing
 pnpm test:web
 pnpm test:integration
+pnpm build:landing
 pnpm build:web
 ```
 

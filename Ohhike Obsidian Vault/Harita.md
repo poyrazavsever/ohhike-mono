@@ -109,6 +109,7 @@ Tekrarlanabilir uygulama adımları.
 Henüz tamamlanmamış işlerin tasarımı.
 
 - [[60 Planlar/Görevler - Web ve API MVP Backlog|Görevler - Web ve API MVP Backlog]] — Web ve API geliştirmesini küçük, bağımlılığı ve kabulü açık görevler halinde sıralar.
+- [[60 Planlar/Plan - Landing Page Geliştirme|Plan - Landing Page Geliştirme]] — Ohhike landing sayfasının anlatı mimarisini, gerçek ürün görsellerini ve yayın kalitesini dört uygulanabilir faza böler.
 - [[60 Planlar/Plan - MVP Yol Haritası|Plan - MVP Yol Haritası]] — Ohhike MVP'yi Web ve API'den başlayıp Landing ve Mobile ile devam eden bağımlılık sıralı fazlara böler.
 - [[60 Planlar/Plan - Web ve API Paralel Geliştirme|Plan - Web ve API Paralel Geliştirme]] — Web shell ile başlayan, API foundation ile devam eden ve feature dilimlerini iki hat üzerinde paralel yürüten uygulama planıdır.
 

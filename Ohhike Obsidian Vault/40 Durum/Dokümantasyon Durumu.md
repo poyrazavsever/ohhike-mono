@@ -52,12 +52,15 @@ ozet: Ürün, sistem ve design system belgelerinin güncel kapsamını ve uygula
 - Faz 6 Nutrition/Today v3 uygulaması ADR-0013 ile kaydedildi; nullable kalori, local-date, dürüst toplam, sahiplik ve ayrı Today bileşim router'ı sistem/durum notlarına işlendi.
 - Faz 7 preference, release hardening ve SQLite operasyon politikası ADR-0014 ile kaydedildi; çalışan migration/backup/restore komutları ayrı rehbere işlendi.
 - P0 requirement → kod/test/manuel kabul ilişkisi [[30 Sistem/P0 İzlenebilirlik Matrisi|P0 İzlenebilirlik Matrisi]] notunda güncel tutuluyor.
+- Docker Compose/OCI dağıtım topolojisi ADR-0016 ile; operatör akışı [[50 Rehberler/Rehber - Self-host Yayını|Self-host Yayını Rehberi]] ve `docs/SELF_HOSTING.md` ile kaydedildi.
+- Repository `SECURITY.md`, `CHANGELOG.md`, `docs/RELEASE_CHECKLIST.md`, CI kalite/self-host smoke ve multi-arch image release workflow'una sahiptir.
 
 ## Henüz olmayan
 
 - Çalışan uygulamaya dayalı ekran spesifikasyonları ve gerçek screenshotlar.
 - Domain endpoint'lerini kapsayan OpenAPI referansı; system, auth, activity, planning ve nutrition endpoint contract'ları kod ve API Tasarım Sözleşmesi'nde mevcut.
 - Gerçek auth ekran screenshotları ve bağlı tarayıcı responsive kabul kaydı.
+- Public kullanım ve dağıtım lisansı; ürün sahibi ilk public tag öncesi lisans modelini seçmelidir.
 
 Bu içerikler kod uygulanmadan “tamamlandı” kabul edilmez. İlgili fazda canlı durum ve rehber notları gerçek komut/davranışla güncellenir.
 

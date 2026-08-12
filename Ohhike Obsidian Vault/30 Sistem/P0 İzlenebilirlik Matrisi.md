@@ -30,6 +30,7 @@ ozet: Web ve API MVP P0 gereksinimlerini çalışan kod, otomatik test ve açık
 | Güvenlik | Exact CORS, secure cookie, body limit, Helmet, rate limit, body içermeyen log | Production-benzeri API testleri geçiyor |
 | Dependency | `pnpm audit --prod` | Bilinen açık yok — 2026-08-12 |
 | Query/SQLite busy | Kritik domain indexleri, FTS5 katalog araması ve sınırlı busy timeout yazma testi | API integration testi geçiyor |
+| Self-host dağıtım | Üç OCI image, migration servisi, internal API, localhost bind, kalıcı volume ve backup/restore | `pnpm selfhost:smoke` gerçek container akışında geçiyor |
 | Responsive/a11y | 320/768/1024/1440 CSS kırılımları, semantik label/role/focus component testleri | Otomatik testler geçiyor; bağlı tarayıcı olmadığı için 200% zoom ve görsel tur manuel açık |
 
 ## Sonraki platform kapsamı

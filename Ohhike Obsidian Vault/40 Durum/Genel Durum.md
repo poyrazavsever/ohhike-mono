@@ -36,18 +36,23 @@ ozet: Ohhike reposunun bütün ayakları için en üst düzey canlı resmi ve s�
 - Faz 7 kod ve otomatik kabul kapıları tamamlandı: gerçek preference endpoint/ayarlar ekranı, tema-timezone kalıcılığı, offline/session/retry politikası ve route-level bundle ayrımı çalışıyor.
 - API schema readiness, production rate limit, online backup, temiz hedef restore, query/busy testleri ve sıfır bilinen dependency açığıyla harden edildi.
 - Temiz migration → auth → preference → activity → plan → nutrition → API restart akışı gerçek Express ve SQLite üzerinde kalıcılık testiyle geçiyor.
+- API, Web ve Landing için non-root production OCI image'ları; migration sıralı Docker Compose, internal API gateway, localhost bind ve kalıcı SQLite volume çalışıyor.
+- `pnpm selfhost:smoke`, gerçek container'larda temiz migration, readiness, signup/session, activity yazımı, restart kalıcılığı ve backup/restore akışını birlikte doğruluyor.
+- GitHub CI tip/lint/test/build/audit ve self-host smoke kapılarını; sürüm workflow'u amd64/arm64 GHCR image, provenance ve SBOM üretimini tanımlıyor.
+- Türkçe/İngilizce README, self-host rehberi, security policy, changelog ve release checklist repository içinde hazır.
 - P0 gereksinim kanıtları [[30 Sistem/P0 İzlenebilirlik Matrisi|P0 İzlenebilirlik Matrisi]] notunda birleştirildi.
 
 ## Sıradaki teslimat kapısı
 
-Bağlı tarayıcıyla açık responsive/zoom/tema/klavye matrisini kapat; ardından landing page planı ve self-host dağıtım paketlemesine geç.
+İlk public tag öncesi bağlı tarayıcıyla responsive/zoom/tema/klavye matrisini kapat, gerçek production origin'lerini gir ve repository lisansını ürün sahibi kararıyla kesinleştir.
 
 Uygulama teslim sırası: `Web + API → Landing → Mobile`.
 
 ## Riskler ve açıklıklar
 
-- Landing runtime yaklaşımı henüz seçilmedi; web için Vite + React Router kararı kapandı.
+- Landing runtime ve production nginx image yaklaşımı çalışıyor.
 - Mobile için Expo ile bare React Native arasında karar verilmedi.
 - SQLite/Drizzle migration, schema readiness, backup ve temiz hedef restore çalışıyor; otomatik retention MVP sonrasıdır.
-- Self-host dağıtım formatı henüz tasarlanmadı.
+- Self-host dağıtım formatı Docker Compose + üç OCI image olarak uygulandı; ilk `v*.*.*` tag'i henüz yayınlanmadı.
 - Faz 1–7 responsive/konsol/200% zoom QA'sı bağlı tarayıcıyla manuel kabul bekliyor.
+- Public kullanım/dağıtım lisansı seçimi teknik bir varsayımla kapatılamaz; ilk public tag öncesi ürün sahibi tarafından belirlenmelidir.

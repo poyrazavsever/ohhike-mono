@@ -94,12 +94,14 @@ Mimari karar kayıtları ve gerekçeleri.
 - [[70 Kararlar/ADR-0013 - Beslenme Eksik Veri ve Today Bileşim Semantiği|ADR-0013 - Beslenme Eksik Veri ve Today Bileşim Semantiği]] — Beslenme kaydında local date, nullable kalori, dürüst toplam ve Today v3 domain bileşim kararını kaydeder.
 - [[70 Kararlar/ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası|ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası]] — Production migration sürüm sinyali ile online backup ve temiz hedefe restore politikasını kaydeder.
 - [[70 Kararlar/ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli|ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli]] — Besin kaynağının SQLite FTS kataloğuna alınmasını, öğün kalemlerinin snapshot saklanmasını ve kalorinin backend tarafında hesaplanmasını kaydeder.
+- [[70 Kararlar/ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi|ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi]] — Ohhike self-host sürümünün üç OCI image, tek SQLite volume ve açık migration sıralı Docker Compose topolojisini kaydeder.
 
 ## Rehberler
 
 Tekrarlanabilir uygulama adımları.
 
 - [[50 Rehberler/Rehber - ADR Yazma|Rehber - ADR Yazma]] — Kalıcı mimari kararların ne zaman ve hangi yapıyla kaydedileceğini anlatır.
+- [[50 Rehberler/Rehber - Self-host Yayını|Rehber - Self-host Yayını]] — Ohhike Docker Compose instance'ını kurma, doğrulama, yükseltme ve durdurma yolunu gösterir.
 - [[50 Rehberler/Rehber - SQLite Yedekleme ve Geri Yükleme|Rehber - SQLite Yedekleme ve Geri Yükleme]] — Ohhike SQLite migration, tutarlı backup, temiz hedefe restore ve doğrulama komutlarını açıklar.
 - [[50 Rehberler/Rehber - Vault Kullanımı|Rehber - Vault Kullanımı]] — Bir iş sırasında doğru notları bulma, güncelleme ve doğrulama adımlarını açıklar.
 - [[50 Rehberler/Rehber - Workspace Ekleme|Rehber - Workspace Ekleme]] — Monorepoya yeni uygulama veya ortak paket eklerken korunacak sınırları ve kontrolleri listeler.

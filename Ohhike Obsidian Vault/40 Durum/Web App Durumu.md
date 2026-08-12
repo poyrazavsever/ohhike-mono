@@ -53,11 +53,14 @@ ozet: Gerçek servisli MVP web çekirdeği, hesap tercihleri, bağlantı state'l
 - Domain ve ayarlar route'ları `React.lazy` ile ayrıldı; vendor chunk'ları ayrıştırıldı. Production build'de ana app chunk'ı 38.62 kB, React vendor 340.49 kB ve ayarlar route'u 3.11 kB minified ölçüldü.
 - Web logo transferi 2.43 MB kaynak yerine 149 kB türev kullanır; error maskotu 215 kB türeve indirildi.
 - Ayarlar formundaki tema ve saat dilimi alanları değişken yardım metninden etkilenmeden aynı üst çizgide hizalanır.
+- Production Web image'ı unprivileged nginx ile non-root çalışır; statik asset cache'i, SPA fallback ve temel güvenlik header'ları tanımlıdır.
+- `/api/` istekleri internal Compose ağındaki API'ye aynı origin üzerinden proxy edilir; API host portu açılmaz. Web healthcheck `/healthz` endpoint'ini kullanır.
 
 ## Kabul durumu
 
 - Web 18 testi form alan/validation, settings timezone, activity, planning ve nutrition dönüşümleri, protected loading kapısı ve mevcut UI davranışlarını kapsıyor.
 - 6 gerçek Express + geçici SQLite integration testi auth, preference, activity, planning, nutrition, Today v3 ve API restart kalıcılığında geçiyor.
+- Gerçek Compose smoke'u Web gateway üzerinden signup, session ve activity yazımını doğruluyor; network mock'u kullanılmıyor.
 - Bu çalışma ortamında bağlı tarayıcı bulunmadığından 320/768/1024/1440 responsive görsel turu, gerçek tarayıcı focus trap ve konsol kontrolü açık manuel kabul maddesidir.
 - Başarılı activity, planning ve nutrition verisi hiçbir yerde mock edilmez; Bugün, Haftam ve Kayıtlar yalnız gerçek endpoint response'u ile doludur.
 
@@ -69,6 +72,6 @@ ozet: Gerçek servisli MVP web çekirdeği, hesap tercihleri, bağlantı state'l
 
 ## Sıradaki
 
-Bağlı tarayıcıyla 320/768/1024/1440, 200% zoom, light/dark ve klavye kabul turunu kapat. Kod ve otomatik Faz 7 kapıları tamamlandıktan sonra landing planına geç.
+İlk public tag öncesi bağlı tarayıcıyla 320/768/1024/1440, 200% zoom, light/dark, konsol ve klavye kabul turunu kapat.
 
-Karar kaynakları: [[70 Kararlar/ADR-0006 - Web Runtime ve İstemci Mimarisi|ADR-0006]], [[70 Kararlar/ADR-0010 - Better Auth Oturum ve Cookie Topolojisi|ADR-0010]], [[70 Kararlar/ADR-0011 - Aktivite Zaman ve Sahiplik Semantiği|ADR-0011]], [[70 Kararlar/ADR-0012 - Haftalık Plan Local Date Semantiği|ADR-0012]], [[70 Kararlar/ADR-0013 - Beslenme Eksik Veri ve Today Bileşim Semantiği|ADR-0013]], [[70 Kararlar/ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası|ADR-0014]], [[70 Kararlar/ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli|ADR-0015]].
+Karar kaynakları: [[70 Kararlar/ADR-0006 - Web Runtime ve İstemci Mimarisi|ADR-0006]], [[70 Kararlar/ADR-0010 - Better Auth Oturum ve Cookie Topolojisi|ADR-0010]], [[70 Kararlar/ADR-0011 - Aktivite Zaman ve Sahiplik Semantiği|ADR-0011]], [[70 Kararlar/ADR-0012 - Haftalık Plan Local Date Semantiği|ADR-0012]], [[70 Kararlar/ADR-0013 - Beslenme Eksik Veri ve Today Bileşim Semantiği|ADR-0013]], [[70 Kararlar/ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası|ADR-0014]], [[70 Kararlar/ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli|ADR-0015]], [[70 Kararlar/ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi|ADR-0016]].

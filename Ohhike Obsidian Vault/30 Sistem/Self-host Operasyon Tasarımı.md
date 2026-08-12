@@ -14,13 +14,14 @@ ozet: Ohhike instance yapılandırma, health, migration, çalışan yedekleme ve
 
 Teknik bir kullanıcı belgelenmiş örnek yapılandırmayla Ohhike'ı kurabilmeli, verinin nerede olduğunu görebilmeli, health durumunu kontrol edebilmeli ve sürüm yükseltmeden önce yedek alabilmelidir.
 
-## Önerilen dağıtım paketi
+## Çalışan dağıtım paketi
 
-- Sürümlenmiş OCI container image.
-- Küçük kurulum için Docker Compose örneği.
+- API, Web ve Landing için ayrı OCI image tanımı.
+- Açık `migrate → API readiness → Web` sıralı Docker Compose paketi.
 - Kalıcı `/data` volume.
-- Reverse proxy üzerinden HTTPS.
-- İsteğe bağlı aynı stack içinde statik web sunumu.
+- API portunu yayınlamayan aynı-origin Web gateway.
+- Yalnız localhost'a bind edilen Web/Landing portları ve örnek Caddy HTTPS yapılandırması.
+- Non-root, read-only ve healthcheck'li runtime container'ları.
 
 Platforma özgü Helm/Kubernetes paketi MVP değildir.
 
@@ -36,6 +37,10 @@ Platforma özgü Helm/Kubernetes paketi MVP değildir.
 | Kayıt politikası | signup açık/kapalı | Instance sahibinin kontrolünde. |
 
 Gerçek env adları `.env.example` kaynak gerçekliğindedir. Faz 7 itibarıyla `RATE_LIMIT_MAX` ve `RATE_LIMIT_WINDOW_SECONDS` production API limitini yapılandırır.
+
+Self-host instance ayarları `.env.selfhost.example` kaynağındadır. `pnpm selfhost:init`, instance'a özel random secret içeren `.env.selfhost` dosyasını oluşturur ve mevcut dosyayı ezmez.
+
+Public production `WEB_ORIGIN` HTTPS olmak zorundadır; HTTP yalnız localhost/loopback release provasında kabul edilir. Örnek `TRUST_PROXY=2`, `Caddy → Web nginx → API` zincirine özeldir; farklı topoloji gerçek hop sayısıyla sınırlandırılır.
 
 ## Health modeli
 
@@ -77,6 +82,8 @@ Geri yükleme release öncesi temiz ortamda prova edilmedikçe belgelenmiş say�
 
 Çalışan komut `pnpm db:restore <yedek> <temiz-hedef>` biçimindedir. Var olan hedefi ezmez ve yalnız uygulamayla eşit şema sürümünü kabul eder. Ayrıntılı sıra [[50 Rehberler/Rehber - SQLite Yedekleme ve Geri Yükleme|SQLite Yedekleme ve Geri Yükleme Rehberi]] içindedir.
 
+`pnpm selfhost:smoke`, geçici Compose projesinde migration, signup/session, gerçek activity yazımı, restart kalıcılığı, online backup ve temiz hedef restore akışını birlikte doğrular. 2026-08-12 release provası gerçek Linux/arm64 container'larda geçmiştir.
+
 ## Upgrade
 
 - Image tag sabitlenebilir olmalı; yalnızca `latest` tavsiye edilmez.
@@ -95,4 +102,4 @@ Public instance'da sınırsız açık signup güvenli varsayılan değildir. Ada
 
 Ürün ve Better Auth spike'ı sonrası ayrı karar gerekir.
 
-Karar kaynağı: [[70 Kararlar/ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası|ADR-0014]].
+Karar kaynakları: [[70 Kararlar/ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası|ADR-0014]], [[70 Kararlar/ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi|ADR-0016]]. Operatör akışı [[50 Rehberler/Rehber - Self-host Yayını|Self-host Yayını Rehberi]] içindedir.

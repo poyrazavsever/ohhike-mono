@@ -47,8 +47,12 @@ ozet: Çalışan Express/SQLite MVP API, preference ve release operasyon hardeni
 - `pnpm db:backup [hedef]` SQLite online backup + integrity + metadata üretir. `pnpm db:restore <kaynak> <temiz-hedef>` mevcut hedefi ezmeden integrity ve şema eşitliğini doğrular.
 - Kritik activity/nutrition/week index'leri query plan testli; ikinci writer busy timeout'u aştığında öngörülebilir `SQLITE_BUSY` davranışı testli.
 - Production güvenlik smoke'u rate/body/CORS/cookie/Helmet davranışlarını; log testi request body'nin kayda girmediğini kapsıyor.
+- Production API image'ı Node 22 slim runtime'da UID/GID `10001` non-root kullanıcıyla çalışıyor; healthcheck gerçek `/api/v1/system/ready` endpoint'ini okuyor.
+- Compose API portunu host'a yayınlamıyor; `/data` volume yalnız migration/API tarafından kullanılıyor ve tek seferlik migration servisi başarıyla bitmeden API başlamıyor.
+- Production env doğrulaması placeholder auth secret'ını ve loopback dışındaki HTTP origin'lerini reddediyor. Runtime `read_only`, `no-new-privileges`, capability drop ve sınırlı `tmpfs` ile harden edildi.
+- `pnpm selfhost:smoke` gerçek Linux container'ında schema v5 migration, auth/session, activity kalıcılığı, restart, online backup ve temiz restore akışında geçiyor.
 - `pnpm audit --prod` 2026-08-12 tarihinde bilinen açık vermiyor; eski transitive esbuild, pnpm override ile yamalı sürüme sabitlendi.
-- 30 API testi gerçek geçici SQLite ve gerçek HTTP portlarıyla preference, auth, CRUD, katalog FTS araması, atomik öğün/kalori hesabı, Today v3, backup/restore, schema, query/busy, güvenlik, sahiplik ve DST davranışını kapsıyor.
+- 32 API testi gerçek geçici SQLite ve gerçek HTTP portlarıyla preference, auth, CRUD, katalog FTS araması, atomik öğün/kalori hesabı, Today v3, backup/restore, schema, query/busy, güvenlik, sahiplik ve DST davranışını kapsıyor.
 
 ## Kararlaştırılmış yön
 
@@ -70,8 +74,8 @@ ozet: Çalışan Express/SQLite MVP API, preference ve release operasyon hardeni
 
 ## Sıradaki
 
-Web/API MVP çekirdeği için bağlı tarayıcı manuel kabul turunu kapat; ardından landing ve dağıtım paketleme planına geç.
+İlk public tag öncesi gerçek HTTPS origin/proxy ayarlarını, GHCR multi-arch çıktısını ve bağlı tarayıcı manuel kabul turunu kapat.
 
 Her feature'da API önce gerçek SQLite üzerinde en küçük happy path'i açar. Web bu servise bağlandıktan sonra validation, sahiplik, hata state'leri ve erişilebilirlik iki hatta paralel tamamlanır.
 
-Karar kaynakları: [[70 Kararlar/ADR-0010 - Better Auth Oturum ve Cookie Topolojisi|ADR-0010]], [[70 Kararlar/ADR-0011 - Aktivite Zaman ve Sahiplik Semantiği|ADR-0011]], [[70 Kararlar/ADR-0012 - Haftalık Plan Local Date Semantiği|ADR-0012]], [[70 Kararlar/ADR-0013 - Beslenme Eksik Veri ve Today Bileşim Semantiği|ADR-0013]], [[70 Kararlar/ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli|ADR-0015]].
+Karar kaynakları: [[70 Kararlar/ADR-0010 - Better Auth Oturum ve Cookie Topolojisi|ADR-0010]], [[70 Kararlar/ADR-0011 - Aktivite Zaman ve Sahiplik Semantiği|ADR-0011]], [[70 Kararlar/ADR-0012 - Haftalık Plan Local Date Semantiği|ADR-0012]], [[70 Kararlar/ADR-0013 - Beslenme Eksik Veri ve Today Bileşim Semantiği|ADR-0013]], [[70 Kararlar/ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli|ADR-0015]], [[70 Kararlar/ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi|ADR-0016]].

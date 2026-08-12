@@ -31,7 +31,7 @@ ozet: Landing uygulamasının canlı teknik durumunu ve sıradaki işlerini tuta
 - Section üst etiketleri kaldırıldı; ana başlık ve açıklamalar görsel hiyerarşiyi tek başına kuruyor. Özellik kartları geniş ekranda `3 + 1`, tablette iki kolon, dar ekranda tek kolon ilerliyor.
 - `Nasıl çalışır?` section'ı `Planla → Kaydet → Geri bak` ürün döngüsünü optimize yol illüstrasyonu ve `harita` panda varlığıyla responsive iki kolon/tek kolon düzende gösteriyor.
 - `Self-host` section'ı SQLite veri sahipliği, açık migration/readiness/backup/restore operasyonları ve zorunlu dış servis olmaması gibi doğrulanmış sınırları anlatıyor.
-- Self-host terminali yalnız bugün çalışan `pnpm db:migrate`, `pnpm db:backup` ve güvenli restore komutlarını gösterip kopyalıyor; OCI/Docker Compose paketini yayınlanmış gibi göstermiyor.
+- Self-host terminali çalışan migration, backup ve güvenli restore komutlarını gösterip kopyalıyor; ayrıntılı Docker Compose kurulumu repository self-host rehberine bağlıdır.
 - Header anchor'ları `Özellikler`, `Nasıl çalışır?`, `Self-host` ve `SSS` section'larına gider; sticky header için scroll offset uygulanır.
 - `SSS` alanı ürün kapsamı, self-host modeli, veri sahipliği, tıbbi sınır, mobile durumu ve telemetry konusunda altı erişilebilir native disclosure içeriyor.
 - Son CTA gerçek uygulama/repository hedeflerini yapılandırmaya göre gösteriyor; footer ürün anchor'larını, dokümantasyonu ve kaynak kodu tek yerde topluyor.
@@ -44,6 +44,7 @@ ozet: Landing uygulamasının canlı teknik durumunu ve sıradaki işlerini tuta
 - Vite build'i `robots.txt` dosyasını her zaman, `sitemap.xml` dosyasını ise yalnız yayın URL'si tanımlandığında üretiyor.
 - Ohhike varlıklarından hazırlanan 1280×720 paylaşım görseli ve favicon/apple touch icon public asset alanından servis ediliyor.
 - Landing bileşen testleri temel ürün/self-host içeriğini, tema değişimini ve SSS etkileşimini doğruluyor.
+- Production Landing image'ı unprivileged nginx üzerinde non-root, read-only ve healthcheck'li çalışıyor; sürüm workflow'u amd64/arm64 manifest üretimini tanımlıyor.
 
 ## Hazır girdiler
 
@@ -70,3 +71,4 @@ ozet: Landing uygulamasının canlı teknik durumunu ve sıradaki işlerini tuta
 - Landing dev sunucusu ve ana HTML yanıtı `200 OK` döndü.
 - Faz 2 yol illüstrasyonu ve harita maskotu asset yanıtları `200 OK` döndü; production bundle içinde bütün Faz 2 section metinleri doğrulandı.
 - Tarayıcı bağlantısı tekrarlanan denemelerde kullanılabilir browser örneği döndürmedi; bu nedenle gerçek ekran yakalama ve viewport görsel kabul maddesi açık.
+- Gerçek Docker Compose release smoke'unda Landing healthcheck `200 OK` döndü.

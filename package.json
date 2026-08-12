@@ -2,6 +2,7 @@
   "name": "ohhike",
   "version": "0.0.0",
   "private": true,
+  "type": "module",
   "description": "Self-host edilebilen, yazılımcı odaklı kişisel hareket ve sağlık takip monoreposu.",
   "packageManager": "pnpm@11.5.1",
   "engines": {
@@ -9,17 +10,41 @@
     "pnpm": ">=10"
   },
   "scripts": {
+    "auth:generate": "pnpm --filter @ohhike/api auth:generate",
     "dev": "turbo run dev --parallel",
+    "dev:api": "pnpm --filter @ohhike/api dev",
+    "dev:web": "pnpm --filter @ohhike/web dev",
     "build": "turbo run build",
-    "lint": "turbo run lint && pnpm vault:check",
+    "build:web": "pnpm --filter @ohhike/web build",
+    "db:generate": "pnpm --filter @ohhike/api db:generate",
+    "db:backup": "pnpm --filter @ohhike/api db:backup",
+    "db:migrate": "pnpm --filter @ohhike/api db:migrate",
+    "db:restore": "pnpm --filter @ohhike/api db:restore",
+    "lint": "turbo run lint && eslint tests && pnpm vault:check",
     "typecheck": "turbo run typecheck",
-    "test": "turbo run test",
+    "test": "turbo run test && pnpm test:integration",
+    "test:api": "pnpm --filter @ohhike/api test",
+    "test:integration": "vitest run --config tests/integration/vitest.config.ts",
+    "test:web": "pnpm --filter @ohhike/web test",
+    "format": "prettier --write .",
+    "format:check": "prettier --check .",
     "vault:index": "node scripts/vault-index.mjs --write",
     "vault:index:check": "node scripts/vault-index.mjs --check",
     "vault:lint": "node scripts/vault-lint.mjs",
     "vault:check": "pnpm vault:index:check && pnpm vault:lint"
   },
   "devDependencies": {
-    "turbo": "^2.10.9"
+    "@eslint/js": "^10.0.1",
+    "@types/node": "^26.2.0",
+    "eslint": "^10.8.1",
+    "eslint-plugin-jsx-a11y": "^6.10.2",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-react-refresh": "^0.5.3",
+    "globals": "^17.9.0",
+    "prettier": "^3.9.6",
+    "turbo": "^2.10.9",
+    "typescript": "^6.0.3",
+    "typescript-eslint": "^8.66.0",
+    "vitest": "^4.1.10"
   }
 }

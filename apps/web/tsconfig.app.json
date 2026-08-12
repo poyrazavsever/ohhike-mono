@@ -1,0 +1,13 @@
+{
+  "extends": "../../tooling/typescript/react.json",
+  "compilerOptions": {
+    "composite": true,
+    "paths": {
+      "@/*": ["./src/*"],
+      "@brand/*": ["../../assets/*"]
+    },
+    "tsBuildInfoFile": "../../node_modules/.cache/ohhike-web-app.tsbuildinfo",
+    "types": ["vite/client", "vitest/globals"]
+  },
+  "include": ["src"]
+}

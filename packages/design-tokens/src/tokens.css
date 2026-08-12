@@ -3,8 +3,9 @@
   color-scheme: light;
 
   /* Typography */
-  --font-sans: "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system,
-    BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans:
+    "Manrope", "Inter", ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
   --font-mono: "JetBrains Mono", "SFMono-Regular", Consolas, monospace;
   --font-weight-regular: 400;
   --font-weight-medium: 500;
@@ -117,7 +118,7 @@
   --control-lg: 3rem;
   --content-sm: 40rem;
   --content-md: 64rem;
-  --content-lg: 80rem;
+  --content-lg: 96rem;
   --sidebar-width: 15rem;
 
   /* Motion */

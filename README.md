@@ -4,7 +4,39 @@
 
 Ohhike; yazılımcıların günlük hareket, egzersiz, beslenme ve haftalık planlarını tek yerde takip edebildiği, self-host edilebilir bir sağlık uygulamasıdır.
 
-Bu depo şu anda **temel monorepo ve proje hafızası iskeletini** içerir. Uygulama çalışma zamanları sonraki geliştirme adımlarında kurulacaktır.
+Depoda Faz 7'ye kadar tamamlanmış web + API MVP çekirdeği bulunur. Auth, preferences, activity, haftalık plan, beslenme ve Today akışları gerçek Express + SQLite servisiyle çalışır; ürün ekranlarında mock servis veya sahte domain verisi yoktur.
+
+## Hızlı başlangıç
+
+Node.js 22+ ve pnpm 11 önerilir.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Web uygulaması `http://127.0.0.1:5173`, API `http://127.0.0.1:3001` adresinde açılır. API local geliştirmede migration'ı açık komutla çalıştırıp başlar. Kalite kapıları:
+
+```bash
+pnpm typecheck
+pnpm lint
+pnpm test:api
+pnpm test:web
+pnpm test:integration
+pnpm build:web
+```
+
+İlk açılışta `/auth/sign-up` ekranından gerçek SQLite kullanıcısı oluşturulur. Kayıt politikası `SIGN_UP_ENABLED`, başlangıç saat dilimi `DEFAULT_TIMEZONE` ile yönetilir. Production'da `WEB_ORIGIN` ve güçlü bir `BETTER_AUTH_SECRET` zorunludur; API rate limit'i `RATE_LIMIT_MAX` ve `RATE_LIMIT_WINDOW_SECONDS` ile ayarlanır.
+
+Production migration ve veri operasyonları örtük değildir:
+
+```bash
+pnpm db:migrate
+pnpm db:backup
+pnpm db:restore /path/backup.sqlite /path/new-database.sqlite
+```
+
+Restore mevcut hedefi ezmez. Ayrıntılı operasyon sırası Vault içindeki `Rehber - SQLite Yedekleme ve Geri Yükleme` notundadır.
 
 ## Monorepo
 
@@ -24,6 +56,8 @@ assets/           Markanın kaynak logo, maskot ve arka plan görselleri
 Ohhike Obsidian Vault/
                   Projenin kaynak hafızası
 ```
+
+Web/API geliştirme sırası ve gerçek veri kuralı için Vault içindeki `Plan - Web ve API Paralel Geliştirme` notu kaynak alınır.
 
 ## Vault akışı
 

@@ -1,0 +1,8 @@
+node_modules
+.turbo
+dist
+build
+coverage
+pnpm-lock.yaml
+# Vault Markdown has its own generated-index and metadata/link lint contract.
+Ohhike Obsidian Vault

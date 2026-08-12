@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="tr" data-theme="light" data-theme-preference="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7faf8" />
+    <meta
+      name="description"
+      content="Ohhike — yazılımcılar için self-host edilebilir hareket ve sağlık takibi."
+    />
+    <script>
+      (() => {
+        try {
+          const saved = localStorage.getItem("ohhike-theme");
+          const preference = saved === "light" || saved === "dark" ? saved : "system";
+          const resolved =
+            preference === "system"
+              ? matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : preference;
+
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.dataset.themePreference = preference;
+        } catch {
+          document.documentElement.dataset.theme = "light";
+          document.documentElement.dataset.themePreference = "system";
+        }
+      })();
+    </script>
+    <title>Ohhike</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

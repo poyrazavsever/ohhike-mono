@@ -37,6 +37,20 @@ describe("API environment contract", () => {
       }),
     ).toThrow(ZodError);
     expect(() => parseEnvironment({ DEFAULT_TIMEZONE: "Mars/Olympus" })).toThrow(ZodError);
+    expect(() =>
+      parseEnvironment({
+        BETTER_AUTH_SECRET: "replace-this-placeholder-with-a-random-secret-before-starting",
+        NODE_ENV: "production",
+        WEB_ORIGIN: "https://app.ohhike.test",
+      }),
+    ).toThrow(ZodError);
+    expect(() =>
+      parseEnvironment({
+        BETTER_AUTH_SECRET: "production-auth-secret-at-least-32-characters",
+        NODE_ENV: "production",
+        WEB_ORIGIN: "http://app.ohhike.test",
+      }),
+    ).toThrow(ZodError);
 
     expect(
       parseEnvironment({
@@ -45,6 +59,13 @@ describe("API environment contract", () => {
         WEB_ORIGIN: "https://app.ohhike.test",
       }),
     ).toMatchObject({ authSecureCookies: true, rateLimitEnabled: true });
+    expect(
+      parseEnvironment({
+        BETTER_AUTH_SECRET: "production-auth-secret-at-least-32-characters",
+        NODE_ENV: "production",
+        WEB_ORIGIN: "http://127.0.0.1:8080",
+      }),
+    ).toMatchObject({ authSecureCookies: true });
   });
 
   it("rejects invalid request limit settings", () => {

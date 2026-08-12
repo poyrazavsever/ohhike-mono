@@ -75,6 +75,27 @@ const environmentSchema = z
         path: ["BETTER_AUTH_SECRET"],
       });
     }
+    if (
+      value.NODE_ENV === "production" &&
+      value.BETTER_AUTH_SECRET?.toLowerCase().includes("replace-this")
+    ) {
+      context.addIssue({
+        code: "custom",
+        message: "Production auth secret örnek placeholder olamaz.",
+        path: ["BETTER_AUTH_SECRET"],
+      });
+    }
+    if (value.NODE_ENV === "production" && value.WEB_ORIGIN) {
+      const origin = new URL(value.WEB_ORIGIN);
+      const isLoopback = ["localhost", "127.0.0.1", "[::1]"].includes(origin.hostname);
+      if (origin.protocol !== "https:" && !isLoopback) {
+        context.addIssue({
+          code: "custom",
+          message: "Public production WEB_ORIGIN HTTPS olmalı.",
+          path: ["WEB_ORIGIN"],
+        });
+      }
+    }
   });
 
 export interface AppConfig {

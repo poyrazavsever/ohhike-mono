@@ -1,36 +1,88 @@
-![Ohhike Logo](/assets/logo/logoIcon.png)
+<p align="center">
+  <img src="./assets/logo/logoWtext-web.png" alt="Ohhike" width="280" />
+</p>
 
-# Ohhike
+<p align="center">
+  <strong>Türkçe</strong> · <a href="./README.en.md">English</a>
+</p>
 
-Ohhike; yazılımcıların günlük hareket, egzersiz, beslenme ve haftalık planlarını tek yerde takip edebildiği, self-host edilebilir bir sağlık uygulamasıdır.
+<p align="center">
+  Yazılımcılar için self-host edilebilir hareket, spor ve beslenme takibi.
+</p>
 
-Depoda Faz 7'ye kadar tamamlanmış web + API MVP çekirdeği bulunur. Auth, preferences, activity, haftalık plan, beslenme ve Today akışları gerçek Express + SQLite servisiyle çalışır; ürün ekranlarında mock servis veya sahte domain verisi yoktur.
+Ohhike; uzun süre ekran başında çalışan insanların günlük hareketlerini, antrenmanlarını, öğünlerini ve haftalık planlarını sade bir arayüzde takip etmesi için geliştiriliyor. Veriler, instance sahibinin yönettiği SQLite veritabanında kalır.
+
+> Ohhike tıbbi teşhis, tedavi, diyet reçetesi veya sağlık skoru üretmez. Kişisel kayıt ve planlama aracıdır.
+
+## Neden Ohhike?
+
+- **Yazılımcılar için tasarlandı:** Kayıt süresini kısa tutar; seni uygulamada değil, harekette tutmayı amaçlar.
+- **Self-host önceliklidir:** Kullanıcı, aktivite, plan ve beslenme kayıtlarını kendi instance'ında saklarsın.
+- **Gerçek servislerle çalışır:** Web istemcisi mock servis veya sahte domain verisi kullanmadan Express API'ye bağlanır.
+- **Sade ve yargılamayan bir dil kullanır:** Boş günleri başarısızlık olarak etiketlemez; küçük adımlarla yeniden başlamayı destekler.
+
+## MVP'de neler var?
+
+- Better Auth tabanlı kayıt, giriş, oturum ve çıkış akışları
+- Light, dark ve system tema desteği ile IANA saat dilimi tercihleri
+- Yürüyüş, koşu, fitness, futbol, basketbol ve özel spor kayıtları
+- Günlük aktivite, plan ve beslenme özeti
+- Pazartesi–Pazar haftalık planlama, tamamlama ve günler arasında taşıma
+- Türkçe besin kataloğunda arama, gramajdan sunucu taraflı kalori hesaplama ve öğün takibi
+- SQLite migration, readiness, online backup ve güvenli restore komutları
+- Responsive Web App ve bağımsız Landing Page
+
+## Güncel durum
+
+Web ve API MVP çekirdeği gerçek SQLite servisiyle çalışıyor. Landing page hazır. React Native mobile uygulama yol haritasında; henüz indirilebilir veya yayınlanmış değildir.
+
+Yayınlanabilir OCI image ve Docker Compose paketi henüz release kapısındadır. Bugün çalışan self-host veri operasyonları migration, backup ve restore komutlarıdır.
+
+## Teknoloji yığını
+
+| Alan     | Teknolojiler                                                       |
+| -------- | ------------------------------------------------------------------ |
+| Web App  | React 19, Vite, React Router, TanStack Query, React Hook Form, Zod |
+| Landing  | React 19, Vite, TypeScript, ortak design token ve UI paketleri     |
+| API      | Express 5, Better Auth, Drizzle ORM, better-sqlite3, Zod           |
+| Veri     | SQLite, versiyonlanan SQL migration'ları, FTS besin kataloğu       |
+| Monorepo | pnpm workspace, Turborepo, TypeScript, ESLint, Vitest              |
+| Mobile   | React Native — planlandı, runtime henüz kurulmadı                  |
 
 ## Hızlı başlangıç
 
-Node.js 22+ ve pnpm 11 önerilir.
+Gereksinimler:
+
+- Node.js 22 veya üzeri
+- pnpm 10 veya üzeri; repo `pnpm@11.5.1` kullanır
 
 ```bash
+corepack enable
 pnpm install
+cp .env.example .env
+pnpm db:migrate
 pnpm dev
 ```
 
-Landing `http://127.0.0.1:5174`, Web uygulaması `http://127.0.0.1:5173`, API `http://127.0.0.1:3001` adresinde açılır. Yalnız landing üzerinde çalışmak için `pnpm dev:landing` kullanılabilir. API local geliştirmede migration'ı açık komutla çalıştırıp başlar. Kalite kapıları:
+Servisler varsayılan olarak şu adreslerde açılır:
+
+| Servis  | Adres                   |
+| ------- | ----------------------- |
+| Landing | `http://127.0.0.1:5174` |
+| Web App | `http://127.0.0.1:5173` |
+| API     | `http://127.0.0.1:3001` |
+
+İlk hesabını Web App içindeki `/auth/sign-up` ekranından oluşturabilirsin. Local geliştirme varsayılanları `.env.example` içinde belgelenir; gerçek secret değerleri commit edilmez.
+
+### Uygulamaları ayrı çalıştırma
 
 ```bash
-pnpm typecheck
-pnpm lint
-pnpm test:api
-pnpm test:landing
-pnpm test:web
-pnpm test:integration
-pnpm build:landing
-pnpm build:web
+pnpm dev:api
+pnpm dev:web
+pnpm dev:landing
 ```
 
-İlk açılışta `/auth/sign-up` ekranından gerçek SQLite kullanıcısı oluşturulur. Kayıt politikası `SIGN_UP_ENABLED`, başlangıç saat dilimi `DEFAULT_TIMEZONE` ile yönetilir. Production'da `WEB_ORIGIN` ve güçlü bir `BETTER_AUTH_SECRET` zorunludur; API rate limit'i `RATE_LIMIT_MAX` ve `RATE_LIMIT_WINDOW_SECONDS` ile ayarlanır.
-
-Production migration ve veri operasyonları örtük değildir:
+### Veritabanı operasyonları
 
 ```bash
 pnpm db:migrate
@@ -38,45 +90,65 @@ pnpm db:backup
 pnpm db:restore /path/backup.sqlite /path/new-database.sqlite
 ```
 
-Restore mevcut hedefi ezmez. Ayrıntılı operasyon sırası Vault içindeki `Rehber - SQLite Yedekleme ve Geri Yükleme` notundadır.
+Restore komutu mevcut hedef veritabanını ezmez. Ayrıntılı operasyon sırası için [SQLite Yedekleme ve Geri Yükleme Rehberi](Ohhike%20Obsidian%20Vault/50%20Rehberler/Rehber%20-%20SQLite%20Yedekleme%20ve%20Geri%20Yükleme.md) kullanılmalıdır.
 
-## Monorepo
+## Geliştirme komutları
+
+```bash
+pnpm typecheck
+pnpm lint
+pnpm test
+pnpm test:api
+pnpm test:web
+pnpm test:landing
+pnpm test:integration
+pnpm build
+```
+
+## Monorepo yapısı
 
 ```text
 apps/
   landing/       Pazarlama ve ürün tanıtım sitesi
-  web/           Giriş yapılabilen web uygulaması
-  mobile/        React Native mobil uygulaması
-  api/           Express.js API ve SQLite veri katmanı
+  web/           Giriş yapılan ana web uygulaması
+  mobile/        React Native uygulama alanı — planlandı
+  api/           Express API ve SQLite veri katmanı
 packages/
-  design-tokens/ Ortak renk, radius ve temel görsel token'lar
-  ui/            Web için ortak UI bileşenleri
+  design-tokens/ Ortak renk, radius, spacing ve motion token'ları
+  ui/            Ortak web UI bileşenleri
   contracts/     İstemci-sunucu tipleri ve doğrulama şemaları
   config/        Paylaşılan çalışma zamanı yapılandırması
-tooling/          Ortak lint ve TypeScript ayarlarının yeri
-assets/           Markanın kaynak logo, maskot ve arka plan görselleri
+tooling/          Ortak ESLint ve TypeScript ayarları
+assets/           Logo, panda maskot ve arka plan kaynakları
 Ohhike Obsidian Vault/
-                  Projenin kaynak hafızası
+                  Projenin ürün, sistem ve karar hafızası
 ```
 
-Web/API geliştirme sırası ve gerçek veri kuralı için Vault içindeki `Plan - Web ve API Paralel Geliştirme` notu kaynak alınır.
+## Proje hafızası: Obsidian Vault
 
-## Vault akışı
+Kod çalışan davranışın kaynağıdır; Vault ise neyin neden yapıldığını, alanların güncel durumunu ve sıradaki işleri tutar. Her işe [Vault Haritası](Ohhike%20Obsidian%20Vault/Harita.md) üzerinden başlanır.
 
-Her işte önce [`Ohhike Obsidian Vault/Harita.md`](Ohhike%20Obsidian%20Vault/Harita.md) açılır. İlgili canlı durum, rehber ve ADR okunur; yapısal değişiklik aynı turda Vault'a işlenir.
+```text
+İş / soru
+  → Harita.md ile doğru notu bul
+  → ilgili Durum / Rehber / ADR notunu oku
+  → koda bak
+  → yapısal değişiklikte Vault'u aynı turda güncelle
+  → Vault kontrolünü çalıştır
+```
 
 ```bash
-pnpm vault:index   # Harita.md dosyasını notlardan yeniden üretir
-pnpm vault:lint    # Metadata, kimlik ve Obsidian bağlantılarını doğrular
-pnpm vault:check   # Harita güncelliği + lint kontrolü
+pnpm vault:index
+pnpm vault:check
 ```
 
-Detaylı çalışma sözleşmesi için [`AGENTS.md`](AGENTS.md) ve Vault içindeki `Rehber - Vault Kullanımı` notuna bakın.
+Detaylı çalışma sözleşmesi için [AGENTS.md](AGENTS.md) dosyasına bakabilirsin.
 
-## Temel ürün belgeleri
+## Temel belgeler
 
-- [PRD - Ohhike MVP](Ohhike%20Obsidian%20Vault/10%20Ürün/PRD%20-%20Ohhike%20MVP.md)
+- [PRD — Ohhike MVP](Ohhike%20Obsidian%20Vault/10%20Ürün/PRD%20-%20Ohhike%20MVP.md)
 - [MVP Kapsamı](Ohhike%20Obsidian%20Vault/10%20Ürün/MVP%20Kapsamı.md)
-- [Sistem Tasarımı - MVP Mimarisi](Ohhike%20Obsidian%20Vault/30%20Sistem/Sistem%20Tasarımı%20-%20MVP%20Mimarisi.md)
-- [Design System - Genel Bakış](Ohhike%20Obsidian%20Vault/20%20Tasarım/Design%20System%20-%20Genel%20Bakış.md)
-- [Plan - MVP Yol Haritası](Ohhike%20Obsidian%20Vault/60%20Planlar/Plan%20-%20MVP%20Yol%20Haritası.md)
+- [Sistem Tasarımı — MVP Mimarisi](Ohhike%20Obsidian%20Vault/30%20Sistem/Sistem%20Tasarımı%20-%20MVP%20Mimarisi.md)
+- [Design System — Genel Bakış](Ohhike%20Obsidian%20Vault/20%20Tasarım/Design%20System%20-%20Genel%20Bakış.md)
+- [Landing Page Geliştirme Planı](Ohhike%20Obsidian%20Vault/60%20Planlar/Plan%20-%20Landing%20Page%20Geliştirme.md)
+- [MVP Yol Haritası](Ohhike%20Obsidian%20Vault/60%20Planlar/Plan%20-%20MVP%20Yol%20Haritası.md)

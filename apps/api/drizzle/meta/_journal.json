@@ -1,0 +1,48 @@
+{
+  "version": "7",
+  "dialect": "sqlite",
+  "entries": [
+    {
+      "idx": 0,
+      "version": "6",
+      "when": 1786445036922,
+      "tag": "0000_system-metadata",
+      "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1786448076673,
+      "tag": "0001_hot_the_twelve",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1786451176791,
+      "tag": "0002_black_monster_badoon",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1786452761466,
+      "tag": "0003_polite_maximus",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1786453693505,
+      "tag": "0004_absurd_turbo",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1786516198564,
+      "tag": "0005_wealthy_chimera",
+      "breakpoints": true
+    }
+  ]
+}

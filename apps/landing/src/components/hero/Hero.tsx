@@ -14,16 +14,16 @@ export function Hero() {
   return (
     <section aria-labelledby="hero-title" className="hero landing-section" id="urun">
       <div className="landing-container hero__inner">
-        <div className="hero__copy" data-reveal="up">
-          <h1 id="hero-title">
+        <div className="hero__copy">
+          <h1 data-intro="1" id="hero-title">
             Kod akıyor.
             <span>Sen de hareket et.</span>
           </h1>
-          <p>
+          <p data-intro="2">
             Yürüyüşünü, antrenmanını, öğünlerini ve haftalık planını tek yerde tut. Verin kendi
             instance'ında kalsın.
           </p>
-          <div className="hero__actions">
+          <div className="hero__actions" data-intro="3">
             {siteConfig.appUrl ? (
               <a className="landing-link-button" href={siteConfig.appUrl}>
                 Ohhike'ı kullan
@@ -42,12 +42,7 @@ export function Hero() {
           </div>
         </div>
 
-        <div
-          aria-label="Ohhike ürün yetenekleri"
-          className="hero-stage"
-          data-reveal="scale"
-          data-reveal-delay="1"
-        >
+        <div aria-label="Ohhike ürün yetenekleri" className="hero-stage" data-intro="4">
           <div className="hero-stage__frame">
             <div aria-hidden="true" className="hero-stage__chrome">
               <span />
@@ -64,6 +59,7 @@ export function Hero() {
               <img
                 alt="Harekete hazırlanmış Ohhike panda maskotu"
                 className="hero-stage__mascot"
+                fetchPriority="high"
                 height="512"
                 src="/assets/mascot-ready.png"
                 width="512"

@@ -32,6 +32,8 @@ Standart easing `cubic-bezier(0.2, 0, 0, 1)`. Exit animasyonu girişten eşit ve
 
 Landing gibi pazarlama yüzeylerindeki tek seferlik viewport reveal'ları etkileşim state'i değildir; daha sakin algılanması için en fazla `420 ms` ve `90/180 ms` stagger kullanabilir. Hover, press, menü ve disclosure etkileşimleri temel token sürelerinde kalır.
 
+Landing ilk viewport'u scroll reveal'dan ayrı bir giriş sırası kullanabilir: navigasyon, başlık, açıklama, ana eylem ve ürün sahnesi aynı anda parlamaz; anlam sırasıyla ve kısa örtüşmelerle görünür. Başlangıç state'i ilk paint öncesinde kurulmalı, render edilmiş içerik sonradan gizlenmemelidir.
+
 ## Animasyon kuralları
 
 - Transform ve opacity tercih edilir; layout thrash yaratılmaz.

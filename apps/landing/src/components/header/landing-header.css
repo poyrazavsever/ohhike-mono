@@ -1,18 +1,9 @@
 .landing-header {
-  animation: landing-header-enter var(--landing-enter-duration, 420ms)
-    var(--landing-enter-ease, var(--ease-standard)) both;
   background: color-mix(in srgb, var(--background) 90%, transparent);
   border-bottom: 1px solid color-mix(in srgb, var(--border) 76%, transparent);
   position: sticky;
   top: 0;
   z-index: 40;
-}
-
-@keyframes landing-header-enter {
-  from {
-    opacity: 0;
-    transform: translate3d(0, -0.5rem, 0);
-  }
 }
 
 .landing-header__inner {

@@ -60,7 +60,7 @@ export function LandingHeader({ themeControl }: { themeControl: ReactNode }) {
   const [menuOpen, setMenuOpen] = useState(false);
 
   return (
-    <header className="landing-header" id="top">
+    <header className="landing-header" data-intro="0" id="top">
       <div className="landing-container landing-header__inner">
         <Brand />
         <div className="landing-header__desktop-nav">

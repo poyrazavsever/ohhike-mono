@@ -10,10 +10,18 @@ export function useLandingMotion() {
 
     root.classList.add("motion-ready");
 
+    let introFrame = 0;
+    if (!prefersReducedMotion) {
+      root.classList.add("intro-ready");
+      introFrame = window.requestAnimationFrame(() => root.classList.add("intro-running"));
+    }
+
     if (prefersReducedMotion || !("IntersectionObserver" in window)) {
       elements.forEach((element) => element.classList.add("is-visible"));
 
       return () => {
+        window.cancelAnimationFrame(introFrame);
+        root.classList.remove("intro-ready", "intro-running");
         root.classList.remove("motion-ready");
       };
     }
@@ -33,7 +41,9 @@ export function useLandingMotion() {
     elements.forEach((element) => observer.observe(element));
 
     return () => {
+      window.cancelAnimationFrame(introFrame);
       observer.disconnect();
+      root.classList.remove("intro-ready", "intro-running");
       root.classList.remove("motion-ready");
     };
   }, []);

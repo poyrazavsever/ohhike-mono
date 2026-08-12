@@ -1,0 +1,25 @@
+.system-status {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.system-status__heading {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--space-2);
+  justify-content: space-between;
+}
+
+.system-status p {
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  margin: 0;
+}
+
+.system-status .oh-button {
+  justify-self: start;
+}

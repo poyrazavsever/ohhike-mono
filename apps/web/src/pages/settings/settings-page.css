@@ -1,0 +1,76 @@
+.settings-page {
+  display: grid;
+  gap: var(--space-8);
+  max-width: var(--content-md);
+}
+
+.settings-profile {
+  align-items: center;
+  display: flex;
+  gap: var(--space-3);
+}
+
+.settings-profile__icon {
+  align-items: center;
+  background: var(--primary-soft);
+  border-radius: var(--radius-md);
+  color: var(--primary-emphasis);
+  display: flex;
+  height: var(--control-lg);
+  justify-content: center;
+  width: var(--control-lg);
+}
+
+.settings-profile > div:last-child {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.settings-profile strong,
+.settings-profile span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.settings-profile span {
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+}
+
+.settings-preferences form {
+  display: grid;
+  gap: var(--space-5);
+}
+
+.settings-preferences__grid {
+  display: grid;
+  gap: var(--space-4);
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.settings-preferences__grid .oh-field {
+  align-content: start;
+}
+
+.settings-preferences__actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.settings-saved-copy {
+  align-items: center;
+  display: inline-flex;
+  gap: var(--space-2);
+}
+
+@media (max-width: 44rem) {
+  .settings-preferences__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .settings-preferences__actions .oh-button {
+    width: 100%;
+  }
+}

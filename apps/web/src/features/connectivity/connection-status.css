@@ -1,0 +1,16 @@
+.connection-status {
+  align-items: center;
+  background: var(--warning-soft);
+  border-bottom: 1px solid var(--warning);
+  color: var(--warning-foreground);
+  display: flex;
+  font-size: var(--text-sm);
+  gap: var(--space-2);
+  justify-content: center;
+  padding: var(--space-2) var(--space-4);
+  text-align: center;
+}
+
+.connection-status svg {
+  flex: none;
+}

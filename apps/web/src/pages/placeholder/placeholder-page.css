@@ -1,0 +1,74 @@
+.placeholder-page {
+  display: grid;
+  gap: var(--space-6);
+  grid-template-columns: minmax(0, 1fr) minmax(16rem, 19rem);
+}
+
+.placeholder-page__canvas {
+  min-height: min(38rem, calc(100dvh - 9rem));
+}
+
+.placeholder-page__canvas .oh-empty-state {
+  min-height: 30rem;
+  justify-content: center;
+}
+
+.placeholder-page__canvas img {
+  height: clamp(8rem, 20vw, 11rem);
+  object-fit: contain;
+  width: clamp(8rem, 20vw, 11rem);
+}
+
+.placeholder-page__aside {
+  align-self: start;
+  display: grid;
+  gap: var(--space-4);
+}
+
+.placeholder-page__aside .oh-card {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.placeholder-page__aside p {
+  color: var(--muted-foreground);
+  font-size: var(--text-sm);
+  line-height: var(--leading-body);
+  margin: 0;
+}
+
+.placeholder-page__status-heading {
+  align-items: center;
+  display: flex;
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-semibold);
+  gap: var(--space-2);
+}
+
+.placeholder-page__meta-label {
+  color: var(--primary-emphasis);
+  font-size: var(--text-xs);
+  font-weight: var(--font-weight-bold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 74rem) {
+  .placeholder-page {
+    grid-template-columns: 1fr;
+  }
+
+  .placeholder-page__aside {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 40rem) {
+  .placeholder-page__aside {
+    grid-template-columns: 1fr;
+  }
+
+  .placeholder-page__canvas {
+    min-height: 27rem;
+  }
+}

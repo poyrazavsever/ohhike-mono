@@ -1,0 +1,16 @@
+.session-gate {
+  align-items: center;
+  background: var(--background);
+  display: grid;
+  min-height: 100dvh;
+  padding: var(--space-5);
+  place-items: center;
+}
+
+.session-gate__card {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 28rem;
+  padding: var(--space-6);
+  width: 100%;
+}

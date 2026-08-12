@@ -28,14 +28,14 @@
   outline-offset: 2px;
 }
 
+.landing-brand .landing-theme-logo,
 .landing-brand__logo {
   height: auto;
-  object-fit: contain;
   width: 8.75rem;
 }
 
-:root[data-theme="dark"] .landing-brand__logo {
-  filter: brightness(0) invert(1);
+.landing-brand__logo {
+  object-fit: contain;
 }
 
 .landing-navigation {
@@ -134,6 +134,7 @@
 }
 
 @media (max-width: 29.99rem) {
+  .landing-brand .landing-theme-logo,
   .landing-brand__logo {
     width: 7.5rem;
   }

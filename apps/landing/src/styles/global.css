@@ -194,3 +194,19 @@ img {
     transform: none !important;
   }
 }
+/* Dark theme uses its dedicated artwork instead of applying a CSS color filter. */
+.landing-theme-logo {
+  display: inline-flex;
+}
+
+.landing-theme-logo__dark {
+  display: none;
+}
+
+:root[data-theme="dark"] .landing-theme-logo__light {
+  display: none;
+}
+
+:root[data-theme="dark"] .landing-theme-logo__dark {
+  display: block;
+}

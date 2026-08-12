@@ -8,7 +8,22 @@ export function LandingFooter() {
       <div className="landing-container landing-footer__inner" data-reveal="up">
         <div className="landing-footer__brand">
           <a aria-label="Ohhike ana sayfa" href="#top">
-            <img alt="" height="70" src="/assets/logo-ohhike.png" width="240" />
+            <span aria-hidden="true" className="landing-theme-logo">
+              <img
+                alt=""
+                className="landing-theme-logo__light"
+                height="70"
+                src="/assets/logo-ohhike.png"
+                width="240"
+              />
+              <img
+                alt=""
+                className="landing-theme-logo__dark"
+                height="70"
+                src="/assets/logo-ohhike-white.png"
+                width="240"
+              />
+            </span>
           </a>
           <p>Yazılımcılar için self-host edilebilir hareket ve sağlık takibi.</p>
         </div>

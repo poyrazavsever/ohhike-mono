@@ -16,13 +16,22 @@ const navigationItems = [
 function Brand() {
   return (
     <a aria-label="Ohhike ana sayfa" className="landing-brand" href="#top">
-      <img
-        alt=""
-        className="landing-brand__logo"
-        height="70"
-        src="/assets/logo-ohhike.png"
-        width="240"
-      />
+      <span aria-hidden="true" className="landing-theme-logo">
+        <img
+          alt=""
+          className="landing-brand__logo landing-theme-logo__light"
+          height="70"
+          src="/assets/logo-ohhike.png"
+          width="240"
+        />
+        <img
+          alt=""
+          className="landing-brand__logo landing-theme-logo__dark"
+          height="70"
+          src="/assets/logo-ohhike-white.png"
+          width="240"
+        />
+      </span>
     </a>
   );
 }

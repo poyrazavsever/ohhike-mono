@@ -654,13 +654,10 @@
   outline-offset: 2px;
 }
 
-.landing-footer__brand img {
+.landing-footer__brand img,
+.landing-footer__brand .landing-theme-logo {
   height: auto;
   width: 8.75rem;
-}
-
-:root[data-theme="dark"] .landing-footer__brand img {
-  filter: brightness(0) invert(1);
 }
 
 .landing-footer__brand p {

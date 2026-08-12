@@ -149,8 +149,9 @@ Karşılama → Instance URL → Bağlantıyı doğrula → Giriş/kayıt → Bu
 
 | ID | P | Gereksinim | Kabul özeti |
 | --- | --- | --- | --- |
-| AUTH-01 | P0 | Kullanıcı e-posta/parola ile hesap oluşturabilir. | Geçersiz alanlar açıklanır; başarılı işlem oturum açar. |
+| AUTH-01 | P0 | Temiz instance'da ilk kullanıcı e-posta/parola ile owner hesabı oluşturabilir. | Geçersiz alanlar açıklanır; başarılı işlem oturum açar ve public kaydı kapatır. |
 | AUTH-02 | P0 | Kullanıcı giriş ve çıkış yapabilir. | Oturum güvenli saklanır; çıkış korunan veriyi temizler. |
+| AUTH-06 | P0 | Instance sahibi Ayarlar'dan yeni kullanıcı oluşturabilir. | Owner oturumu değişmez; yeni hesap kendi parolasıyla giriş yapar ve owner olmayan hesap yönetim yetkisi alamaz. |
 | AUTH-03 | P0 | Her sorgu kullanıcı sahipliğini uygular. | Başkasına ait kimlik ile okuma/yazma 404 veya 403 döner. |
 | AUTH-04 | P0 | Mobile instance URL'sini doğrular. | Geçersiz TLS/URL/health durumu anlaşılır hata verir. |
 | AUTH-05 | P1 | Kullanıcı parolasını güvenli akışla değiştirebilir. | Mevcut oturum politikası açık davranır. |

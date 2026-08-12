@@ -19,9 +19,9 @@ ozet: Landing uygulamasının canlı teknik durumunu ve sıradaki işlerini tuta
 - First-paint bootstrap ile `system`, `light`, `dark` tema seçimi uygulanıyor ve `ohhike-landing-theme` anahtarında yerel olarak korunuyor.
 - Skip link, ana landmark, 1280px container, 12 kolon grid, responsive section ve reduced-motion temeli hazır.
 - SEO başlık/açıklama/OG/Twitter metadata'sını `SeoMeta` ve Vite HTML dönüşümü yönetiyor; canonical ile mutlak paylaşım görseli yalnız geçerli `VITE_LANDING_SITE_URL` verildiğinde oluşuyor.
-- App, repository ve site hedefleri `VITE_APP_URL`, `VITE_REPOSITORY_URL`, `VITE_LANDING_SITE_URL` public environment sözleşmesinde tek noktadan yönetiliyor.
+- App, demo, repository ve site hedefleri `VITE_APP_URL`, `VITE_APP_SITE_URL`, `VITE_REPOSITORY_URL`, `VITE_LANDING_SITE_URL` public environment sözleşmesinde tek noktadan yönetiliyor.
 - Optimize light/dark logolar, favicon ve `hazirlik` maskotu `apps/landing/public/assets` altında; header/footer uygulama temasına göre gerçek logo asset'ini değiştiriyor ve dark logoya CSS filtresi uygulamıyor.
-- Sticky desktop header; `Özellikler`, `Nasıl çalışır?`, `Self-host` ve `SSS` anchor navigasyonu, tema eylemi ve gerçek app/GitHub hedefiyle çalışıyor.
+- Sticky desktop header; `Özellikler`, `Nasıl çalışır?`, `Self-host` ve `SSS` anchor navigasyonu, tema eylemi, GitHub CTA'sı ve demo modal eylemiyle çalışıyor.
 - Tablet/mobile header, erişilebilir Radix Sheet menüye dönüşüyor; menü bağlantı seçildiğinde kapanıyor.
 - Hero, `Kod akıyor. Sen de hareket et.` anlatısı, self-host değer önerisi ve yapılandırılmış gerçek CTA hedeflerini gösteriyor.
 - Hero badge ve CTA altı yardımcı slogan kaldırıldı; ana mesaj doğrudan başlık, açıklama ve eylemlerle başlıyor.
@@ -34,7 +34,7 @@ ozet: Landing uygulamasının canlı teknik durumunu ve sıradaki işlerini tuta
 - Self-host terminali çalışan migration, backup ve güvenli restore komutlarını gösterip kopyalıyor; ayrıntılı Docker Compose kurulumu repository self-host rehberine bağlıdır.
 - Header anchor'ları `Özellikler`, `Nasıl çalışır?`, `Self-host` ve `SSS` section'larına gider; sticky header için scroll offset uygulanır.
 - `SSS` alanı ürün kapsamı, self-host modeli, veri sahipliği, tıbbi sınır, mobile durumu ve telemetry konusunda altı erişilebilir native disclosure içeriyor.
-- Son CTA gerçek uygulama/repository hedeflerini yapılandırmaya göre gösteriyor; footer ürün anchor'larını, dokümantasyonu ve kaynak kodu tek yerde topluyor.
+- Header, hero ve son CTA içindeki `Demo'yu gör` eylemi erişilebilir modalda public demo hesabını gösteriyor; `Devam et` yalnız geçerli `VITE_APP_SITE_URL` hedefi varsa link oluyor. Son CTA gerçek uygulama/repository hedeflerini yapılandırmaya göre gösteriyor; footer ürün anchor'larını, dokümantasyonu ve kaynak kodu tek yerde topluyor.
 - Tema kontrolü görünür metin kullanmadan erişilebilir isimli tek ikon butonu olarak çalışıyor; güven şeridi ve kart ikonları sabit merkezleme kutularına hizalanıyor.
 - Son CTA ve footer aynı `landing-container` genişlik sözleşmesini kullanıyor.
 - Landing motion katmanı progressive enhancement olarak çalışıyor: hero, güven şeridi, section içerikleri, kartlar, SSS, CTA ve footer görünür alana girerken yalnız opacity/transform ile yumuşak `420 ms` reveal alıyor; kartlarda en fazla `180 ms` stagger uygulanıyor.

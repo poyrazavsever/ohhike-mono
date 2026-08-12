@@ -34,6 +34,7 @@ ozet: MVP için korunacak varlıkları, güven sınırlarını, temel tehditleri
 | Session çalınması | Secure/HTTP-only cookie veya platform secure storage; TLS; kısa ve belgeli yaşam döngüsü. |
 | CSRF | SameSite/origin politikası ve Better Auth önerilen koruması. |
 | Brute force | Auth endpoint rate limit ve genel hata mesajı. |
+| Yetkisiz instance kaydı | Public signup yalnızca boş veritabanında; sonraki hesaplar yalnızca ilk kullanıcı/owner tarafından oluşturulur. |
 | SQL injection | Parametreli sorgu/query builder; kullanıcı girdisiyle SQL birleştirmeme. |
 | XSS | React escaping, rich HTML kabul etmeme, CSP aday kontrolü. |
 | Secret sızıntısı | Env doğrulama, log redaction, `.env` gitignore. |
@@ -117,3 +118,12 @@ Karar kaynağı: [[70 Kararlar/ADR-0015 - Besin Kataloğu ve Öğün Snapshot Mo
 - `pnpm audit --prod` bilinen açık vermiyor; eski transitive esbuild yamalı sürüme override edilmiştir.
 
 Karar kaynağı: [[70 Kararlar/ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası|ADR-0014]].
+
+## Bootstrap ve kullanıcı yönetimi durumu
+
+- `SIGN_UP_ENABLED` açık olsa bile public signup ilk başarılı hesapla kapanır; aynı process içindeki eş zamanlı ilk kayıtlar sıralanır.
+- Instance sahibi veritabanındaki ilk Better Auth kullanıcısıdır. Kullanıcı listeleme ve oluşturma endpoint'leri session'a ek olarak bu sahipliği backend'de doğrular.
+- Yeni hesap Better Auth ile hash'lenir fakat oluşturma işlemi yeni kullanıcı adına session bırakmaz; owner session'ı korunur.
+- Owner olmayan kullanıcının arayüz kabiliyeti gizlenir, fakat asıl yetki kontrolü `403 USER_MANAGEMENT_FORBIDDEN` ile API'dedir.
+
+Karar kaynağı: [[70 Kararlar/ADR-0017 - Bootstrap Kayıt ve Instance Sahipliği|ADR-0017]].

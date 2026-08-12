@@ -42,6 +42,14 @@ Kurallar:
 5. Kaydeder ve kaydı Bugün listesinde görür.
 6. Panda küçük bir olumlu geri bildirim verir; modal veya konfeti işi engellemez.
 
+## Bootstrap kayıt ve yeni kullanıcı
+
+1. Temiz instance'da ilk ziyaretçi public kayıt formuyla hesabını oluşturur ve instance sahibi olur.
+2. Bu kayıttan sonra public kayıt kapanır; login ekranı hesap oluşturma bağlantısını artık göstermez.
+3. Instance sahibi `Ayarlar → Kullanıcılar` yolunda ad, e-posta ve geçici parola girer.
+4. Yeni hesap owner oturumunu değiştirmeden oluşur. Kullanıcı normal login ekranında kendi bilgileriyle giriş yapar.
+5. Owner olmayan hesap kullanıcı yönetimi yüzeyini görmez ve doğrudan API isteğinde yetki hatası alır.
+
 ## 3. Aktivite ekleme
 
 ### Mutlu yol

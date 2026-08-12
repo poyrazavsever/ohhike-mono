@@ -13,7 +13,7 @@ pnpm --filter @ohhike/api build
 pnpm --filter @ohhike/api start
 ```
 
-Better Auth handler'ı `/api/auth/*`, kayıt politikası `/api/v1/auth/policy`, kullanıcı görünümü `/api/v1/me` ve tercih güncellemesi `/api/v1/me/preferences` altındadır. Sistem endpoint'leri `/api/v1/system/health`, `/ready` ve `/compatibility` altında kalır. `/ready`, uygulanan ve beklenen şema sürümünü de raporlar.
+Better Auth handler'ı `/api/auth/*`, dinamik bootstrap kayıt politikası `/api/v1/auth/policy`, kullanıcı görünümü `/api/v1/me` ve tercih güncellemesi `/api/v1/me/preferences` altındadır. Public signup yalnızca ilk hesap için açıktır; instance sahibi sonraki hesapları korumalı `GET/POST /api/v1/users` kaynaklarıyla yönetir. Sistem endpoint'leri `/api/v1/system/health`, `/ready` ve `/compatibility` altında kalır. `/ready`, uygulanan ve beklenen şema sürümünü de raporlar.
 
 `auth:generate`, kurulu Better Auth sürümünden Drizzle şemasını yeniler; ardından fark varsa `db:generate` ile versiyonlanan SQL migration üretilmelidir.
 

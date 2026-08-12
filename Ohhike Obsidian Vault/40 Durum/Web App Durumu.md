@@ -29,6 +29,7 @@ ozet: Gerçek servisli MVP web çekirdeği, hesap tercihleri, bağlantı state'l
 - Header ve ana içerik aynı container düzeninde; geniş ekran üst sınırı responsive padding korunarak 1536px'e çıkarıldı.
 - Login ve signup formları React Hook Form + Zod ile alan, loading ve servis hata state'lerini taşıyor; işlemler doğrudan gerçek Better Auth endpoint'lerine gidiyor.
 - Signup ekranı gerçek `/api/v1/auth/policy` sonucu gelmeden formu açmıyor; instance kaydı kapalıysa bunu ayrı state olarak gösteriyor.
+- Login ekranı public bootstrap kaydı kapandıktan sonra hesap oluşturma bağlantısını göstermiyor.
 - Session provider gerçek `/api/v1/me` contract'ını okuyor. Protected route session bilinmeden shell'i render etmiyor; anonymous kullanıcıyı geldiği yolu koruyarak login'e gönderiyor.
 - Sidebar altındaki hesap alanı ayrı `Hesap` metni yerine gerçek kullanıcı adı/e-postasını ayarlar bağlantısı olarak gösteriyor; logout soft kırmızı destructive aksiyon olarak çalışıyor.
 - Login ve signup ekranlarındaki `Self-hosted hesap` badge'i kaldırıldı; form odağı doğrudan başlık ve alanlarda.
@@ -47,6 +48,7 @@ ozet: Gerçek servisli MVP web çekirdeği, hesap tercihleri, bağlantı state'l
 - Bugün gün ve Haftam hafta picker'ları görsel label taşımıyor, erişilebilir adları `aria-label` ile korunuyor.
 - Haftam gün kolonları gün adı + kısa tarih hiyerarşisi, yalnız ikonlu erişilebilir ekleme aksiyonu ve `7 → 2 → 1` responsive kolon düzeni kullanıyor.
 - Ayarlar route'u gerçek profil bilgisi, `system/light/dark` tema ve runtime destekli IANA timezone seçimini gösteriyor; kayıt doğrudan korumalı `PATCH /api/v1/me/preferences` endpoint'ine gider.
+- Instance sahibi Ayarlar'da kullanıcı yönetimi kartını ve `/settings/users` sayfasını görür; sayfa gerçek kullanıcı listesini okur ve ad/e-posta/parola ile yeni hesap oluşturur. Diğer hesaplar bu yüzeye yönlendirilemez.
 - Sunucu preference'ı oturum açılınca local first-paint tema katmanıyla senkron olur; kayıt hatasında local tema geri alınır.
 - Offline banner'ı bağlantı durumunu açık taşır, tekrar online olduğunda query'leri yeniler; ortak query retry yalnız network/timeout ve 5xx hatalarında sınırlı çalışır.
 - `AUTH_REQUIRED` 401 global session-expired olayına dönüşür ve korunan session cache'i temizlenir.
@@ -58,7 +60,7 @@ ozet: Gerçek servisli MVP web çekirdeği, hesap tercihleri, bağlantı state'l
 
 ## Kabul durumu
 
-- Web 18 testi form alan/validation, settings timezone, activity, planning ve nutrition dönüşümleri, protected loading kapısı ve mevcut UI davranışlarını kapsıyor.
+- Web 20 testi form alan/validation, kullanıcı oluşturma formu, settings timezone, activity, planning ve nutrition dönüşümleri, protected loading kapısı ve mevcut UI davranışlarını kapsıyor.
 - 6 gerçek Express + geçici SQLite integration testi auth, preference, activity, planning, nutrition, Today v3 ve API restart kalıcılığında geçiyor.
 - Gerçek Compose smoke'u Web gateway üzerinden signup, session ve activity yazımını doğruluyor; network mock'u kullanılmıyor.
 - Bu çalışma ortamında bağlı tarayıcı bulunmadığından 320/768/1024/1440 responsive görsel turu, gerçek tarayıcı focus trap ve konsol kontrolü açık manuel kabul maddesidir.
@@ -74,4 +76,4 @@ ozet: Gerçek servisli MVP web çekirdeği, hesap tercihleri, bağlantı state'l
 
 İlk public tag öncesi bağlı tarayıcıyla 320/768/1024/1440, 200% zoom, light/dark, konsol ve klavye kabul turunu kapat.
 
-Karar kaynakları: [[70 Kararlar/ADR-0006 - Web Runtime ve İstemci Mimarisi|ADR-0006]], [[70 Kararlar/ADR-0010 - Better Auth Oturum ve Cookie Topolojisi|ADR-0010]], [[70 Kararlar/ADR-0011 - Aktivite Zaman ve Sahiplik Semantiği|ADR-0011]], [[70 Kararlar/ADR-0012 - Haftalık Plan Local Date Semantiği|ADR-0012]], [[70 Kararlar/ADR-0013 - Beslenme Eksik Veri ve Today Bileşim Semantiği|ADR-0013]], [[70 Kararlar/ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası|ADR-0014]], [[70 Kararlar/ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli|ADR-0015]], [[70 Kararlar/ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi|ADR-0016]].
+Karar kaynakları: [[70 Kararlar/ADR-0006 - Web Runtime ve İstemci Mimarisi|ADR-0006]], [[70 Kararlar/ADR-0010 - Better Auth Oturum ve Cookie Topolojisi|ADR-0010]], [[70 Kararlar/ADR-0011 - Aktivite Zaman ve Sahiplik Semantiği|ADR-0011]], [[70 Kararlar/ADR-0012 - Haftalık Plan Local Date Semantiği|ADR-0012]], [[70 Kararlar/ADR-0013 - Beslenme Eksik Veri ve Today Bileşim Semantiği|ADR-0013]], [[70 Kararlar/ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası|ADR-0014]], [[70 Kararlar/ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli|ADR-0015]], [[70 Kararlar/ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi|ADR-0016]], [[70 Kararlar/ADR-0017 - Bootstrap Kayıt ve Instance Sahipliği|ADR-0017]].

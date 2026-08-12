@@ -14,8 +14,9 @@ ozet: Web ve API MVP P0 gereksinimlerini çalışan kod, otomatik test ve açık
 
 | Gereksinim | Uygulama kanıtı | Otomatik kabul |
 | --- | --- | --- |
-| AUTH-01, AUTH-02 | Better Auth email/parola, protected route, logout | `auth.integration.test.ts`, `auth-flow.integration.test.ts` |
+| AUTH-01, AUTH-02 | Better Auth email/parola, tek bootstrap signup, protected route, logout | `auth.integration.test.ts`, `auth-flow.integration.test.ts` |
 | AUTH-03 | Domain repository'lerinde zorunlu `userId`, dış kullanıcıya 404 | Activity/planning/nutrition sahiplik testleri |
+| AUTH-06 | Owner-only kullanıcı listeleme/oluşturma, session bırakmayan Better Auth hesap açma | `auth.integration.test.ts`; web form akışı manuel kabul açık |
 | ACT-01..ACT-05 | Activity CRUD, Today ve Kayıtlar gerçek API akışları | `activity.integration.test.ts`, `activity-flow.integration.test.ts` |
 | NUT-01..NUT-05 | Ayrı Beslenme route'u, FTS katalog, gramaj, atomik öğün snapshot'ı, tarih filtresi ve sahiplik | `nutrition.integration.test.ts`; web görsel/klavye akışı manuel kabul açık |
 | PLN-01..PLN-04 | Week/PlanItem CRUD, complete ve aynı hafta move | `planning.integration.test.ts`, `planning-flow.integration.test.ts` |

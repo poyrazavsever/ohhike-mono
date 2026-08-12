@@ -53,7 +53,9 @@ ozet: Ürün, sistem ve design system belgelerinin güncel kapsamını ve uygula
 - Faz 7 preference, release hardening ve SQLite operasyon politikası ADR-0014 ile kaydedildi; çalışan migration/backup/restore komutları ayrı rehbere işlendi.
 - P0 requirement → kod/test/manuel kabul ilişkisi [[30 Sistem/P0 İzlenebilirlik Matrisi|P0 İzlenebilirlik Matrisi]] notunda güncel tutuluyor.
 - Docker Compose/OCI dağıtım topolojisi ADR-0016 ile; operatör akışı [[50 Rehberler/Rehber - Self-host Yayını|Self-host Yayını Rehberi]] ve `docs/SELF_HOSTING.md` ile kaydedildi.
+- Dokploy kaynak deploy'u için zorunlu `./compose.yml` path'i, Web/Landing domain-port eşlemesi ve API'nin internal kalması `docs/SELF_HOSTING.md` içinde açıkça belgelenir.
 - Repository `SECURITY.md`, `CHANGELOG.md`, `docs/RELEASE_CHECKLIST.md`, CI kalite/self-host smoke ve multi-arch image release workflow'una sahiptir.
+- Landing demo hedefinin public `VITE_APP_SITE_URL`/`APP_SITE_URL` yapılandırması uygulama ve self-host rehberlerinde belgelenir; demo hesabı bir secret olarak değerlendirilmez.
 
 ## Henüz olmayan
 

@@ -95,6 +95,7 @@ Mimari karar kayıtları ve gerekçeleri.
 - [[70 Kararlar/ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası|ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası]] — Production migration sürüm sinyali ile online backup ve temiz hedefe restore politikasını kaydeder.
 - [[70 Kararlar/ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli|ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli]] — Besin kaynağının SQLite FTS kataloğuna alınmasını, öğün kalemlerinin snapshot saklanmasını ve kalorinin backend tarafında hesaplanmasını kaydeder.
 - [[70 Kararlar/ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi|ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi]] — Ohhike self-host sürümünün üç OCI image, tek SQLite volume ve açık migration sıralı Docker Compose topolojisini kaydeder.
+- [[70 Kararlar/ADR-0017 - Bootstrap Kayıt ve Instance Sahipliği|ADR-0017 - Bootstrap Kayıt ve Instance Sahipliği]] — Public kaydı ilk hesapla sınırlar ve sonraki kullanıcıları yalnızca instance sahibinin oluşturmasını kararlaştırır.
 
 ## Rehberler
 

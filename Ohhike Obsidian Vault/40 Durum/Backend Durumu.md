@@ -22,6 +22,8 @@ ozet: Çalışan Express/SQLite MVP API, preference ve release operasyon hardeni
 - Versiyonlanan ilk `system_metadata` migration'ı ve idempotent `pnpm db:migrate` komutu çalışıyor.
 - SIGINT/SIGTERM akışı yeni istek alımını durdurup HTTP sunucusu ile SQLite'ı kapatıyor.
 - Better Auth `1.6.x` email/parola handler'ı `/api/auth/*` altında Express JSON parser'dan önce çalışıyor; signup otomatik session kuruyor.
+- Public signup yalnızca boş instance'da ilk bootstrap hesabını oluşturur; ilk kayıttan sonra `/api/v1/auth/policy` kapanır ve eş zamanlı signup istekleri process içinde sıralanır.
+- İlk hesap instance sahibidir; yalnızca sahibi korumalı `GET/POST /api/v1/users` ile kullanıcıları listeleyip Better Auth parola hash akışıyla session oluşturmadan yeni hesap ekleyebilir.
 - Resmi Better Auth CLI'sinin ürettiği `user`, `session`, `account`, `verification` tabloları ve Ohhike `user_preferences` tablosu `0001` Drizzle migration'ında versiyonlandı.
 - `GET /api/v1/auth/policy` kayıt/parola politikasını, korumalı `GET /api/v1/me` session kullanıcısı ile başlangıç timezone/theme tercihini contract'lı döndürüyor.
 - Korumalı `PATCH /api/v1/me/preferences`, partial veya tam theme/timezone güncellemesini gerçek IANA timezone doğrulaması ve kullanıcı sahipliğiyle kaydediyor.
@@ -52,7 +54,7 @@ ozet: Çalışan Express/SQLite MVP API, preference ve release operasyon hardeni
 - Production env doğrulaması placeholder auth secret'ını ve loopback dışındaki HTTP origin'lerini reddediyor. Runtime `read_only`, `no-new-privileges`, capability drop ve sınırlı `tmpfs` ile harden edildi.
 - `pnpm selfhost:smoke` gerçek Linux container'ında schema v5 migration, auth/session, activity kalıcılığı, restart, online backup ve temiz restore akışında geçiyor.
 - `pnpm audit --prod` 2026-08-12 tarihinde bilinen açık vermiyor; eski transitive esbuild, pnpm override ile yamalı sürüme sabitlendi.
-- 32 API testi gerçek geçici SQLite ve gerçek HTTP portlarıyla preference, auth, CRUD, katalog FTS araması, atomik öğün/kalori hesabı, Today v3, backup/restore, schema, query/busy, güvenlik, sahiplik ve DST davranışını kapsıyor.
+- 34 API testi gerçek geçici SQLite ve gerçek HTTP portlarıyla bootstrap yarışı, owner-only kullanıcı yönetimi, preference, auth, CRUD, katalog FTS araması, atomik öğün/kalori hesabı, Today v3, backup/restore, schema, query/busy, güvenlik, sahiplik ve DST davranışını kapsıyor.
 
 ## Kararlaştırılmış yön
 
@@ -78,4 +80,4 @@ ozet: Çalışan Express/SQLite MVP API, preference ve release operasyon hardeni
 
 Her feature'da API önce gerçek SQLite üzerinde en küçük happy path'i açar. Web bu servise bağlandıktan sonra validation, sahiplik, hata state'leri ve erişilebilirlik iki hatta paralel tamamlanır.
 
-Karar kaynakları: [[70 Kararlar/ADR-0010 - Better Auth Oturum ve Cookie Topolojisi|ADR-0010]], [[70 Kararlar/ADR-0011 - Aktivite Zaman ve Sahiplik Semantiği|ADR-0011]], [[70 Kararlar/ADR-0012 - Haftalık Plan Local Date Semantiği|ADR-0012]], [[70 Kararlar/ADR-0013 - Beslenme Eksik Veri ve Today Bileşim Semantiği|ADR-0013]], [[70 Kararlar/ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli|ADR-0015]], [[70 Kararlar/ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi|ADR-0016]].
+Karar kaynakları: [[70 Kararlar/ADR-0010 - Better Auth Oturum ve Cookie Topolojisi|ADR-0010]], [[70 Kararlar/ADR-0011 - Aktivite Zaman ve Sahiplik Semantiği|ADR-0011]], [[70 Kararlar/ADR-0012 - Haftalık Plan Local Date Semantiği|ADR-0012]], [[70 Kararlar/ADR-0013 - Beslenme Eksik Veri ve Today Bileşim Semantiği|ADR-0013]], [[70 Kararlar/ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli|ADR-0015]], [[70 Kararlar/ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi|ADR-0016]], [[70 Kararlar/ADR-0017 - Bootstrap Kayıt ve Instance Sahipliği|ADR-0017]].

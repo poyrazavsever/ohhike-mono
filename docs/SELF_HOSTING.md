@@ -27,10 +27,13 @@ Production öncesi `.env.selfhost` içinde en az şu değerleri değiştir:
 ```dotenv
 WEB_ORIGIN=https://app.example.com
 LANDING_ORIGIN=https://ohhike.example.com
+APP_SITE_URL=https://app.example.com
 OHHIKE_IMAGE_TAG=v0.1.0
 ```
 
 `WEB_ORIGIN`, tarayıcının gördüğü Web App origin'iyle birebir aynı olmalıdır. Production auth cookie'si `Secure` olduğu için HTTPS zorunludur. Örnek reverse proxy yapılandırması [docker/Caddyfile.example](../docker/Caddyfile.example) içindedir.
+
+`APP_SITE_URL`, Landing içindeki demo modalının `Devam et` hedefidir. Bu değer public build'e yazılır; secret değildir ve Web App'in dışarıdan erişilen HTTPS adresi olmalıdır.
 
 Örnek `TRUST_PROXY=2` değeri `Caddy → Web nginx → API` zincirini ifade eder. Web nginx'i doğrudan tek proxy olarak kullanıyorsan bunu `1` yap. Farklı bir topolojide proxy hop sayısını körlemesine artırma; gerçek istemci IP'si ve rate limit davranışını doğrula.
 
@@ -51,6 +54,18 @@ Compose sırası:
 3. Web gateway API sağlıklı olduktan sonra açılır.
 4. Landing bağımsız statik servis olarak açılır.
 
+### Dokploy
+
+Dokploy'da kaynak türü olarak `Docker Compose` seç ve Compose path alanına tam olarak `./compose.yml` yaz. Repository'de `docker-compose.yml` adlı bir dosya yoktur; Dokploy varsayılanı olan `./docker-compose.yml` bırakılırsa deploy `Compose file not found` ile durur. Docker Stack kullanma; bu kaynak kurulumundaki `build` ve servis başlangıç sırası Compose tarafından yürütülür.
+
+Domain eşlemesi:
+
+- `landing`, container port `8080` → `https://ohhike.com`
+- `web`, container port `8080` → `https://app.ohhike.com`
+- `api` ve `migrate` public domain almaz.
+
+Dokploy Environment alanındaki `WEB_ORIGIN`, `LANDING_ORIGIN` ve `APP_SITE_URL` değerleri bu adreslerle birebir aynı ve sondaki `/` olmadan yazılır. Named `ohhike-data` volume deploy'lar arasında korunur.
+
 Varsayılan host binding'i yalnız `127.0.0.1` üzerindedir:
 
 - Web: `127.0.0.1:8080`
@@ -60,16 +75,14 @@ Varsayılan host binding'i yalnız `127.0.0.1` üzerindedir:
 
 ## İlk kullanıcı ve kayıt politikası
 
-İlk hesabı Web App içindeki `/auth/sign-up` sayfasından oluştur. Sonrasında public kayıt istemiyorsan:
+İlk hesabı Web App içindeki `/auth/sign-up` sayfasından oluştur. Bu hesap instance sahibi olur ve başarılı kayıttan sonra public kayıt otomatik kapanır. `SIGN_UP_ENABLED=true` mevcut kullanıcı varken kaydı yeniden açmaz.
+
+Sonraki hesapları owner oturumuyla `Ayarlar → Kullanıcılar` sayfasından oluştur. Yeni kullanıcı kendi e-posta ve parolasıyla giriş yapar; verileri diğer hesaplardan ayrı tutulur.
+
+Temiz instance'da web üzerinden bootstrap kaydını tamamen engellemek için deploy öncesinde:
 
 ```dotenv
 SIGN_UP_ENABLED=false
-```
-
-Değişiklikten sonra:
-
-```bash
-pnpm selfhost:up
 ```
 
 ## Health ve log

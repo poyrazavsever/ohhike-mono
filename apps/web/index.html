@@ -3,11 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="application-name" content="Ohhike" />
+    <meta name="apple-mobile-web-app-title" content="Ohhike" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="color-scheme" content="light dark" />
     <meta name="theme-color" content="#f7faf8" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
     <meta
       name="description"
-      content="Ohhike — yazılımcılar için self-host edilebilir hareket ve sağlık takibi."
+      content="Ohhike, hareketlerini, haftalık planını ve beslenme kayıtlarını kendi sunucunda tutan kişisel sağlık takip uygulamasıdır."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Ohhike" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:title" content="Ohhike — Kişisel sağlık takibi" />
+    <meta
+      property="og:description"
+      content="Hareketlerini, haftalık planını ve beslenme kayıtlarını kendi sunucunda tut."
+    />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Ohhike — Kişisel sağlık takibi" />
+    <meta
+      name="twitter:description"
+      content="Hareketlerini, haftalık planını ve beslenme kayıtlarını kendi sunucunda tut."
+    />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
     <script>
       (() => {
         try {
@@ -22,13 +46,18 @@
 
           document.documentElement.dataset.theme = resolved;
           document.documentElement.dataset.themePreference = preference;
+          document.documentElement.style.colorScheme = resolved;
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", resolved === "dark" ? "#0b1210" : "#f7faf8");
         } catch {
           document.documentElement.dataset.theme = "light";
           document.documentElement.dataset.themePreference = "system";
+          document.documentElement.style.colorScheme = "light";
         }
       })();
     </script>
-    <title>Ohhike</title>
+    <title>Ohhike — Kişisel sağlık takibi</title>
   </head>
   <body>
     <div id="root"></div>

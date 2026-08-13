@@ -5,6 +5,10 @@ import { ThemeContext, type ThemePreference } from "./theme-context";
 type ResolvedTheme = Exclude<ThemePreference, "system">;
 
 const STORAGE_KEY = "ohhike-theme";
+const THEME_COLORS: Record<ResolvedTheme, string> = {
+  light: "#f7faf8",
+  dark: "#0b1210",
+};
 
 function isPreference(value: string | null): value is ThemePreference {
   return value === "system" || value === "light" || value === "dark";
@@ -41,6 +45,9 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     document.documentElement.dataset.theme = resolvedTheme;
     document.documentElement.dataset.themePreference = preference;
     document.documentElement.style.colorScheme = resolvedTheme;
+    document
+      .querySelector('meta[name="theme-color"]')
+      ?.setAttribute("content", THEME_COLORS[resolvedTheme]);
     window.localStorage.setItem(STORAGE_KEY, preference);
   }, [preference, resolvedTheme]);
 

@@ -11,54 +11,120 @@
 </p>
 
 <p align="center">
-  Yazılımcılar için self-host edilebilir hareket, spor ve beslenme takibi.
+  Yazılımcılar için self-host edilebilir kişisel hareket, spor ve beslenme takip platformu.
 </p>
 
-Ohhike; uzun süre ekran başında çalışan insanların günlük hareketlerini, antrenmanlarını, öğünlerini ve haftalık planlarını sade bir arayüzde takip etmesi için geliştiriliyor. Veriler, instance sahibinin yönettiği SQLite veritabanında kalır.
+Ohhike, uzun süre ekran başında çalışan insanların hareketlerini, antrenmanlarını, haftalık planlarını ve beslenme kayıtlarını tek bir kişisel sistemde tutması için geliştirildi. Proje, merkezi bir SaaS servisine bağımlı olmak yerine kendi sunucunda çalışır; uygulama verisi ve operasyon kontrolü instance sahibinde kalır.
 
-> Ohhike tıbbi teşhis, tedavi, diyet reçetesi veya sağlık skoru üretmez. Kişisel kayıt ve planlama aracıdır.
+Ohhike tıbbi teşhis, tedavi veya diyet reçetesi üretmez. Kişisel takip ve planlama aracıdır.
 
-## Neden Ohhike?
+## Mimari
 
-- **Yazılımcılar için tasarlandı:** Kayıt süresini kısa tutar; seni uygulamada değil, harekette tutmayı amaçlar.
-- **Self-host önceliklidir:** Kullanıcı, aktivite, plan ve beslenme kayıtlarını kendi instance'ında saklarsın.
-- **Gerçek servislerle çalışır:** Web istemcisi mock servis veya sahte domain verisi kullanmadan Express API'ye bağlanır.
-- **Sade ve yargılamayan bir dil kullanır:** Boş günleri başarısızlık olarak etiketlemez; küçük adımlarla yeniden başlamayı destekler.
+Ohhike, pnpm workspaces ve Turborepo ile yönetilen TypeScript monoreposudur. Kullanıcı yüzeyleri aynı domain sözleşmelerini ve tasarım dilini paylaşır; kalıcı veriye yalnızca API erişir.
 
-## MVP'de neler var?
+```mermaid
+flowchart LR
+  Visitor[Ziyaretçi] --> Landing[Landing Page<br/>React + Vite]
+  User[Kullanıcı] --> Web[Web App<br/>React + Vite]
+  Mobile[Mobile Client<br/>React Native] -.-> API
+  Web -->|same-origin /api| Gateway[nginx]
+  Gateway --> API[Express API<br/>Modüler Monolit]
+  API --> Auth[Better Auth]
+  API --> Domains[Activity · Planning<br/>Nutrition · Today]
+  Auth --> Data[(SQLite)]
+  Domains --> Data
+  Migrate[Migration Job] --> Data
+```
 
-- Better Auth tabanlı kayıt, giriş, oturum ve çıkış akışları
-- Light, dark ve system tema desteği ile IANA saat dilimi tercihleri
-- Yürüyüş, koşu, fitness, futbol, basketbol ve özel spor kayıtları
-- Günlük aktivite, plan ve beslenme özeti
-- Pazartesi–Pazar haftalık planlama, tamamlama ve günler arasında taşıma
-- Türkçe besin kataloğunda arama, gramajdan sunucu taraflı kalori hesaplama ve öğün takibi
-- SQLite migration, readiness, online backup ve güvenli restore komutları
-- Responsive Web App ve bağımsız Landing Page
+### İstemci katmanı
 
-## Güncel durum
+- `apps/web`, oturum açılan ana uygulamadır. React Router sayfa sınırlarını, TanStack Query sunucu state'ini, React Hook Form form state'ini yönetir.
+- `apps/landing`, ürün ve self-host modelini anlatan bağımsız statik uygulamadır; sağlık verisine veya ürün API'sine bağımlı değildir.
+- `apps/mobile`, React Native istemcisinin platform sınırıdır. Web bileşenlerini değil, API sözleşmelerini ve semantik tasarım tokenlarını paylaşır.
 
-Web ve API MVP çekirdeği gerçek SQLite servisiyle çalışıyor. Landing page hazır. React Native mobile uygulama yol haritasında; henüz indirilebilir veya yayınlanmış değildir.
+### API ve domain katmanı
 
-Yayınlanabilir OCI image tanımları ve Docker Compose paketi hazırdır; migration, readiness, auth, veri kalıcılığı, backup ve restore akışları gerçek container smoke testiyle doğrulanır.
+Backend, tek Express process'i içinde açık domain sınırları taşıyan modüler monolittir:
+
+- `auth`: Better Auth adaptasyonu, session ve instance sahipliği
+- `activity`: hareket ve spor kayıtları
+- `planning`: haftalık planlar ve plan maddeleri
+- `nutrition`: besin kataloğu, öğün ve kalori hesaplama
+- `today`: kullanıcının yerel günü için domain bileşim görünümü
+- `system`: liveness, readiness ve istemci uyumluluğu
+
+Modül ayrımı ayrı mikroservisler oluşturmak için değil; domain sahipliğini, veri bütünlüğünü ve test edilebilirliği korumak için kullanılır.
+
+### Sözleşme ve paylaşılan paketler
+
+- `@ohhike/contracts`, HTTP request/response yapılarını Zod şemalarıyla tanımlar. Aynı şemalar API sınırında doğrulama, istemcide response parsing ve TypeScript tipleri için kullanılır.
+- `@ohhike/design-tokens`, light/dark renk, spacing, radius ve motion değerlerinin semantik kaynağıdır.
+- `@ohhike/ui`, Web App ve Landing tarafından kullanılan erişilebilir React primitive'lerini taşır.
+- `@ohhike/config`, secret içermeyen ortak yapılandırma sınırıdır.
+
+## Veri ve kimlik modeli
+
+SQLite, tek Ohhike instance'ının kalıcı veri kaynağıdır. `better-sqlite3` üzerindeki Drizzle ORM sorguları ve versiyonlanan SQL migration'ları ile yönetilir.
+
+- Bütün kişisel domain sorguları doğrulanmış session'dan gelen `userId` ile sınırlanır.
+- İlk oluşturulan hesap instance sahibidir; public kayıt bu hesaptan sonra kapanır. Sonraki hesaplar sahibi tarafından uygulama içinden oluşturulur.
+- Session cookie'si HTTP-only, host-only ve `SameSite=Lax` politikasıyla tutulur; production ortamında HTTPS ve Secure cookie zorunludur.
+- Zaman damgaları UTC, plan ve öğün günleri kullanıcının IANA saat dilimiyle yerel tarih olarak modellenir.
+- Besin araması SQLite FTS5 kullanır. Öğün kalemleri katalog değişikliğinden etkilenmemesi için ad, emoji ve kalori değerlerini snapshot olarak saklar.
+
+## Dağıtım topolojisi
+
+Production paketi tek `compose.yml` içinden dört servis ve bir kalıcı volume çalıştırır:
+
+```text
+migrate  → versiyonlanan SQLite migration'larını uygular ve kapanır
+api      → Express, Better Auth ve domain modüllerini çalıştırır
+web      → statik Web App'i sunar, /api isteklerini internal API'ye iletir
+landing  → bağımsız statik Landing Page'i sunar
+volume   → /data altındaki SQLite verisini deploy'lar arasında korur
+```
+
+API public bir domain almaz. Tarayıcı `Web → /api → nginx → API` yolunu kullanır; böylece uygulama ve auth aynı origin altında kalır. Migration, API başlangıcından önce açık bir job olarak tamamlanır. Readiness kontrolü veritabanı ve şema sürümünü doğrular; online backup ve temiz hedefe restore operasyonları ayrı komutlardır.
+
+Ayrıntılı production kurulumu için [Self-host Rehberi](docs/SELF_HOSTING.md) kaynak alınmalıdır.
 
 ## Teknoloji yığını
 
-| Alan     | Teknolojiler                                                       |
-| -------- | ------------------------------------------------------------------ |
-| Web App  | React 19, Vite, React Router, TanStack Query, React Hook Form, Zod |
-| Landing  | React 19, Vite, TypeScript, ortak design token ve UI paketleri     |
-| API      | Express 5, Better Auth, Drizzle ORM, better-sqlite3, Zod           |
-| Veri     | SQLite, versiyonlanan SQL migration'ları, FTS besin kataloğu       |
-| Monorepo | pnpm workspace, Turborepo, TypeScript, ESLint, Vitest              |
-| Mobile   | React Native — planlandı, runtime henüz kurulmadı                  |
+| Katman     | Teknolojiler                                                              |
+| ---------- | ------------------------------------------------------------------------- |
+| Web App    | React 19, TypeScript, Vite, React Router, TanStack Query, React Hook Form |
+| Landing    | React 19, TypeScript, Vite                                                |
+| Mobile     | React Native                                                              |
+| API        | Node.js 22, Express 5, Better Auth, Zod                                   |
+| Veri       | SQLite, better-sqlite3, Drizzle ORM, Drizzle Kit, FTS5                    |
+| UI sistemi | Radix UI, Lucide, Manrope, semantik design tokenlar                       |
+| Monorepo   | pnpm workspaces, Turborepo                                                |
+| Kalite     | TypeScript, ESLint, Prettier, Vitest, Testing Library                     |
+| Operasyon  | Docker, Docker Compose, nginx, GitHub Actions, Dokploy                    |
 
-## Hızlı başlangıç
+## Repository yapısı
 
-Gereksinimler:
+```text
+apps/
+  api/            Express API, auth, domain modülleri ve SQLite erişimi
+  web/            Oturum açılan React uygulaması
+  landing/        Bağımsız React tanıtım sitesi
+  mobile/         React Native istemci sınırı
+packages/
+  contracts/      HTTP şemaları ve paylaşılan tipler
+  design-tokens/  Platformlar arası semantik tasarım değerleri
+  ui/             Web ve Landing için ortak React bileşenleri
+  config/         Ortak, secrets içermeyen yapılandırma
+docker/           Production image ve nginx tanımları
+tooling/          TypeScript ve lint yapılandırması
+assets/           Marka ve maskot kaynakları
+Ohhike Obsidian Vault/
+                  Ürün, sistem, durum ve mimari karar hafızası
+```
 
-- Node.js 22 veya üzeri
-- pnpm 10 veya üzeri; repo `pnpm@11.5.1` kullanır
+## Yerel geliştirme
+
+Gereksinimler: Node.js 22+ ve pnpm 10+.
 
 ```bash
 corepack enable
@@ -68,112 +134,29 @@ pnpm db:migrate
 pnpm dev
 ```
 
-Servisler varsayılan olarak şu adreslerde açılır:
+Varsayılan adresler:
 
-| Servis  | Adres                   |
-| ------- | ----------------------- |
-| Landing | `http://127.0.0.1:5174` |
-| Web App | `http://127.0.0.1:5173` |
-| API     | `http://127.0.0.1:3001` |
+- Web App: `http://127.0.0.1:5173`
+- Landing: `http://127.0.0.1:5174`
+- API: `http://127.0.0.1:3001`
 
-İlk hesabını Web App içindeki `/auth/sign-up` ekranından oluşturabilirsin. Local geliştirme varsayılanları `.env.example` içinde belgelenir; gerçek secret değerleri commit edilmez.
-
-### Uygulamaları ayrı çalıştırma
-
-```bash
-pnpm dev:api
-pnpm dev:web
-pnpm dev:landing
-```
-
-### Veritabanı operasyonları
-
-```bash
-pnpm db:migrate
-pnpm db:backup
-pnpm db:restore /path/backup.sqlite /path/new-database.sqlite
-```
-
-Restore komutu mevcut hedef veritabanını ezmez. Ayrıntılı operasyon sırası için [SQLite Yedekleme ve Geri Yükleme Rehberi](Ohhike%20Obsidian%20Vault/50%20Rehberler/Rehber%20-%20SQLite%20Yedekleme%20ve%20Geri%20Yükleme.md) kullanılmalıdır.
-
-## Self-host kurulumu
-
-Docker Compose paketi API, Web App ve Landing image'larını; migration kapısını, healthcheck'leri ve kalıcı SQLite volume'unu birlikte kurar:
-
-```bash
-pnpm selfhost:init
-# Production için .env.selfhost içindeki origin değerlerini HTTPS adreslerinle güncelle.
-pnpm selfhost:build
-pnpm selfhost:up
-```
-
-Temiz kurulum, auth, veri kalıcılığı, backup ve restore zincirini geçici bir instance üzerinde doğrulamak için:
-
-```bash
-pnpm selfhost:smoke
-```
-
-Production topolojisi, reverse proxy, upgrade ve recovery adımları için [Self-host Rehberi](docs/SELF_HOSTING.md) kaynak alınmalıdır.
-
-## Geliştirme komutları
+Temel kalite kapısı:
 
 ```bash
 pnpm typecheck
 pnpm lint
 pnpm test
-pnpm test:api
-pnpm test:web
-pnpm test:landing
-pnpm test:integration
 pnpm build
 ```
 
-## Monorepo yapısı
+## Mimari dokümantasyon
 
-```text
-apps/
-  landing/       Pazarlama ve ürün tanıtım sitesi
-  web/           Giriş yapılan ana web uygulaması
-  mobile/        React Native uygulama alanı — planlandı
-  api/           Express API ve SQLite veri katmanı
-packages/
-  design-tokens/ Ortak renk, radius, spacing ve motion token'ları
-  ui/            Ortak web UI bileşenleri
-  contracts/     İstemci-sunucu tipleri ve doğrulama şemaları
-  config/        Paylaşılan çalışma zamanı yapılandırması
-tooling/          Ortak ESLint ve TypeScript ayarları
-assets/           Logo, panda maskot ve arka plan kaynakları
-Ohhike Obsidian Vault/
-                  Projenin ürün, sistem ve karar hafızası
-```
+Kod çalışan davranışın kaynağıdır. `Ohhike Obsidian Vault/`, sistemin neden bu şekilde kurulduğunu ADR'ler, alan durumları ve operasyon rehberleriyle kaydeder.
 
-## Proje hafızası: Obsidian Vault
-
-Kod çalışan davranışın kaynağıdır; Vault ise neyin neden yapıldığını, alanların güncel durumunu ve sıradaki işleri tutar. Her işe [Vault Haritası](Ohhike%20Obsidian%20Vault/Harita.md) üzerinden başlanır.
-
-```text
-İş / soru
-  → Harita.md ile doğru notu bul
-  → ilgili Durum / Rehber / ADR notunu oku
-  → koda bak
-  → yapısal değişiklikte Vault'u aynı turda güncelle
-  → Vault kontrolünü çalıştır
-```
-
-```bash
-pnpm vault:index
-pnpm vault:check
-```
-
-Detaylı çalışma sözleşmesi için [AGENTS.md](AGENTS.md) dosyasına bakabilirsin.
-
-Güvenlik açığı bildirim süreci ve operatör sorumlulukları [SECURITY.md](SECURITY.md) içinde belgelenir.
-
-## Temel belgeler
-
-- [PRD — Ohhike MVP](Ohhike%20Obsidian%20Vault/10%20Ürün/PRD%20-%20Ohhike%20MVP.md)
-- [MVP Kapsamı](Ohhike%20Obsidian%20Vault/10%20Ürün/MVP%20Kapsamı.md)
-- [Sistem Tasarımı — MVP Mimarisi](Ohhike%20Obsidian%20Vault/30%20Sistem/Sistem%20Tasarımı%20-%20MVP%20Mimarisi.md)
-- [Design System — Genel Bakış](Ohhike%20Obsidian%20Vault/20%20Tasarım/Design%20System%20-%20Genel%20Bakış.md)
-- [Landing Page Geliştirme Planı](Ohhike%20Obsidian%20Vault/60%20Planlar/Plan%20-%20Landing%20Page%20Geliştirme.md)
-- [MVP Yol Haritası](Ohhike%20Obsidian%20Vault/60%20Planlar/Plan%20-%20MVP%20Yol%20Haritası.md)
+- [Sistem Genel Bakış](Ohhike%20Obsidian%20Vault/30%20Sistem/Sistem%20Genel%20Bakış.md)
+- [Sistem Tasarımı](Ohhike%20Obsidian%20Vault/30%20Sistem/Sistem%20Tasarımı%20-%20MVP%20Mimarisi.md)
+- [API Tasarım Sözleşmesi](Ohhike%20Obsidian%20Vault/30%20Sistem/API%20Tasarım%20Sözleşmesi.md)
+- [Güvenlik ve Gizlilik Modeli](Ohhike%20Obsidian%20Vault/30%20Sistem/Güvenlik%20ve%20Gizlilik%20Modeli.md)
+- [Mimari Kararlar](Ohhike%20Obsidian%20Vault/70%20Kararlar/)
+- [Self-host Rehberi](docs/SELF_HOSTING.md)
+- [Güvenlik Politikası](SECURITY.md)

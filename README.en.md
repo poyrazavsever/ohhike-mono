@@ -11,54 +11,120 @@
 </p>
 
 <p align="center">
-  Self-hostable activity, exercise, and nutrition tracking for developers.
+  A self-hostable personal activity, exercise, and nutrition tracking platform for developers.
 </p>
 
-Ohhike is built for people who spend long hours in front of a screen and want a simple place to track daily movement, workouts, meals, and weekly plans. Your data stays in a SQLite database controlled by the instance owner.
+Ohhike is designed for people who spend long hours in front of a screen and want to keep movement, workouts, weekly plans, and nutrition records in one personal system. Instead of depending on a central SaaS service, it runs on your own server, keeping application data and operational control with the instance owner.
 
-> Ohhike does not provide medical diagnoses, treatment, diet prescriptions, or health scores. It is a personal tracking and planning tool.
+Ohhike does not provide medical diagnoses, treatment, or diet prescriptions. It is a personal tracking and planning tool.
 
-## Why Ohhike?
+## Architecture
 
-- **Built for developers:** Logging stays short so the product helps you move instead of keeping you inside another dashboard.
-- **Self-host first:** User, activity, planning, and nutrition records stay on your own instance.
-- **Connected to real services:** The web client talks to the Express API without mock services or fake domain data.
-- **Simple, non-judgmental language:** Empty days are not treated as failure; the product makes it easy to start again with a small step.
+Ohhike is a TypeScript monorepo managed with pnpm workspaces and Turborepo. Its user-facing applications share domain contracts and a common design language, while only the API can access persistent data.
 
-## What is included in the MVP?
+```mermaid
+flowchart LR
+  Visitor --> Landing[Landing Page<br/>React + Vite]
+  User --> Web[Web App<br/>React + Vite]
+  Mobile[Mobile Client<br/>React Native] -.-> API
+  Web -->|same-origin /api| Gateway[nginx]
+  Gateway --> API[Express API<br/>Modular Monolith]
+  API --> Auth[Better Auth]
+  API --> Domains[Activity · Planning<br/>Nutrition · Today]
+  Auth --> Data[(SQLite)]
+  Domains --> Data
+  Migrate[Migration Job] --> Data
+```
 
-- Better Auth sign-up, sign-in, session, and sign-out flows
-- Light, dark, and system themes with IANA time zone preferences
-- Walking, running, fitness, football, basketball, and custom activity records
-- A daily summary of activities, plans, and nutrition
-- Monday-to-Sunday weekly planning, completion, and moving items between days
-- Turkish food catalog search, server-side calorie calculation by weight, and meal tracking
-- SQLite migrations, readiness checks, online backups, and safe restore commands
-- A responsive Web App and a standalone Landing Page
+### Client layer
 
-## Current status
+- `apps/web` is the authenticated product application. React Router defines page boundaries, TanStack Query manages server state, and React Hook Form manages form state.
+- `apps/landing` is an independent static application describing the product and its self-hosting model. It has no access to health data and does not depend on the product API.
+- `apps/mobile` is the platform boundary for the React Native client. It shares API contracts and semantic design tokens, not web components.
 
-The Web and API MVP core runs against a real SQLite service. The landing page is ready. The React Native mobile app is on the roadmap and is not downloadable or published yet.
+### API and domain layer
 
-The distributable OCI image definitions and Docker Compose package are ready; migration, readiness, authentication, persistence, backup, and restore are covered by the real-container smoke test.
+The backend is a modular monolith with explicit domain boundaries inside a single Express process:
 
-## Tech stack
+- `auth`: Better Auth integration, sessions, and instance ownership
+- `activity`: movement and exercise records
+- `planning`: weekly plans and plan items
+- `nutrition`: food catalog, meals, and calorie calculation
+- `today`: a composed domain view for the user's local day
+- `system`: liveness, readiness, and client compatibility
 
-| Area     | Technologies                                                       |
-| -------- | ------------------------------------------------------------------ |
-| Web App  | React 19, Vite, React Router, TanStack Query, React Hook Form, Zod |
-| Landing  | React 19, Vite, TypeScript, shared design tokens and UI packages   |
-| API      | Express 5, Better Auth, Drizzle ORM, better-sqlite3, Zod           |
-| Data     | SQLite, versioned SQL migrations, FTS food catalog                 |
-| Monorepo | pnpm workspaces, Turborepo, TypeScript, ESLint, Vitest             |
-| Mobile   | React Native — planned, runtime not set up yet                     |
+These modules are not preliminary microservices. Their boundaries exist to preserve domain ownership, data integrity, and testability while retaining the operational simplicity of one process and one database.
 
-## Quick start
+### Contracts and shared packages
 
-Requirements:
+- `@ohhike/contracts` defines HTTP request and response structures with Zod. The same schemas drive API validation, client-side response parsing, and TypeScript types.
+- `@ohhike/design-tokens` is the semantic source for light/dark colors, spacing, radii, and motion.
+- `@ohhike/ui` contains accessible React primitives shared by the Web App and Landing Page.
+- `@ohhike/config` provides shared configuration boundaries that contain no secrets.
 
-- Node.js 22 or newer
-- pnpm 10 or newer; the repository uses `pnpm@11.5.1`
+## Data and identity model
+
+SQLite is the persistent store for a single Ohhike instance. It is managed through Drizzle ORM over `better-sqlite3` and versioned SQL migrations.
+
+- Every personal domain query is scoped by the `userId` obtained from the verified session.
+- The first account becomes the instance owner and public registration closes after that account is created. Additional accounts are created by the owner from inside the application.
+- Session cookies are HTTP-only, host-only, and `SameSite=Lax`; production requires HTTPS and Secure cookies.
+- Timestamps are stored in UTC, while planning and meal days use local dates interpreted through the user's IANA time zone.
+- Food search uses SQLite FTS5. Meal items store name, emoji, and calorie snapshots so historical records do not change when the catalog evolves.
+
+## Deployment topology
+
+The production package starts four services and one persistent volume from a single `compose.yml`:
+
+```text
+migrate  → applies versioned SQLite migrations and exits
+api      → runs Express, Better Auth, and the domain modules
+web      → serves the Web App and proxies /api to the internal API
+landing  → serves the independent static Landing Page
+volume   → persists SQLite data under /data across deployments
+```
+
+The API does not receive a public domain. Browser requests follow `Web → /api → nginx → API`, keeping the application and authentication flow on the same origin. Migrations complete as an explicit job before the API starts. Readiness checks validate both database access and schema version; online backup and clean-target restore are separate operational commands.
+
+See the [Self-hosting Guide](docs/SELF_HOSTING.md) for the complete production setup.
+
+## Technology stack
+
+| Layer      | Technologies                                                              |
+| ---------- | ------------------------------------------------------------------------- |
+| Web App    | React 19, TypeScript, Vite, React Router, TanStack Query, React Hook Form |
+| Landing    | React 19, TypeScript, Vite                                                |
+| Mobile     | React Native                                                              |
+| API        | Node.js 22, Express 5, Better Auth, Zod                                   |
+| Data       | SQLite, better-sqlite3, Drizzle ORM, Drizzle Kit, FTS5                    |
+| UI system  | Radix UI, Lucide, Manrope, semantic design tokens                         |
+| Monorepo   | pnpm workspaces, Turborepo                                                |
+| Quality    | TypeScript, ESLint, Prettier, Vitest, Testing Library                     |
+| Operations | Docker, Docker Compose, nginx, GitHub Actions, Dokploy                    |
+
+## Repository structure
+
+```text
+apps/
+  api/            Express API, authentication, domain modules, and SQLite access
+  web/            Authenticated React application
+  landing/        Independent React product website
+  mobile/         React Native client boundary
+packages/
+  contracts/      HTTP schemas and shared types
+  design-tokens/  Cross-platform semantic design values
+  ui/             Shared React components for Web and Landing
+  config/         Shared configuration without secrets
+docker/           Production images and nginx configuration
+tooling/          TypeScript and lint configuration
+assets/           Source brand and mascot assets
+Ohhike Obsidian Vault/
+                  Product, system, status, and architecture decision memory
+```
+
+## Local development
+
+Requirements: Node.js 22+ and pnpm 10+.
 
 ```bash
 corepack enable
@@ -68,112 +134,29 @@ pnpm db:migrate
 pnpm dev
 ```
 
-Services are available at these addresses by default:
+Default addresses:
 
-| Service | URL                     |
-| ------- | ----------------------- |
-| Landing | `http://127.0.0.1:5174` |
-| Web App | `http://127.0.0.1:5173` |
-| API     | `http://127.0.0.1:3001` |
+- Web App: `http://127.0.0.1:5173`
+- Landing: `http://127.0.0.1:5174`
+- API: `http://127.0.0.1:3001`
 
-Create your first account from `/auth/sign-up` in the Web App. Local development defaults are documented in `.env.example`; real secrets must never be committed.
-
-### Run apps separately
-
-```bash
-pnpm dev:api
-pnpm dev:web
-pnpm dev:landing
-```
-
-### Database operations
-
-```bash
-pnpm db:migrate
-pnpm db:backup
-pnpm db:restore /path/backup.sqlite /path/new-database.sqlite
-```
-
-Restore never overwrites an existing target database. See the [SQLite Backup and Restore Guide](Ohhike%20Obsidian%20Vault/50%20Rehberler/Rehber%20-%20SQLite%20Yedekleme%20ve%20Geri%20Yükleme.md) for the complete operational sequence.
-
-## Self-host deployment
-
-The Docker Compose package runs the API, Web App, and Landing images together with an explicit migration gate, health checks, and a persistent SQLite volume:
-
-```bash
-pnpm selfhost:init
-# Replace the origins in .env.selfhost with your production HTTPS URLs.
-pnpm selfhost:build
-pnpm selfhost:up
-```
-
-Run the full clean-install, authentication, persistence, backup, and restore chain against an ephemeral instance:
-
-```bash
-pnpm selfhost:smoke
-```
-
-See the [Self-host Guide](docs/SELF_HOSTING.md) for the production topology, reverse proxy, upgrades, and recovery procedures.
-
-## Development commands
+Core quality gate:
 
 ```bash
 pnpm typecheck
 pnpm lint
 pnpm test
-pnpm test:api
-pnpm test:web
-pnpm test:landing
-pnpm test:integration
 pnpm build
 ```
 
-## Monorepo structure
+## Architecture documentation
 
-```text
-apps/
-  landing/       Marketing and product website
-  web/           Authenticated main web application
-  mobile/        React Native application area — planned
-  api/           Express API and SQLite data layer
-packages/
-  design-tokens/ Shared color, radius, spacing, and motion tokens
-  ui/            Shared web UI components
-  contracts/     Client-server types and validation schemas
-  config/        Shared runtime configuration
-tooling/          Shared ESLint and TypeScript configuration
-assets/           Source logos, panda mascots, and backgrounds
-Ohhike Obsidian Vault/
-                  Product, system, and decision memory for the project
-```
+Code is the source of truth for runtime behavior. `Ohhike Obsidian Vault/` records why the system is built this way through ADRs, live area status notes, and operational guides.
 
-## Project memory: Obsidian Vault
-
-Code is the source of truth for running behavior. The Vault records why the system works that way, the current state of each area, and what comes next. Every task starts from the [Vault Map](Ohhike%20Obsidian%20Vault/Harita.md).
-
-```text
-Task / question
-  → Find the right note through Harita.md
-  → Read the relevant Status / Guide / ADR
-  → Inspect the code
-  → Update the Vault in the same turn after structural changes
-  → Run the Vault checks
-```
-
-```bash
-pnpm vault:index
-pnpm vault:check
-```
-
-See [AGENTS.md](AGENTS.md) for the complete repository working agreement.
-
-The vulnerability reporting process and operator responsibilities are documented in [SECURITY.md](SECURITY.md).
-
-## Core documents
-
-- [PRD — Ohhike MVP](Ohhike%20Obsidian%20Vault/10%20Ürün/PRD%20-%20Ohhike%20MVP.md)
-- [MVP Scope](Ohhike%20Obsidian%20Vault/10%20Ürün/MVP%20Kapsamı.md)
-- [System Design — MVP Architecture](Ohhike%20Obsidian%20Vault/30%20Sistem/Sistem%20Tasarımı%20-%20MVP%20Mimarisi.md)
-- [Design System Overview](Ohhike%20Obsidian%20Vault/20%20Tasarım/Design%20System%20-%20Genel%20Bakış.md)
-- [Landing Page Development Plan](Ohhike%20Obsidian%20Vault/60%20Planlar/Plan%20-%20Landing%20Page%20Geliştirme.md)
-- [MVP Roadmap](Ohhike%20Obsidian%20Vault/60%20Planlar/Plan%20-%20MVP%20Yol%20Haritası.md)
+- [System Overview](Ohhike%20Obsidian%20Vault/30%20Sistem/Sistem%20Genel%20Bakış.md)
+- [System Design](Ohhike%20Obsidian%20Vault/30%20Sistem/Sistem%20Tasarımı%20-%20MVP%20Mimarisi.md)
+- [API Design Contract](Ohhike%20Obsidian%20Vault/30%20Sistem/API%20Tasarım%20Sözleşmesi.md)
+- [Security and Privacy Model](Ohhike%20Obsidian%20Vault/30%20Sistem/Güvenlik%20ve%20Gizlilik%20Modeli.md)
+- [Architecture Decisions](Ohhike%20Obsidian%20Vault/70%20Kararlar/)
+- [Self-hosting Guide](docs/SELF_HOSTING.md)
+- [Security Policy](SECURITY.md)

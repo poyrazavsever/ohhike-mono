@@ -4,7 +4,7 @@ baslik: Görsel Varlık Envanteri
 tip: tasarim
 durum: aktif
 alan: tasarim
-guncellenme: 2026-08-11
+guncellenme: 2026-08-13
 ozet: assets altındaki logo, panda maskot ve arka plan kaynaklarının envanterini tutar.
 ---
 
@@ -19,6 +19,7 @@ Kaynak görseller kökteki `assets/` dizininde korunur. Uygulama için optimize 
 - `assets/logo/logoWtextWhite.png` — 9365×2752, koyu yüzey için beyaz `OH` ve yeşil `HIKE` yazılı saydam kaynak logo.
 - `assets/logo/logoWtext-web.png` ve `logoWtextWhite-web.png` — Web/README için 1200px genişlikte optimize light/dark türevler.
 - `apps/landing/public/assets/logo-ohhike.png` ve `logo-ohhike-white.png` — Landing için 480px genişlikte optimize light/dark türevler.
+- `apps/web/public/favicon.png`, `apple-touch-icon.png`, `icon-192.png` ve `icon-512.png` — Web App tarayıcı sekmesi, ana ekran kısayolu ve manifest için panda ikon türevleri.
 
 Light temada koyu yazılı kaynak, dark temada beyaz yazılı kaynak doğrudan kullanılır. Dark logoya CSS `filter` uygulanmaz; uygulama temasına göre asset değiştirilir. README, GitHub'ın `prefers-color-scheme` desteğiyle aynı iki türevi seçer.
 

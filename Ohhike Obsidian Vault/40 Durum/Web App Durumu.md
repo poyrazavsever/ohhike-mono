@@ -4,7 +4,7 @@ baslik: Web App Durumu
 tip: durum
 durum: aktif
 alan: web
-guncellenme: 2026-08-12
+guncellenme: 2026-08-13
 ozet: Gerçek servisli MVP web çekirdeği, hesap tercihleri, bağlantı state'leri ve release hardening durumunu tutar.
 ---
 
@@ -19,6 +19,7 @@ ozet: Gerçek servisli MVP web çekirdeği, hesap tercihleri, bağlantı state'l
 - Header yalnız aktif sayfa başlığını gösteriyor; başlık ve tema eylemi ana içerikle aynı `content-lg` container ve yatay padding düzenini kullanıyor.
 - Desktop sidebar, mobil menü ve auth marka alanı light temada `logoWtext-web.png`, dark temada `logoWtextWhite-web.png` türevini kullanıyor; logo üzerinde renk filtresi uygulanmıyor ve kaynak görseller korunuyor.
 - First-paint `system/light/dark` tema tercihi localStorage ile korunuyor; Manrope ve semantik design token CSS'i yükleniyor.
+- Tarayıcı yüzeyi panda favicon, Apple touch icon ve installable app manifest'ini sunuyor; title, açıklama ve paylaşım metadata'sı ürün dilini taşıyor. Korumalı Web App alanı arama motorlarına `noindex` olarak açıkça işaretleniyor ve tarayıcı tema rengi first-paint temasıyla eşleşiyor.
 - `@ohhike/ui` altında Button/IconButton, Field/Input/Textarea/Select, Card/Section/Badge/Alert/EmptyState/Skeleton ve Dialog/Sheet primitive'leri var.
 - Global error boundary ve route error/404 yüzeyleri mevcut.
 - Vitest + Testing Library'de shell, route, tema, field ilişkileri, alert ve dialog davranışını kapsayan 8 test geçiyor.

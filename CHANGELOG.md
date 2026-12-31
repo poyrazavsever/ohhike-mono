@@ -4,6 +4,13 @@ Bu projedeki önemli değişiklikler bu dosyada tutulur. Sürümleme, `1.0` önc
 
 ## Unreleased
 
+### Changed
+
+- Repo `src-backend`, `src-mobile`, `src-website` ve `deploy` köklerine ayrıldı (ADR-0018)
+- Ohhike kapalı ve mobil öncelikli ürüne çevrildi; self-host paketi ve public image yayını kaldırıldı (ADR-0019)
+- Kayıt herkese açıldı; kullanıcı yönetimi ilk hesap yerine `OPERATOR_USER_IDS` listesine bağlandı
+- CI yalnız elle başlatılıyor
+
 ### Added
 
 - Express/SQLite API, Better Auth ve sahiplik korumalı activity, planning ve nutrition akışları
@@ -17,4 +24,5 @@ Bu projedeki önemli değişiklikler bu dosyada tutulur. Sürümleme, `1.0` önc
 
 ### Security
 
+- Better Auth 1.7 ve düzeltilmiş dolaylı paketlerle `pnpm audit --prod` bulguları kapatıldı
 - Production secret/origin doğrulaması, Secure cookie, exact CORS, Helmet, rate limit ve request body içermeyen log politikası

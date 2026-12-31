@@ -4,7 +4,7 @@ baslik: Ohhike Vault Haritası
 tip: baslangic
 durum: aktif
 alan: genel
-guncellenme: 2026-08-13
+guncellenme: 2026-12-31
 ozet: Vault içindeki güncel notları rollerine göre gösteren otomatik indeks.
 otomatik: true
 ---
@@ -96,6 +96,8 @@ Mimari karar kayıtları ve gerekçeleri.
 - [[70 Kararlar/ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli|ADR-0015 - Besin Kataloğu ve Öğün Snapshot Modeli]] — Besin kaynağının SQLite FTS kataloğuna alınmasını, öğün kalemlerinin snapshot saklanmasını ve kalorinin backend tarafında hesaplanmasını kaydeder.
 - [[70 Kararlar/ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi|ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi]] — Ohhike self-host sürümünün üç OCI image, tek SQLite volume ve açık migration sıralı Docker Compose topolojisini kaydeder.
 - [[70 Kararlar/ADR-0017 - Bootstrap Kayıt ve Instance Sahipliği|ADR-0017 - Bootstrap Kayıt ve Instance Sahipliği]] — Public kaydı ilk hesapla sınırlar ve sonraki kullanıcıları yalnızca instance sahibinin oluşturmasını kararlaştırır.
+- [[70 Kararlar/ADR-0018 - Daily Klasör Düzeni|ADR-0018 - Daily Klasör Düzeni]] — Repoyu daily gibi src-* köklerine ayırır; Express, SQLite ve React kodunu yeniden yazmadan taşır.
+- [[70 Kararlar/ADR-0019 - Kapalı ve Mobil Öncelikli Ürün|ADR-0019 - Kapalı ve Mobil Öncelikli Ürün]] — Ohhike'ı bizim barındırdığımız, mobil öncelikli ve yalnız uygulama içi satın almayla ödeme alan kapalı ürüne çevirir.
 
 ## Rehberler
 
@@ -112,6 +114,7 @@ Tekrarlanabilir uygulama adımları.
 Henüz tamamlanmamış işlerin tasarımı.
 
 - [[60 Planlar/Görevler - Web ve API MVP Backlog|Görevler - Web ve API MVP Backlog]] — Web ve API geliştirmesini küçük, bağımlılığı ve kabulü açık görevler halinde sıralar.
+- [[60 Planlar/Plan - Kapalı Mobil Ürüne Geçiş|Plan - Kapalı Mobil Ürüne Geçiş]] — Daily klasör düzeninden mağaza yayınına kadar Ohhike geçişinin fazlarını ve çıkış ölçütlerini tanımlar.
 - [[60 Planlar/Plan - Landing Page Geliştirme|Plan - Landing Page Geliştirme]] — Ohhike landing sayfasının anlatı mimarisini, gerçek ürün görsellerini ve yayın kalitesini dört uygulanabilir faza böler.
 - [[60 Planlar/Plan - MVP Yol Haritası|Plan - MVP Yol Haritası]] — Ohhike MVP'yi Web ve API'den başlayıp Landing ve Mobile ile devam eden bağımlılık sıralı fazlara böler.
 - [[60 Planlar/Plan - Web ve API Paralel Geliştirme|Plan - Web ve API Paralel Geliştirme]] — Web shell ile başlayan, API foundation ile devam eden ve feature dilimlerini iki hat üzerinde paralel yürüten uygulama planıdır.

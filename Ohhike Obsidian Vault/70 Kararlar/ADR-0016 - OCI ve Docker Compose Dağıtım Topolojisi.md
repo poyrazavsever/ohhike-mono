@@ -4,11 +4,13 @@ baslik: ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi
 tip: karar
 durum: aktif
 alan: platform
-guncellenme: 2026-08-12
+guncellenme: 2026-12-31
 ozet: Ohhike self-host sürümünün üç OCI image, tek SQLite volume ve açık migration sıralı Docker Compose topolojisini kaydeder.
 ---
 
 # ADR-0016 - OCI ve Docker Compose Dağıtım Topolojisi
+
+> Compose topolojisi geçerlidir; public image yayını ve self-host amacı [[70 Kararlar/ADR-0019 - Kapalı ve Mobil Öncelikli Ürün|ADR-0019]] ile kalktı. Dosyalar `deploy/` altındadır.
 
 ## Durum
 

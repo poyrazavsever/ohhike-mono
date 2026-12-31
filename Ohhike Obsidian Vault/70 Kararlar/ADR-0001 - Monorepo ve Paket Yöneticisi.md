@@ -4,11 +4,13 @@ baslik: ADR-0001 - Monorepo ve Paket Yöneticisi
 tip: karar
 durum: aktif
 alan: sistem
-guncellenme: 2026-08-11
+guncellenme: 2026-12-31
 ozet: Dört uygulama ve ortak paketlerin pnpm workspace ile tek repoda tutulması kararını kaydeder.
 ---
 
 # ADR-0001 - Monorepo ve Paket Yöneticisi
+
+> Dizin düzeni [[70 Kararlar/ADR-0018 - Daily Klasör Düzeni|ADR-0018]] ile değişti; pnpm ve Turborepo kararı geçerlidir.
 
 ## Durum
 

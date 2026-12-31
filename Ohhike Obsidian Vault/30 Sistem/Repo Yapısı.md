@@ -4,23 +4,27 @@ baslik: Repo Yapısı
 tip: sistem
 durum: aktif
 alan: sistem
-guncellenme: 2026-08-11
+guncellenme: 2026-12-31
 ozet: Monorepo dizinlerinin sahipliğini ve bağımlılık yönlerini tanımlar.
 ---
 
 # Repo Yapısı
 
+> Düzenin kararı: [[70 Kararlar/ADR-0018 - Daily Klasör Düzeni|ADR-0018]].
+
 | Yol | Sorumluluk |
 | --- | --- |
-| `apps/landing` | React landing uygulaması. |
-| `apps/web` | React ürün istemcisi. |
-| `apps/mobile` | React Native istemci. |
-| `apps/api` | Express API, auth ve SQLite erişimi. |
-| `apps/api/catalog` | API'nin beslenme katalog kaynakları ve ileride üretilecek import girdileri. |
-| `packages/design-tokens` | Platformlar arası semantik tasarım değerleri. |
-| `packages/ui` | Landing ve web için ortak React UI. |
-| `packages/contracts` | API istek, yanıt ve doğrulama sözleşmeleri. |
-| `packages/config` | Güvenli ortak runtime yapılandırması. |
+| `src-backend` | Express API, auth ve SQLite erişimi. |
+| `src-backend/catalog` | API'nin beslenme kataloğu kaynağı. |
+| `src-mobile/apps/mobile` | React Native uygulaması. |
+| `src-mobile/apps/web` | React ürün istemcisi. |
+| `src-mobile/packages/design-tokens` | Platformlar arası semantik tasarım değerleri. |
+| `src-mobile/packages/ui` | Site ve web için ortak React UI. |
+| `src-mobile/packages/contracts` | API istek, yanıt ve doğrulama sözleşmeleri. |
+| `src-mobile/packages/config` | Güvenli ortak runtime yapılandırması. |
+| `src-website/apps/site` | React tanıtım sitesi. |
+| `deploy` | Kendi ortamımızın image, nginx ve Compose tanımları. |
+| `tests` | Web ve API entegrasyon testleri. |
 | `tooling` | TypeScript, lint, test ve biçimlendirme ayarları. |
 | `assets` | Marka kaynak görselleri. |
 | `scripts` | Repo ve Vault otomasyonları. |

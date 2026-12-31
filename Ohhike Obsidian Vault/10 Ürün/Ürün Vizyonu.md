@@ -4,11 +4,13 @@ baslik: Ürün Vizyonu
 tip: urun
 durum: aktif
 alan: urun
-guncellenme: 2026-08-11
+guncellenme: 2026-12-31
 ozet: Ohhike'ın hedef kitlesini, problemini ve temel değer önermesini açıklar.
 ---
 
 # Ürün Vizyonu
+
+> Self-host ve açık kaynakla ilgili bölümler [[70 Kararlar/ADR-0019 - Kapalı ve Mobil Öncelikli Ürün|ADR-0019]] ile geçersizdir. Güncel yol: [[60 Planlar/Plan - Kapalı Mobil Ürüne Geçiş|Plan - Kapalı Mobil Ürüne Geçiş]].
 
 Ohhike, uzun süre oturarak çalışan yazılımcıların hareket ve sağlık alışkanlıklarını görünür, basit ve sürdürülebilir hale getiren self-host edilebilir kişisel takip uygulamasıdır.
 

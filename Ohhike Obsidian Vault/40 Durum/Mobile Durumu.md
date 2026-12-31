@@ -4,7 +4,7 @@ baslik: Mobile Durumu
 tip: durum
 durum: beklemede
 alan: mobile
-guncellenme: 2026-08-11
+guncellenme: 2026-12-31
 ozet: React Native mobil uygulamasının canlı teknik durumunu ve sıradaki işlerini tutar.
 ---
 
@@ -12,14 +12,14 @@ ozet: React Native mobil uygulamasının canlı teknik durumunu ve sıradaki iş
 
 ## Çalışan durum
 
-- Workspace: `apps/mobile`
+- Workspace: `src-mobile/apps/mobile`
 - Yalnızca paket kimliği ve sorumluluk README'si var.
-- Expo/bare seçimi, native projeler, navigasyon ve ekranlar henüz yok.
+- Yön daily gibi bare React Native uygulamasıdır; native projeler, navigasyon ve ekranlar henüz yok.
 
 ## İlk dikey dilim
 
-API adresi yapılandırılabilen bir uygulamada oturum açma, bugünkü kayıtları görme ve aktivite ekleme.
+Oturum açma, bugünkü kayıtları görme ve aktivite ekleme.
 
 ## Sıradaki
 
-Web/API çekirdeği ve ardından landing tamamlandıktan sonra kararlı contract'ları tüketmek üzere Expo/bare kararını almak. Mobile, mevcut yürütme sırasında başlatılmaz.
+Mobil uygulama artık ana üründür ([[70 Kararlar/ADR-0019 - Kapalı ve Mobil Öncelikli Ürün|ADR-0019]]). Sıradaki iş [[60 Planlar/Plan - Kapalı Mobil Ürüne Geçiş|Plan - Kapalı Mobil Ürüne Geçiş]] Faz 3'tür.

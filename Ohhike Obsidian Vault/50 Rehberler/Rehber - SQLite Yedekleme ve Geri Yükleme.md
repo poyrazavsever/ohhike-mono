@@ -4,7 +4,7 @@ baslik: Rehber - SQLite Yedekleme ve Geri Yükleme
 tip: rehber
 durum: aktif
 alan: backend
-guncellenme: 2026-08-12
+guncellenme: 2026-12-31
 ozet: Ohhike SQLite migration, tutarlı backup, temiz hedefe restore ve doğrulama komutlarını açıklar.
 ---
 
@@ -72,7 +72,7 @@ release notu → backup → API durdur → yeni kod/image → db:migrate
   → API başlat → readiness → auth/activity/plan/nutrition smoke
 ```
 
-Otomatik test kanıtı `apps/api/src/db/operations.integration.test.ts` ve `tests/integration/release-flow.integration.test.ts` dosyalarındadır.
+Otomatik test kanıtı `src-backend/src/db/operations.integration.test.ts` ve `tests/integration/release-flow.integration.test.ts` dosyalarındadır.
 
 Karar kaynağı: [[70 Kararlar/ADR-0014 - SQLite Migration Yedekleme ve Geri Yükleme Politikası|ADR-0014]].
 

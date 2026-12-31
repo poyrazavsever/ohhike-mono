@@ -2,13 +2,15 @@
 id: adr-0003-self-host
 baslik: ADR-0003 - Self-host Önceliği
 tip: karar
-durum: aktif
+durum: arsivlendi
 alan: urun
-guncellenme: 2026-08-11
+guncellenme: 2026-12-31
 ozet: Self-host edilebilirliğin sonradan eklenecek bir özellik değil temel ürün kısıtı olduğunu kaydeder.
 ---
 
 # ADR-0003 - Self-host Önceliği
+
+> Geçersiz kılındı — 2026-12-31: [[70 Kararlar/ADR-0019 - Kapalı ve Mobil Öncelikli Ürün|ADR-0019]].
 
 ## Durum
 

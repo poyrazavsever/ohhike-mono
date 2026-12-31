@@ -2,13 +2,15 @@
 id: adr-0017-bootstrap-kayit-instance-sahipligi
 baslik: ADR-0017 - Bootstrap Kayıt ve Instance Sahipliği
 tip: karar
-durum: aktif
+durum: arsivlendi
 alan: backend
-guncellenme: 2026-08-12
+guncellenme: 2026-12-31
 ozet: Public kaydı ilk hesapla sınırlar ve sonraki kullanıcıları yalnızca instance sahibinin oluşturmasını kararlaştırır.
 ---
 
 # ADR-0017 - Bootstrap Kayıt ve Instance Sahipliği
+
+> Geçersiz kılındı — 2026-12-31: [[70 Kararlar/ADR-0019 - Kapalı ve Mobil Öncelikli Ürün|ADR-0019]].
 
 ## Bağlam
 

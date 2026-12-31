@@ -4,11 +4,13 @@ baslik: Plan - Landing Page Geliştirme
 tip: plan
 durum: aktif
 alan: landing
-guncellenme: 2026-08-12
+guncellenme: 2026-12-31
 ozet: Ohhike landing sayfasının anlatı mimarisini, gerçek ürün görsellerini ve yayın kalitesini dört uygulanabilir faza böler.
 ---
 
 # Plan - Landing Page Geliştirme
+
+> Self-host ve açık kaynakla ilgili bölümler [[70 Kararlar/ADR-0019 - Kapalı ve Mobil Öncelikli Ürün|ADR-0019]] ile geçersizdir. Güncel yol: [[60 Planlar/Plan - Kapalı Mobil Ürüne Geçiş|Plan - Kapalı Mobil Ürüne Geçiş]].
 
 ## Amaç
 

@@ -4,11 +4,13 @@ baslik: MVP Kapsamı
 tip: urun
 durum: aktif
 alan: urun
-guncellenme: 2026-08-11
+guncellenme: 2026-12-31
 ozet: İlk sürümün özellik, öncelik, kabul ölçütü ve kapsam dışı sınırlarını tanımlar.
 ---
 
 # MVP Kapsamı
+
+> Self-host ve açık kaynakla ilgili bölümler [[70 Kararlar/ADR-0019 - Kapalı ve Mobil Öncelikli Ürün|ADR-0019]] ile geçersizdir. Güncel yol: [[60 Planlar/Plan - Kapalı Mobil Ürüne Geçiş|Plan - Kapalı Mobil Ürüne Geçiş]].
 
 Bu not MVP'nin ürün sınırıdır. Ayrıntılı gereksinimler [[10 Ürün/PRD - Ohhike MVP|PRD - Ohhike MVP]], teslimat sırası [[60 Planlar/Plan - MVP Yol Haritası|Plan - MVP Yol Haritası]] içindedir.
 

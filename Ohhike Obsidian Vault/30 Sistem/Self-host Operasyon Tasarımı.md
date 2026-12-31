@@ -4,11 +4,13 @@ baslik: Self-host Operasyon Tasarımı
 tip: sistem
 durum: aktif
 alan: platform
-guncellenme: 2026-08-12
+guncellenme: 2026-12-31
 ozet: Ohhike instance yapılandırma, health, migration, çalışan yedekleme ve geri yükleme sözleşmesini tutar.
 ---
 
 # Self-host Operasyon Tasarımı
+
+> Self-host ve açık kaynakla ilgili bölümler [[70 Kararlar/ADR-0019 - Kapalı ve Mobil Öncelikli Ürün|ADR-0019]] ile geçersizdir. Güncel yol: [[60 Planlar/Plan - Kapalı Mobil Ürüne Geçiş|Plan - Kapalı Mobil Ürüne Geçiş]].
 
 ## Operatör hedefi
 

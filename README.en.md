@@ -11,10 +11,10 @@
 </p>
 
 <p align="center">
-  An activity, exercise, nutrition, and weekly planning app for developers.
+  A self-hostable personal activity, exercise, and nutrition tracking platform for developers.
 </p>
 
-Ohhike is designed for people who spend long hours in front of a screen and want to keep movement, workouts, weekly plans, and nutrition records in one place. It is closed source and mobile first: the web app works today, and the iOS and Android app is the next phase. Payments will be taken only through in-app purchase.
+Ohhike is designed for people who spend long hours in front of a screen and want to keep movement, workouts, weekly plans, and nutrition records in one personal system. Instead of depending on a central SaaS service, it runs on your own server, keeping application data and operational control with the instance owner.
 
 Ohhike does not provide medical diagnoses, treatment, or diet prescriptions. It is a personal tracking and planning tool.
 
@@ -38,15 +38,15 @@ flowchart LR
 
 ### Client layer
 
-- `src-mobile/apps/web` is the authenticated product application. React Router defines page boundaries, TanStack Query manages server state, and React Hook Form manages form state.
-- `src-website/apps/site` is an independent static application describing the product. It has no access to health data and does not depend on the product API.
-- `src-mobile/apps/mobile` is the platform boundary for the React Native client. It shares API contracts and semantic design tokens, not web components.
+- `apps/web` is the authenticated product application. React Router defines page boundaries, TanStack Query manages server state, and React Hook Form manages form state.
+- `apps/landing` is an independent static application describing the product and its self-hosting model. It has no access to health data and does not depend on the product API.
+- `apps/mobile` is the platform boundary for the React Native client. It shares API contracts and semantic design tokens, not web components.
 
 ### API and domain layer
 
 The backend is a modular monolith with explicit domain boundaries inside a single Express process:
 
-- `auth`: Better Auth integration, sessions, and operator access
+- `auth`: Better Auth integration, sessions, and instance ownership
 - `activity`: movement and exercise records
 - `planning`: weekly plans and plan items
 - `nutrition`: food catalog, meals, and calorie calculation
@@ -64,17 +64,17 @@ These modules are not preliminary microservices. Their boundaries exist to prese
 
 ## Data and identity model
 
-SQLite is Ohhike's persistent store. It is managed through Drizzle ORM over `better-sqlite3` and versioned SQL migrations.
+SQLite is the persistent store for a single Ohhike instance. It is managed through Drizzle ORM over `better-sqlite3` and versioned SQL migrations.
 
 - Every personal domain query is scoped by the `userId` obtained from the verified session.
-- Registration is open to everyone. User management is limited to the accounts listed in `OPERATOR_USER_IDS` on the server.
+- The first account becomes the instance owner and public registration closes after that account is created. Additional accounts are created by the owner from inside the application.
 - Session cookies are HTTP-only, host-only, and `SameSite=Lax`; production requires HTTPS and Secure cookies.
 - Timestamps are stored in UTC, while planning and meal days use local dates interpreted through the user's IANA time zone.
 - Food search uses SQLite FTS5. Meal items store name, emoji, and calorie snapshots so historical records do not change when the catalog evolves.
 
 ## Deployment topology
 
-The production package starts four services and one persistent volume from a single `deploy/compose.yml`:
+The production package starts four services and one persistent volume from a single `compose.yml`:
 
 ```text
 migrate  → applies versioned SQLite migrations and exits
@@ -86,7 +86,7 @@ volume   → persists SQLite data under /data across deployments
 
 The API does not receive a public domain. Browser requests follow `Web → /api → nginx → API`, keeping the application and authentication flow on the same origin. Migrations complete as an explicit job before the API starts. Readiness checks validate both database access and schema version; online backup and clean-target restore are separate operational commands.
 
-Full setup: [Deployment guide](deploy/README.md) (Turkish).
+See the [Self-hosting Guide](docs/SELF_HOSTING.md) for the complete production setup.
 
 ## Technology stack
 
@@ -105,18 +105,21 @@ Full setup: [Deployment guide](deploy/README.md) (Turkish).
 ## Repository structure
 
 ```text
-src-backend/            Express API, authentication, domain modules, and SQLite access
-src-mobile/
-  apps/mobile/          React Native app (set up in phase 3)
-  apps/web/             Authenticated React application
-  packages/             contracts, design-tokens, ui, config
-src-website/
-  apps/site/            React product website
-deploy/                 Image, nginx, and Compose definitions
-tests/                  Web + API integration tests
-tooling/                TypeScript configuration
-assets/                 Brand and mascot sources
-Ohhike Obsidian Vault/  Product, system, status, and decision memory
+apps/
+  api/            Express API, authentication, domain modules, and SQLite access
+  web/            Authenticated React application
+  landing/        Independent React product website
+  mobile/         React Native client boundary
+packages/
+  contracts/      HTTP schemas and shared types
+  design-tokens/  Cross-platform semantic design values
+  ui/             Shared React components for Web and Landing
+  config/         Shared configuration without secrets
+docker/           Production images and nginx configuration
+tooling/          TypeScript and lint configuration
+assets/           Source brand and mascot assets
+Ohhike Obsidian Vault/
+                  Product, system, status, and architecture decision memory
 ```
 
 ## Local development
@@ -155,5 +158,5 @@ Code is the source of truth for runtime behavior. `Ohhike Obsidian Vault/` recor
 - [API Design Contract](Ohhike%20Obsidian%20Vault/30%20Sistem/API%20Tasarım%20Sözleşmesi.md)
 - [Security and Privacy Model](Ohhike%20Obsidian%20Vault/30%20Sistem/Güvenlik%20ve%20Gizlilik%20Modeli.md)
 - [Architecture Decisions](Ohhike%20Obsidian%20Vault/70%20Kararlar/)
-- [Deployment guide](deploy/README.md)
+- [Self-hosting Guide](docs/SELF_HOSTING.md)
 - [Security Policy](SECURITY.md)

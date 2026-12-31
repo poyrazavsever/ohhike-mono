@@ -1,0 +1,45 @@
+{
+  "name": "@ohhike/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "auth:generate": "auth generate --config src/auth/auth.cli.ts --output src/db/auth-schema.ts --yes",
+    "build": "pnpm --filter @ohhike/contracts build && tsc -p tsconfig.build.json --pretty false",
+    "db:generate": "drizzle-kit generate --config drizzle.config.ts",
+    "db:backup": "tsx src/db/backup.cli.ts",
+    "db:migrate": "tsx src/db/cli.ts",
+    "db:restore": "tsx src/db/restore.cli.ts",
+    "dev": "pnpm --filter @ohhike/contracts build && pnpm db:migrate && tsx watch src/server.ts",
+    "lint": "eslint src drizzle.config.ts",
+    "start": "node dist/server.js",
+    "test": "pnpm --filter @ohhike/contracts build && vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit --pretty false"
+  },
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@better-auth/drizzle-adapter": "^1.6.26",
+    "@ohhike/contracts": "workspace:*",
+    "better-auth": "^1.6.26",
+    "better-sqlite3": "^13.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "drizzle-orm": "^0.45.2",
+    "express": "^5.2.1",
+    "helmet": "^8.3.0",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@types/better-sqlite3": "^9.6.0",
+    "@types/cors": "^2.8.19",
+    "@types/express": "^5.0.6",
+    "auth": "1.6.26",
+    "drizzle-kit": "^0.31.10",
+    "tsx": "^4.23.12",
+    "typescript": "^6.0.3",
+    "vitest": "^4.1.10"
+  }
+}

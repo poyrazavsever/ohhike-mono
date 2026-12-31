@@ -4,13 +4,13 @@ baslik: Rehber - Workspace Ekleme
 tip: rehber
 durum: aktif
 alan: sistem
-guncellenme: 2026-12-31
+guncellenme: 2026-08-11
 ozet: Monorepoya yeni uygulama veya ortak paket eklerken korunacak sınırları ve kontrolleri listeler.
 ---
 
 # Rehber - Workspace Ekleme
 
-1. Çalışan ürün uygulamasını `src-mobile/apps/<ad>` veya `src-website/apps/<ad>`, paylaşılabilir kodu `src-mobile/packages/<ad>` altına koy.
+1. Çalışan ürün uygulamasını `apps/<ad>`, paylaşılabilir kodu `packages/<ad>` altına koy.
 2. Paket adını `@ohhike/<ad>` biçiminde ve `private: true` olarak tanımla.
 3. Uygulamanın başka bir uygulamanın kaynak kodunu doğrudan import etmediğini doğrula.
 4. Gerekli `build`, `dev`, `lint`, `typecheck` ve `test` scriptlerini yalnızca gerçekten çalıştıklarında ekle.

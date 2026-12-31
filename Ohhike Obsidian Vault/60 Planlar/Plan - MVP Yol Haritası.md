@@ -4,13 +4,11 @@ baslik: Plan - MVP Yol Haritası
 tip: plan
 durum: planlandi
 alan: genel
-guncellenme: 2026-12-31
+guncellenme: 2026-08-11
 ozet: Ohhike MVP'yi Web ve API'den başlayıp Landing ve Mobile ile devam eden bağımlılık sıralı fazlara böler.
 ---
 
 # Plan - MVP Yol Haritası
-
-> Self-host ve açık kaynakla ilgili bölümler [[70 Kararlar/ADR-0019 - Kapalı ve Mobil Öncelikli Ürün|ADR-0019]] ile geçersizdir. Güncel yol: [[60 Planlar/Plan - Kapalı Mobil Ürüne Geçiş|Plan - Kapalı Mobil Ürüne Geçiş]].
 
 ## Bağlayıcı teslim sırası
 

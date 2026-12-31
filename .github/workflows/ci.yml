@@ -1,8 +1,10 @@
 name: CI
 
-# Manual only: this repository is private, so every Actions minute counts against the account quota (ADR-0019).
 on:
-  workflow_dispatch:
+  pull_request:
+  push:
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -31,7 +33,7 @@ jobs:
       - run: pnpm build
       - run: pnpm audit --prod
 
-  deploy-smoke:
+  self-host-smoke:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -44,4 +46,4 @@ jobs:
           node-version: 22
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm deploy:smoke
+      - run: pnpm selfhost:smoke

@@ -4,13 +4,13 @@ baslik: Renk Sistemi
 tip: tasarim
 durum: aktif
 alan: tasarim
-guncellenme: 2026-12-31
+guncellenme: 2026-08-11
 ozet: Ohhike light/dark semantik renk tokenlarını, kullanım kurallarını ve grafik yardımcı paletini tanımlar.
 ---
 
 # Renk Sistemi
 
-Kod kaynağı `src-mobile/packages/design-tokens/src/tokens.css` ve platform bağımsız `tokens.json` dosyalarıdır. Bileşenler hex değerini doğrudan kullanmaz.
+Kod kaynağı `packages/design-tokens/src/tokens.css` ve platform bağımsız `tokens.json` dosyalarıdır. Bileşenler hex değerini doğrudan kullanmaz.
 
 ## Marka çekirdeği
 

@@ -1,19 +1,9 @@
 packages:
-  - src-backend
-  - src-mobile/apps/*
-  - src-mobile/packages/*
-  - src-website/apps/*
+  - apps/*
+  - packages/*
   - tooling/*
 allowBuilds:
-  # Ships prebuilt binaries; pnpm would otherwise try to compile it from source.
-  better-sqlite3: false
+  better-sqlite3: true
   esbuild: true
 overrides:
   "@esbuild-kit/core-utils>esbuild": 0.25.12
-  # Security floors for transitive packages; drop each once its parent requires it.
-  body-parser: ^2.4.0
-  parse5@8: ^8.1.1
-  proxy-addr: ^2.0.8
-  qs: ^6.16.1
-  source-map-js: ^1.2.2
-  undici@8: ^8.12.2

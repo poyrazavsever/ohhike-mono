@@ -5,6 +5,6 @@ build
 coverage
 pnpm-lock.yaml
 # Drizzle Kit owns the generated migration snapshots and journal formatting.
-src-backend/drizzle/meta
+apps/api/drizzle/meta
 # Vault Markdown has its own generated-index and metadata/link lint contract.
 Ohhike Obsidian Vault

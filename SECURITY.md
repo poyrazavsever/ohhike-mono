@@ -1,12 +1,31 @@
-# Güvenlik
+# Security Policy
 
-Ohhike kapalı kaynaklı bir üründür ve henüz `1.0` öncesindedir.
+## Supported versions
 
-- Güvenlik açığı ayrıntısını herkese açık bir yerde paylaşma; doğrudan ürün sahibine ilet. Rapora etkilenen sürümü, yeniden üretme adımlarını ve gözlenen etkiyi ekle, secret değerlerini çıkar.
-- Production yalnız HTTPS arkasında çalışır ve güçlü, ortama özel `BETTER_AUTH_SECRET` kullanır.
-- `OPERATOR_USER_IDS` yalnız gerçekten kullanıcı yönetecek hesapları içerir.
-- SQLite volume'una ve yedeklere yalnız gerekli sistem kullanıcısı erişir.
-- `TRUST_PROXY` gerçek proxy sayısıyla sınırlanır.
-- Her güncellemeden önce doğrulanmış yedek alınır.
+Ohhike henüz `1.0` öncesindedir. Güvenlik düzeltmeleri yalnız en güncel yayınlanmış minor sürüme uygulanır. Eski image tag'leri güvenlik güncellemesi almayabilir.
+
+## Güvenlik açığı bildirme
+
+Lütfen güvenlik açıkları için public issue açma. GitHub repository sayfasındaki **Security → Report a vulnerability** akışını kullanarak private security advisory gönder.
+
+Rapora mümkünse şunları ekle:
+
+- Etkilenen commit veya image tag'i
+- Kurulum topolojisi ve ilgili environment ayarları; secret değerlerini çıkar
+- Yeniden üretme adımları veya güvenli proof of concept
+- Beklenen ve gözlenen etki
+- Varsa önerilen düzeltme
+
+Rapor alındığında kapsam ve etki doğrulanır; düzeltme hazır olduğunda sürümlenmiş release ve güvenlik notu yayımlanır. Açık koordinasyon tamamlanmadan ayrıntıları public paylaşmamanı rica ederiz.
+
+## Operatör sorumlulukları
+
+- Production Web App'i HTTPS arkasında çalıştır.
+- Güçlü ve instance'a özel `BETTER_AUTH_SECRET` kullan.
+- SQLite volume ve yedeklerine yalnız gerekli sistem kullanıcısının erişmesini sağla.
+- Signup ihtiyacı bittikten sonra `SIGN_UP_ENABLED=false` seçeneğini değerlendir.
+- Sabit image tag'i kullan; upgrade öncesinde doğrulanmış yedek al.
+- Reverse proxy ve host işletim sisteminin güvenlik güncellemelerini takip et.
+- `TRUST_PROXY` değerini gerçek proxy hop sayısıyla sınırla; geniş veya doğrulanmamış güven zinciri kullanma.
 
 Ohhike tıbbi bir ürün değildir ve acil sağlık verisi sistemi olarak kullanılmamalıdır.

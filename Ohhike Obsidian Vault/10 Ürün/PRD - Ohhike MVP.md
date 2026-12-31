@@ -4,13 +4,11 @@ baslik: PRD - Ohhike MVP
 tip: urun
 durum: planlandi
 alan: urun
-guncellenme: 2026-12-31
+guncellenme: 2026-08-12
 ozet: Ohhike MVP'nin problemi, kullanıcıları, gereksinimleri, kabul ölçütleri ve başarı sinyalleri için ana ürün belgesidir.
 ---
 
 # PRD - Ohhike MVP
-
-> Self-host ve açık kaynakla ilgili bölümler [[70 Kararlar/ADR-0019 - Kapalı ve Mobil Öncelikli Ürün|ADR-0019]] ile geçersizdir. Güncel yol: [[60 Planlar/Plan - Kapalı Mobil Ürüne Geçiş|Plan - Kapalı Mobil Ürüne Geçiş]].
 
 ## Belge özeti
 

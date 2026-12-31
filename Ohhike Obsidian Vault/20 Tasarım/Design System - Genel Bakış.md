@@ -4,7 +4,7 @@ baslik: Design System - Genel Bakış
 tip: tasarim
 durum: planlandi
 alan: tasarim
-guncellenme: 2026-12-31
+guncellenme: 2026-08-11
 ozet: Ohhike görsel yönünü, kaynak tokenları, platform paylaşımını ve tasarım karar sırasını bir araya getirir.
 ---
 
@@ -51,8 +51,8 @@ Kopyalanmayacak noktalar:
 
 ```text
 Vault design system notları
-  → src-mobile/packages/design-tokens/src/tokens.json (platform bağımsız değer)
-  → src-mobile/packages/design-tokens/src/tokens.css (web semantik token)
+  → packages/design-tokens/src/tokens.json (platform bağımsız değer)
+  → packages/design-tokens/src/tokens.css (web semantik token)
   → web/mobile tema adaptörü
   → UI bileşenleri
   → ürün ekranları

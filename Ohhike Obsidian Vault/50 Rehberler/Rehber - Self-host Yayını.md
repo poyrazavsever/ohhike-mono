@@ -4,17 +4,15 @@ baslik: Rehber - Self-host Yayını
 tip: rehber
 durum: aktif
 alan: platform
-guncellenme: 2026-12-31
+guncellenme: 2026-08-12
 ozet: Ohhike Docker Compose instance'ını kurma, doğrulama, yükseltme ve durdurma yolunu gösterir.
 ---
 
 # Rehber - Self-host Yayını
 
-> Ohhike artık yalnız kendi sunucumuzda çalışır ([[70 Kararlar/ADR-0019 - Kapalı ve Mobil Öncelikli Ürün|ADR-0019]]). Güncel komutlar `deploy/README.md` dosyasındadır; aşağıdaki `selfhost:*` komutları `deploy:*` oldu.
-
 ## Kaynak gerçeklik
 
-Operatöre dönük ayrıntılı ve kopyalanabilir kaynak `deploy/README.md` dosyasıdır. Bu Vault notu bağlam rotasıdır; komutlar değiştiğinde repository rehberi ve bu not aynı turda güncellenir.
+Operatöre dönük ayrıntılı ve kopyalanabilir kaynak `docs/SELF_HOSTING.md` dosyasıdır. Bu Vault notu bağlam rotasıdır; komutlar değiştiğinde repository rehberi ve bu not aynı turda güncellenir.
 
 ## İlk kurulum
 

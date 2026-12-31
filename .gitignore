@@ -8,7 +8,7 @@ coverage/
 .env
 .env.*
 !.env.example
-!deploy/.env.example
+!.env.selfhost.example
 
 # Local editor and Obsidian session state
 .idea/
@@ -17,10 +17,10 @@ Ohhike Obsidian Vault/.obsidian/workspace.json
 Ohhike Obsidian Vault/.obsidian/workspace-mobile.json
 
 # Mobile build output
-src-mobile/apps/mobile/android/.gradle/
-src-mobile/apps/mobile/android/app/build/
-src-mobile/apps/mobile/ios/Pods/
-src-mobile/apps/mobile/ios/build/
+apps/mobile/android/.gradle/
+apps/mobile/android/app/build/
+apps/mobile/ios/Pods/
+apps/mobile/ios/build/
 
 # Local SQLite data
 *.db

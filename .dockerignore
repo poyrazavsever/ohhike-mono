@@ -7,10 +7,10 @@
 **/build
 **/coverage
 **/.DS_Store
-**/.env
-**/.env.*
-!**/.env.example
+.env
+.env.*
+!.env.example
 *.sqlite
 *.sqlite-*
 Ohhike Obsidian Vault
-src-mobile/apps/mobile
+apps/mobile

@@ -4,7 +4,7 @@ baslik: Genel Durum
 tip: durum
 durum: aktif
 alan: genel
-guncellenme: 2026-12-31
+guncellenme: 2026-08-12
 ozet: Ohhike reposunun bütün ayakları için en üst düzey canlı resmi ve sıradaki kapıyı verir.
 ---
 
@@ -12,10 +12,9 @@ ozet: Ohhike reposunun bütün ayakları için en üst düzey canlı resmi ve s�
 
 ## Şu an
 
-- 2026-12-31: repo daily klasör düzenine geçti ([[70 Kararlar/ADR-0018 - Daily Klasör Düzeni|ADR-0018]]) ve ürün kapalı, mobil öncelikli modele çevrildi ([[70 Kararlar/ADR-0019 - Kapalı ve Mobil Öncelikli Ürün|ADR-0019]]). [[60 Planlar/Plan - Kapalı Mobil Ürüne Geçiş|Plan - Kapalı Mobil Ürüne Geçiş]] Faz 1 ve Faz 2 uygulandı.
 - `pnpm` workspace ve Turborepo görev iskeleti tanımlandı.
 - Dört uygulama alanı ile ortak paket sınırları oluşturuldu.
-- Tasarım renkleri `src-mobile/packages/design-tokens` altında CSS ve JSON kaynaklarına dönüştürüldü.
+- Tasarım renkleri `packages/design-tokens` altında CSS ve JSON kaynaklarına dönüştürüldü.
 - Kaynak marka görselleri kökteki `assets/` altında korunuyor.
 - Obsidian Vault, otomatik Harita ve lint/index kontrolleri kuruldu.
 - PRD, ayrıntılı MVP kapsamı, kullanıcı akışları ve başarı metrikleri planlandı.
@@ -38,20 +37,22 @@ ozet: Ohhike reposunun bütün ayakları için en üst düzey canlı resmi ve s�
 - API schema readiness, production rate limit, online backup, temiz hedef restore, query/busy testleri ve sıfır bilinen dependency açığıyla harden edildi.
 - Temiz migration → auth → preference → activity → plan → nutrition → API restart akışı gerçek Express ve SQLite üzerinde kalıcılık testiyle geçiyor.
 - API, Web ve Landing için non-root production OCI image'ları; migration sıralı Docker Compose, internal API gateway, localhost bind ve kalıcı SQLite volume çalışıyor.
-- `pnpm deploy:smoke`, gerçek container'larda temiz migration, readiness, signup/session, activity yazımı, restart kalıcılığı ve backup/restore akışını birlikte doğruluyor.
-- GitHub Actions yalnız elle başlatılır; kontroller yerelde çalışır. Public image yayını yoktur.
-- Türkçe/İngilizce README, dağıtım rehberi, güvenlik notu, changelog ve sürüm kontrol listesi repo içindedir.
+- `pnpm selfhost:smoke`, gerçek container'larda temiz migration, readiness, signup/session, activity yazımı, restart kalıcılığı ve backup/restore akışını birlikte doğruluyor.
+- GitHub CI tip/lint/test/build/audit ve self-host smoke kapılarını; sürüm workflow'u amd64/arm64 GHCR image, provenance ve SBOM üretimini tanımlıyor.
+- Türkçe/İngilizce README, self-host rehberi, security policy, changelog ve release checklist repository içinde hazır.
 - P0 gereksinim kanıtları [[30 Sistem/P0 İzlenebilirlik Matrisi|P0 İzlenebilirlik Matrisi]] notunda birleştirildi.
 
 ## Sıradaki teslimat kapısı
 
-[[60 Planlar/Plan - Kapalı Mobil Ürüne Geçiş|Plan - Kapalı Mobil Ürüne Geçiş]] Faz 3: React Native uygulamasının temeli.
+İlk public tag öncesi bağlı tarayıcıyla responsive/zoom/tema/klavye matrisini kapat, gerçek production origin'lerini gir ve repository lisansını ürün sahibi kararıyla kesinleştir.
+
+Uygulama teslim sırası: `Web + API → Landing → Mobile`.
 
 ## Riskler ve açıklıklar
 
-- `pnpm deploy:smoke` klasör taşımasından sonra henüz çalıştırılmadı; container sonuçları eski düzene aittir. Yeni düzende yalnız `docker compose config` doğrulandı. İlk deploy'dan önce çalıştırılmalıdır.
 - Landing runtime ve production nginx image yaklaşımı çalışıyor.
-- Mobil uygulama henüz kurulmadı; ücretli özellikler ve fiyat Faz 5'ten önce kararlaştırılmalıdır.
+- Mobile için Expo ile bare React Native arasında karar verilmedi.
 - SQLite/Drizzle migration, schema readiness, backup ve temiz hedef restore çalışıyor; otomatik retention MVP sonrasıdır.
+- Self-host dağıtım formatı Docker Compose + üç OCI image olarak uygulandı; ilk `v*.*.*` tag'i henüz yayınlanmadı.
 - Faz 1–7 responsive/konsol/200% zoom QA'sı bağlı tarayıcıyla manuel kabul bekliyor.
-- Hesap silme, parola sıfırlama ve e-posta doğrulama henüz yok; mağaza yayınından önce gereklidir.
+- Public kullanım/dağıtım lisansı seçimi teknik bir varsayımla kapatılamaz; ilk public tag öncesi ürün sahibi tarafından belirlenmelidir.

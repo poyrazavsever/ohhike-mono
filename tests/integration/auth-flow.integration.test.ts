@@ -1,8 +1,8 @@
 import { afterEach, describe, expect, it } from "vitest";
 
-import { startTestApi, type TestApi } from "../../src-backend/src/test/support/test-api.ts";
-import { createAuthService } from "../../src-mobile/apps/web/src/features/auth/auth-service.ts";
-import { ApiClient } from "../../src-mobile/apps/web/src/shared/api/client.ts";
+import { startTestApi, type TestApi } from "../../apps/api/src/test/support/test-api.ts";
+import { createAuthService } from "../../apps/web/src/features/auth/auth-service.ts";
+import { ApiClient } from "../../apps/web/src/shared/api/client.ts";
 
 let api: TestApi | undefined;
 

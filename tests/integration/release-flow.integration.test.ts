@@ -3,13 +3,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { afterEach, describe, expect, it } from "vitest";
 
-import { createTestUser } from "../../apps/api/src/test/support/auth.ts";
-import { startTestApi, type TestApi } from "../../apps/api/src/test/support/test-api.ts";
-import { createActivityService } from "../../apps/web/src/features/activity/activity-service.ts";
-import { createAuthService } from "../../apps/web/src/features/auth/auth-service.ts";
-import { createNutritionService } from "../../apps/web/src/features/nutrition/nutrition-service.ts";
-import { createPlanningService } from "../../apps/web/src/features/planning/planning-service.ts";
-import { ApiClient } from "../../apps/web/src/shared/api/client.ts";
+import { createTestUser } from "../../src-backend/src/test/support/auth.ts";
+import { startTestApi, type TestApi } from "../../src-backend/src/test/support/test-api.ts";
+import { createActivityService } from "../../src-mobile/apps/web/src/features/activity/activity-service.ts";
+import { createAuthService } from "../../src-mobile/apps/web/src/features/auth/auth-service.ts";
+import { createNutritionService } from "../../src-mobile/apps/web/src/features/nutrition/nutrition-service.ts";
+import { createPlanningService } from "../../src-mobile/apps/web/src/features/planning/planning-service.ts";
+import { ApiClient } from "../../src-mobile/apps/web/src/shared/api/client.ts";
 
 let api: TestApi | undefined;
 let temporaryDirectory: string | undefined;

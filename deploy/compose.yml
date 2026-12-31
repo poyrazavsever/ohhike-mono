@@ -1,0 +1,99 @@
+name: ohhike
+
+x-api-environment: &api-environment
+  NODE_ENV: production
+  HOST: 0.0.0.0
+  PORT: 3001
+  DATABASE_PATH: ${DATABASE_PATH:-/data/ohhike.sqlite}
+  WEB_ORIGIN: ${WEB_ORIGIN:?WEB_ORIGIN must be set}
+  BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:?BETTER_AUTH_SECRET must be set}
+  DEFAULT_TIMEZONE: ${DEFAULT_TIMEZONE:-UTC}
+  SIGN_UP_ENABLED: ${SIGN_UP_ENABLED:-true}
+  OPERATOR_USER_IDS: ${OPERATOR_USER_IDS:-}
+  BODY_LIMIT: ${BODY_LIMIT:-64kb}
+  RATE_LIMIT_MAX: ${RATE_LIMIT_MAX:-300}
+  RATE_LIMIT_WINDOW_SECONDS: ${RATE_LIMIT_WINDOW_SECONDS:-60}
+  TRUST_PROXY: ${TRUST_PROXY:-1}
+  LOG_LEVEL: ${LOG_LEVEL:-info}
+
+x-api-image: &api-image
+  image: ${OHHIKE_IMAGE_PREFIX:-ohhike}-api:${OHHIKE_IMAGE_TAG:-local}
+  build:
+    context: ..
+    dockerfile: deploy/api.Dockerfile
+    args:
+      VERSION: ${OHHIKE_IMAGE_TAG:-local}
+
+x-container-hardening: &container-hardening
+  cap_drop:
+    - ALL
+  security_opt:
+    - no-new-privileges:true
+
+services:
+  migrate:
+    <<: [*api-image, *container-hardening]
+    command: ["node", "dist/db/cli.js"]
+    environment: *api-environment
+    restart: "no"
+    volumes:
+      - ohhike-data:/data
+
+  api:
+    <<: [*api-image, *container-hardening]
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment: *api-environment
+    init: true
+    read_only: true
+    restart: unless-stopped
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+    volumes:
+      - ohhike-data:/data
+
+  web:
+    <<: *container-hardening
+    image: ${OHHIKE_IMAGE_PREFIX:-ohhike}-web:${OHHIKE_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/web.Dockerfile
+      args:
+        VERSION: ${OHHIKE_IMAGE_TAG:-local}
+        VITE_API_BASE_URL: /api/v1
+        VITE_AUTH_BASE_URL: ""
+    depends_on:
+      api:
+        condition: service_healthy
+    ports:
+      - "${OHHIKE_BIND_ADDRESS:-127.0.0.1}:${OHHIKE_WEB_PORT:-8080}:8080"
+    read_only: true
+    restart: unless-stopped
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+      - /var/cache/nginx:size=16m,mode=0755
+      - /var/run:size=1m,mode=0755
+
+  landing:
+    <<: *container-hardening
+    image: ${OHHIKE_IMAGE_PREFIX:-ohhike}-landing:${OHHIKE_IMAGE_TAG:-local}
+    build:
+      context: ..
+      dockerfile: deploy/site.Dockerfile
+      args:
+        VERSION: ${OHHIKE_IMAGE_TAG:-local}
+        VITE_APP_URL: ${WEB_ORIGIN}
+        VITE_APP_SITE_URL: ${APP_SITE_URL:-}
+        VITE_LANDING_SITE_URL: ${LANDING_ORIGIN:-}
+    ports:
+      - "${OHHIKE_BIND_ADDRESS:-127.0.0.1}:${OHHIKE_LANDING_PORT:-8081}:8080"
+    read_only: true
+    restart: unless-stopped
+    tmpfs:
+      - /tmp:size=16m,mode=1777
+      - /var/cache/nginx:size=16m,mode=0755
+      - /var/run:size=1m,mode=0755
+
+volumes:
+  ohhike-data:

@@ -1,8 +1,0 @@
-{
-  "extends": "../../tooling/typescript/node.json",
-  "compilerOptions": {
-    "composite": true,
-    "tsBuildInfoFile": "../../node_modules/.cache/ohhike-landing-node.tsbuildinfo"
-  },
-  "include": ["vite.config.ts"]
-}

@@ -1,0 +1,106 @@
+import { IconButton, Sheet } from "@ohhike/ui";
+import { ArrowUpRight, Menu } from "lucide-react";
+import { useState, type ReactNode } from "react";
+
+import { DemoDialog } from "@/components/demo/DemoDialog";
+import { siteConfig } from "@/config/site";
+
+import "./landing-header.css";
+
+const navigationItems = [
+  { href: "#ozellikler", label: "Özellikler" },
+  { href: "#nasil-calisir", label: "Nasıl çalışır?" },
+  { href: "#mobil", label: "Mobil" },
+  { href: "#sss", label: "SSS" },
+] as const;
+
+function Brand() {
+  return (
+    <a aria-label="Ohhike ana sayfa" className="landing-brand" href="#top">
+      <span aria-hidden="true" className="landing-theme-logo">
+        <img
+          alt=""
+          className="landing-brand__logo landing-theme-logo__light"
+          height="70"
+          src="/assets/logo-ohhike.png"
+          width="240"
+        />
+        <img
+          alt=""
+          className="landing-brand__logo landing-theme-logo__dark"
+          height="70"
+          src="/assets/logo-ohhike-white.png"
+          width="240"
+        />
+      </span>
+    </a>
+  );
+}
+
+function Navigation({ onNavigate }: { onNavigate?: () => void }) {
+  return (
+    <nav aria-label="Landing navigasyonu" className="landing-navigation">
+      {navigationItems.map((item) => (
+        <a href={item.href} key={item.href} onClick={onNavigate}>
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  );
+}
+
+function HeaderCta({ compact = false }: { compact?: boolean }) {
+  if (!siteConfig.appUrl) return null;
+
+  return (
+    <a
+      className={`landing-link-button${compact ? " landing-link-button--compact" : ""}`}
+      href={siteConfig.appUrl}
+    >
+      Ohhike'ı kullan
+      <ArrowUpRight aria-hidden="true" size={16} strokeWidth={1.9} />
+    </a>
+  );
+}
+
+export function LandingHeader({ themeControl }: { themeControl: ReactNode }) {
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  return (
+    <header className="landing-header" data-intro="0" id="top">
+      <div className="landing-container landing-header__inner">
+        <Brand />
+        <div className="landing-header__desktop-nav">
+          <Navigation />
+        </div>
+        <div className="landing-header__actions">
+          {themeControl}
+          <div className="landing-header__desktop-cta">
+            <div className="landing-header__cta-group">
+              <HeaderCta compact />
+              <DemoDialog compact />
+            </div>
+          </div>
+          <div className="landing-header__mobile-menu">
+            <Sheet
+              onOpenChange={setMenuOpen}
+              open={menuOpen}
+              title="Ohhike menü"
+              trigger={
+                <IconButton label="Menüyü aç" variant="secondary">
+                  <Menu aria-hidden="true" size={19} strokeWidth={1.8} />
+                </IconButton>
+              }
+            >
+              <div className="landing-mobile-navigation">
+                <Navigation onNavigate={() => setMenuOpen(false)} />
+                <HeaderCta />
+                <DemoDialog />
+              </div>
+            </Sheet>
+          </div>
+        </div>
+      </div>
+    </header>
+  );
+}

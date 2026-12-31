@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr" data-theme="light" data-theme-preference="system">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#f7faf8" />
+    <meta
+      name="description"
+      content="Ohhike — yazılımcılar için hareket, spor ve beslenme takibi."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="icon" type="image/png" href="/assets/favicon.png" />
+    <link rel="apple-touch-icon" href="/assets/favicon.png" />
+    <link rel="preload" as="image" href="/assets/logo-ohhike.png" />
+    <link
+      rel="preload"
+      as="image"
+      href="/assets/logo-ohhike-white.png"
+      media="(prefers-color-scheme: dark)"
+    />
+    <link rel="preload" as="image" href="/assets/mascot-ready.png" fetchpriority="high" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content="Ohhike" />
+    <meta property="og:title" content="Ohhike — Yazılımcılar için hareket takibi" />
+    <meta property="og:description" content="Yazılımcılar için hareket, spor ve beslenme takibi." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Ohhike — Yazılımcılar için hareket takibi" />
+    <meta
+      name="twitter:description"
+      content="Yazılımcılar için hareket, spor ve beslenme takibi."
+    />
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "Ohhike",
+        "applicationCategory": "LifestyleApplication",
+        "operatingSystem": "Web",
+        "description": "Yazılımcılar için hareket, spor ve beslenme takibi."
+      }
+    </script>
+    <script>
+      (() => {
+        const lightThemeColor = "#f7faf8";
+        const darkThemeColor = "#0b1210";
+
+        try {
+          const saved = localStorage.getItem("ohhike-landing-theme");
+          const preference =
+            saved === "light" || saved === "dark" || saved === "system" ? saved : "system";
+          const resolved =
+            preference === "system"
+              ? matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : preference;
+
+          document.documentElement.dataset.theme = resolved;
+          document.documentElement.dataset.themePreference = preference;
+          document.documentElement.style.colorScheme = resolved;
+          document
+            .querySelector('meta[name="theme-color"]')
+            ?.setAttribute("content", resolved === "dark" ? darkThemeColor : lightThemeColor);
+
+          if (!matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.documentElement.classList.add("intro-ready");
+          }
+        } catch {
+          document.documentElement.dataset.theme = "light";
+          document.documentElement.dataset.themePreference = "system";
+        }
+      })();
+    </script>
+    <title>Ohhike — Yazılımcılar için hareket takibi</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
